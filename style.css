@@ -22,7 +22,8 @@ header {
 background: linear-gradient(135deg, #0b1c2d, #142f4f);
 color: #ffffff;
 padding: 10px clamp(15px, 3vw, 35px) 5px;
-position: relative;
+position: sticky;
+top: 0;
 z-index: 10000;
 }
 
