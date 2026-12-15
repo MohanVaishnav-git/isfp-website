@@ -72,6 +72,9 @@ top: 100%;
 left: 0;
 background-color: #142f4f;
 min-width: 220px;
+max-height: calc(100vh - 120px);
+overflow-y: auto;
+overflow-x: hidden;
 border-radius: 4px;
 padding: 6px 0;
 box-shadow: 0 8px 20px rgba(0,0,0,0.35);
@@ -185,14 +188,15 @@ color: #ffffff;
 
 .dropdown-content-sub {
 display: none;
-position: absolute;
-top: 0;
-left: 100%;
+position: static;
+max-height: 300px;
+overflow-y: auto;
+overflow-x: hidden;
 background-color: #142f4f;
-min-width: 240px;
+width: 100%;
 border-radius: 4px;
 padding: 6px 0;
-box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+box-shadow: none;
 z-index: 10002;
 }
 
@@ -213,6 +217,37 @@ color: #ffffff;
 
 .dropdown-sub:hover .dropdown-content-sub {
 display: block;
+}
+
+/* ========================================= */
+/* DESKTOP FLY-OUT SUBMENU & SCROLL FIXES */
+/* ========================================= */
+
+@media (min-width: 769px) {
+
+.dropdown:has(.dropdown-content-sub) .dropdown-content {
+overflow: visible;
+max-height: none;
+}
+
+.dropdown-content-sub {
+position: absolute;
+top: 0;
+left: 100%;
+width: auto;
+min-width: 230px;
+max-height: calc(100vh - 140px);
+overflow-y: auto;
+overflow-x: hidden;
+box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+/* Keep bottom-row dropdowns/submenus from clipping off the bottom edge */
+nav.main-nav > .dropdown:nth-last-child(-n+2) .dropdown-content {
+right: 0;
+left: auto;
+}
+
 }
 
 /* ========================================= */
