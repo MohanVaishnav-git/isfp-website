@@ -102,7 +102,7 @@ display: block;
 /* ---------- MAIN CONTENT (FLUID SCREEN-FIT) ---------- */
 main {
 width: 92%;
-max-width: clamp(650px, 75vw, 1650px);
+max-width: clamp(650px, 80vw, 1650px);
 margin-top: 0;
 margin-bottom: clamp(20px, 3vw, 50px);
 margin-left: auto;
