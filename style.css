@@ -72,9 +72,6 @@ top: 100%;
 left: 0;
 background-color: #142f4f;
 min-width: 220px;
-max-height: calc(100vh - 120px);
-overflow-y: auto;
-overflow-x: hidden;
 border-radius: 4px;
 padding: 6px 0;
 box-shadow: 0 8px 20px rgba(0,0,0,0.35);
@@ -188,15 +185,14 @@ color: #ffffff;
 
 .dropdown-content-sub {
 display: none;
-position: static;
-max-height: 300px;
-overflow-y: auto;
-overflow-x: hidden;
+position: absolute;
+top: 0;
+left: 100%;
 background-color: #142f4f;
-width: 100%;
+min-width: 240px;
 border-radius: 4px;
 padding: 6px 0;
-box-shadow: none;
+box-shadow: 0 8px 20px rgba(0,0,0,0.35);
 z-index: 10002;
 }
 
