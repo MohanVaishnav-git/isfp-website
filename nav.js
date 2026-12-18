@@ -243,7 +243,7 @@ Ground-State Inertial Density</a>
 </div>
 
 <div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
+<span class="dropbtn">FAQs<br> & And<br> Glossary ▾</span>
 <div class="dropdown-content">
 
 <a href="${prefix}Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
