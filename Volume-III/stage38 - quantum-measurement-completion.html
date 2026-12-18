@@ -12,6 +12,7 @@ options: { ignoreHtmlClass: 'plotly-graph-div|js-plotly-plot', processHtmlClass:
 };
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
+<script src="../nav.js?v=20261216" defer></script>
 
 <style>
 :root {
@@ -21,11 +22,177 @@ options: { ignoreHtmlClass: 'plotly-graph-div|js-plotly-plot', processHtmlClass:
 }
 
 body { margin: 0; font-family: Georgia, serif; background-color: var(--bg-deep); color: var(--text-main); overflow: hidden; display: flex; flex-direction: column; height: 100vh; }
+body.portal-mode { background: #b9d3e8; color: #222; }
 
-nav {
+nav.stage-top-nav {
 padding: 10px 40px; display: flex; justify-content: space-between; align-items: center;
 border-bottom: 1px solid var(--border); background: #000; height: 50px; z-index: 1000; flex-shrink: 0;
 }
+body.portal-mode nav.stage-top-nav { display: none; }
+
+header.portal-site-header { display: none; }
+body.portal-mode header.portal-site-header {
+display: block;
+background: linear-gradient(135deg, #0b1c2d, #142f4f);
+color: #ffffff;
+padding: 10px clamp(15px, 3vw, 35px) 8px;
+border-bottom: 1px solid var(--border);
+position: relative;
+z-index: 2000;
+flex-shrink: 0;
+}
+body.portal-mode header.portal-site-header h1 {
+font-size: clamp(1.05em, 2vw, 1.5em);
+font-weight: normal;
+text-align: center;
+margin: 0;
+color: #ffffff;
+}
+body.portal-mode nav.main-nav {
+margin-top: 8px;
+margin-bottom: 0px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+body.portal-mode nav.main-nav a,
+body.portal-mode nav.main-nav .dropbtn {
+color: #dbe6f5;
+text-decoration: none;
+font-size: 0.96em;
+line-height: 1.25;
+cursor: pointer;
+white-space: nowrap;
+}
+body.portal-mode nav.main-nav a:hover,
+body.portal-mode nav.main-nav .dropbtn:hover {
+color: #ffffff;
+text-decoration: underline;
+}
+body.portal-mode .dropdown {
+position: relative;
+}
+body.portal-mode .dropdown-content {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+background-color: #142f4f;
+min-width: 240px;
+max-height: calc(100vh - 140px);
+overflow-y: auto;
+overflow-x: hidden;
+border-radius: 4px;
+padding: 6px 0;
+box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+z-index: 2001;
+}
+body.portal-mode .dropdown-content a {
+display: block;
+padding: 7px 14px;
+color: #e6eefb;
+text-decoration: none;
+font-size: 0.85em;
+white-space: normal;
+text-align: left;
+}
+body.portal-mode .dropdown-content a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown:hover .dropdown-content {
+display: block;
+}
+body.portal-mode .dropdown-sub {
+position: relative;
+}
+body.portal-mode .dropdown-sub > a {
+display: block;
+padding: 7px 14px;
+text-align: left;
+color: #e6eefb;
+text-decoration: none;
+font-size: 0.85em;
+white-space: normal;
+}
+body.portal-mode .dropdown-sub > a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown-content-sub {
+display: none;
+position: static;
+background-color: #0e233b;
+width: 100%;
+padding: 4px 0 4px 10px;
+}
+body.portal-mode .dropdown-content-sub a {
+display: block;
+padding: 6px 12px;
+color: #dbe6f5;
+text-decoration: none;
+font-size: 0.82em;
+white-space: normal;
+text-align: left;
+}
+body.portal-mode .dropdown-content-sub a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown-sub:hover .dropdown-content-sub {
+display: block;
+}
+@media (min-width: 769px) {
+body.portal-mode .dropdown:has(.dropdown-content-sub) .dropdown-content {
+overflow: visible;
+max-height: none;
+}
+body.portal-mode .dropdown-content-sub {
+position: absolute;
+top: 0;
+left: 100%;
+width: auto;
+min-width: 250px;
+max-height: calc(100vh - 150px);
+overflow-y: auto;
+overflow-x: hidden;
+padding: 6px 0;
+border-radius: 4px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+z-index: 2002;
+}
+body.portal-mode nav.main-nav > .dropdown:nth-last-child(-n+3) .dropdown-content {
+right: 0;
+left: auto;
+}
+}
+@media (max-width: 768px) {
+body.portal-mode {
+overflow-y: auto;
+height: auto;
+}
+body.portal-mode nav.main-nav {
+justify-content: flex-start;
+gap: 10px 14px;
+}
+body.portal-mode .dropdown-content {
+position: absolute;
+left: 0;
+right: auto;
+max-width: calc(100vw - 24px);
+min-width: 210px;
+}
+body.portal-mode .dropdown-content-sub {
+position: relative;
+left: 0;
+top: 0;
+width: 100%;
+box-shadow: none;
+}
+}
+
 .logo { font-weight: bold; letter-spacing: 1px; color: var(--accent-unified); font-family: sans-serif; font-size: 0.85rem; min-width: 350px; }
 .back-link { font-weight: bold; font-size: 0.75rem; color: var(--accent-blue); text-decoration: none; font-family: sans-serif; min-width: 140px; text-align: right; }
 
@@ -35,14 +202,18 @@ border-bottom: 1px solid var(--border); background: #000; height: 50px; z-index:
 .screen.active { display: flex; }
 #screen-lab.active { display: flex; flex-direction: column; height: calc(100vh - 50px); }
 
-#screen-portal { justify-content: flex-start; padding-top: 8dvh; }
+#screen-portal { justify-content: flex-start; padding-top: 24px; align-items: center; overflow-y: auto; background: #b9d3e8; color: #222; }
+#screen-portal h1 { color: #0b1c2d; }
+#screen-portal > div > p { color: #2b3a4a !important; }
+#screen-portal .isfp-footer { color: #2b3a4a; }
 
-.portal-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 1100px; margin-top: 20px; margin-bottom: 70px; }
+.portal-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 1100px; margin-top: 20px; margin-bottom: 30px; }
 .portal-card {
 background: var(--bg-card); border: 1px solid var(--border); padding: 15px 20px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; text-align: center; width: 320px; box-sizing: border-box;
 }
 .portal-card:hover { border-color: var(--accent-unified); transform: translateY(-3px); }
 .portal-card h2 { font-size: 0.90rem; margin: 8px 0; color: #fff; line-height: 1.3; }
+.portal-card p { color: var(--text-main); }
 
 .briefing-box, .math-box, .summary-box {
 max-width: 850px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
@@ -86,9 +257,10 @@ color: var(--text-dim); letter-spacing: 1px; background: transparent; flex-shrin
 }
 </style>
 </head>
-<body>
+<body class="portal-mode">
+<div id="site-nav-mount"></div>
 
-<nav>
+<nav class="stage-top-nav">
 <div class="logo">Σ STAGE 38 — QUANTUM MEASUREMENT COMPLETION</div>
 <div id="nav-briefing-controls">
 <button class="btn-nav-menu" onclick="showScreen('portal')">BACK TO MENU</button>
@@ -103,7 +275,7 @@ color: var(--text-dim); letter-spacing: 1px; background: transparent; flex-shrin
 <div id="nav-summary-controls">
 <button class="btn-nav-menu" onclick="showScreen('portal')">BACK TO MENU</button>
 </div>
-<a href="../index.html" class="back-link">BACK TO WEBSITE</a>
+<a id="top-nav-right-link" href="../index.html" class="back-link">BACK TO WEBSITE</a>
 </nav>
 
 <div id="screen-portal" class="screen active">
@@ -404,15 +576,6 @@ $$\\rho_{\\text{stationary}}(P_i) \\propto P_i$$
 <p>All subsequent modules depend directly on this result. The Hilbert space formulation uses the amplitudes $A_i$ as its fundamental components, the Schrödinger dynamics governs the evolution of the composite state $\\Psi$ built from these amplitudes, the NCM fluctuation module provides the structural origin of the stochastic term $\\sigma$, and the experimental predictions arise from measurable deviations in this dynamical law.</p>
 </div>
 `,
-math: `
-<div style="padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px;">
-<h2 style="color: #38bdf8; font-size: 1.2rem; margin-bottom: 10px;">Born Rule Derivation Summary</h2>
-<div style="font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.6;">
-<span style="color: #94a3b8;">Stationary Measure:</span><br>
-<span style="color: #f472b6; font-size: 1.2rem;">$$P_i = |A_i|^2$$</span>
-<p style="margin-top: 10px; color: #e2e8f0;">Probability emerges as the invariant density of the multiplicative stochastic field.</p>
-</div>
-</div>`,
 
 math: `
 <h2 style="color:var(--accent-blue); margin-top: 20px; text-align: center;">Explicit Mathematics: BORN RULE EMERGENCE</h2>
@@ -475,7 +638,7 @@ $$\\frac{\\partial \\rho}{\\partial t} = -\\frac{\\partial}{\\partial P_i}\\Big[
 </div>
 
 <p><strong>Stationary Condition</strong><br>
-At equilibrium ($\partial \\rho / \partial t = 0$):</p>
+At equilibrium ($\\partial \\rho / \\partial t = 0$):</p>
 <div style="text-align: center; margin: 10px 0;">
 $$\\frac{d}{dP_i}\\Big[\\mu(P_i)\\rho\\Big] = \\frac{1}{2}\\frac{d^2}{dP_i^2}\\Big[D(P_i)\\rho\\Big]$$
 </div>
@@ -721,7 +884,7 @@ hierarchy: `
 <div style="color: #38bdf8;">3. Expansion: $\\Psi = \\sum A_i \\psi_i$</div>
 <div style="color: #f472b6;">4. Projection: $P_i = |\\langle \\psi_i | \\Psi \\rangle|^2$</div>
 </div>`,
-footer: "The substrate field provides the physical realization of the abstract Hilbert space.",
+footer: "Hilbert Space is the effective linear geometry of the nonlinear substrate state-space.",
 rightNote: `
 <div style="margin-bottom: 5px; line-height: 1.3; font-size: 0.80rem;">
 <b style="color: #38bdf8;">The Orthogonal Bridge:</b> Because substrate modes are orthonormal, the Born Rule derived in Module 1 maps consistently to the Hilbert Space projection rule $P_i = |\\langle \\psi_i | \\Psi \\rangle|^2$.
@@ -737,8 +900,7 @@ rightNote: `
 $\\int \\psi_i^*(x)\\psi_j(x)\\,dx = \\delta_{ij}$
 </div>
 </div>
-`,
-footer: "Hilbert Space is the effective linear geometry of the nonlinear substrate state-space."
+`
 },
 
 
@@ -878,7 +1040,7 @@ $$\\frac{\\partial (R^2)}{\\partial t} = -\\frac{\\hbar}{m}\\nabla \\cdot (R^2 \
 </div>
 <p><b>Real Part (Dynamics):</b> Dividing by $R$ yields the <b>Quantum Hamilton–Jacobi Equation</b>:</p>
 <div style="text-align: center; margin: 15px 0; color: #f472b6;">
-$$\\frac{\\partial \\theta}{\\t} + \\frac{(\\nabla \\theta)^2}{2m} + V - \\frac{\\hbar^2}{2m}\\frac{\\nabla^2 R}{R} = 0$$
+$$\\frac{\\partial \\theta}{\\partial t} + \\frac{(\\nabla \\theta)^2}{2m} + V - \\frac{\\hbar^2}{2m}\\frac{\\nabla^2 R}{R} = 0$$
 </div>
 
 <h3 style="color: #38bdf8; margin-top: 20px; margin-bottom: 10px;">Operator Reconstruction</h3>
@@ -993,7 +1155,7 @@ $$\\langle \\eta(t)\\eta(t') \\rangle \\propto \\frac{P}{K}$$
 <h2 style="color: #38bdf8; font-size: 1.2rem; margin-bottom: 10px;">NCM Fluctuation Summary</h2>
 <div style="font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.6;">
 <span style="color: #94a3b8;">Stochastic Origin:</span><br>
-<span style="color: #f472b6; font-size: 1.2rem;">$$\sigma^2 = \mathcal{F}(P, K)$$</span>
+<span style="color: #f472b6; font-size: 1.2rem;">$$\\sigma^2 = \\mathcal{F}(P, K)$$</span>
 <p style="margin-top: 10px; color: #e2e8f0;">Randomness is a derived macroscopic signature of microscopic field perturbations (N-C-M).</p>
 </div>
 </div>
@@ -1117,7 +1279,7 @@ $\\langle \\eta(t)\\eta(t') \\rangle = \\frac{P_s}{K} \\delta(t-t')$
 <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 1px; margin-bottom: 2px; text-align: center;">
 Where $P_s$ is Synthesis Pressure and $K$ is Substrate Stiffness.
 </p>
-`,
+`
 },
 5: {
 title: "Experimental Predictions",
@@ -1282,7 +1444,7 @@ Note: $\\epsilon_i \\ll 1$ in standard regimes; deviations emerge only near crit
 <li><b>Unitary Guardrail:</b> The sum of corrections remains zero to preserve total probability.</li>
 <li><b>Inertial Signature:</b> Traces the asymmetric flow of Synthesis Pressure ($P_s$).</li>
 </ul>
-`,
+`
 }
 };
 
@@ -1309,13 +1471,36 @@ document.getElementById('panel-right-note').innerHTML = content.rightNote;
 showScreen('briefing');
 }
 
+function updateTopRightNavLink(screenId) {
+const linkEl = document.getElementById('top-nav-right-link');
+if (!linkEl) return;
+if (screenId === 'lab') {
+linkEl.textContent = 'BACK TO MENU';
+linkEl.setAttribute('href', '#');
+linkEl.onclick = function(e) {
+e.preventDefault();
+showScreen('portal');
+};
+} else {
+linkEl.textContent = 'BACK TO WEBSITE';
+linkEl.setAttribute('href', '../index.html');
+linkEl.onclick = null;
+}
+}
+
 function showScreen(id) {
+const targetScreen = document.getElementById('screen-' + id);
+if (!targetScreen) return;
+document.body.classList.toggle('portal-mode', id === 'portal');
 document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-document.getElementById('screen-' + id).classList.add('active');
+targetScreen.classList.add('active');
 document.getElementById('nav-briefing-controls').style.display = id === 'briefing' ? 'flex' : 'none';
 document.getElementById('nav-math-controls').style.display = id === 'math' ? 'flex' : 'none';
 document.getElementById('nav-summary-controls').style.display = id === 'summary' ? 'flex' : 'none';
-if (window.MathJax) { MathJax.typesetPromise(); }
+updateTopRightNavLink(id);
+if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+MathJax.typesetPromise([targetScreen]).catch(() => {});
+}
 }
 
 function launchLab() {
@@ -1596,6 +1781,8 @@ if (currentTool === 4) syncVal(0.5, 'c_sl');
 if (currentTool === 5) syncVal(0.05, 'a_sl');
 runLab();
 }
+
+window.onload = () => showScreen('portal');
 </script>
 </body>
 </html>

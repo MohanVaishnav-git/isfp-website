@@ -12,6 +12,7 @@ options: { ignoreHtmlClass: 'plotly-graph-div|js-plotly-plot', processHtmlClass:
 };
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
+<script src="../nav.js?v=20261216" defer></script>
 
 <style>
 :root {
@@ -21,11 +22,179 @@ options: { ignoreHtmlClass: 'plotly-graph-div|js-plotly-plot', processHtmlClass:
 }
 
 body { margin: 0; font-family: Georgia, serif; background-color: var(--bg-deep); color: var(--text-main); overflow: hidden; display: flex; flex-direction: column; height: 100vh; }
+body.portal-mode { background: #b9d3e8; color: #222; }
 
-nav {
+/* TOP BAR FOR BRIEFING / MATH / SUMMARY / LAB */
+nav.stage-top-nav {
 padding: 10px 40px; display: flex; justify-content: space-between; align-items: center;
 border-bottom: 1px solid var(--border); background: #000; height: 50px; z-index: 1000; flex-shrink: 0;
 }
+body.portal-mode nav.stage-top-nav { display: none; }
+
+/* LANDING-ONLY SITE HEADER & MAIN NAV */
+header.portal-site-header { display: none; }
+body.portal-mode header.portal-site-header {
+display: block;
+background: linear-gradient(135deg, #0b1c2d, #142f4f);
+color: #ffffff;
+padding: 10px clamp(15px, 3vw, 35px) 8px;
+border-bottom: 1px solid var(--border);
+position: relative;
+z-index: 2000;
+flex-shrink: 0;
+}
+body.portal-mode header.portal-site-header h1 {
+font-size: clamp(1.05em, 2vw, 1.5em);
+font-weight: normal;
+text-align: center;
+margin: 0;
+color: #ffffff;
+}
+body.portal-mode nav.main-nav {
+margin-top: 8px;
+margin-bottom: 0px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+body.portal-mode nav.main-nav a,
+body.portal-mode nav.main-nav .dropbtn {
+color: #dbe6f5;
+text-decoration: none;
+font-size: 0.96em;
+line-height: 1.25;
+cursor: pointer;
+white-space: nowrap;
+}
+body.portal-mode nav.main-nav a:hover,
+body.portal-mode nav.main-nav .dropbtn:hover {
+color: #ffffff;
+text-decoration: underline;
+}
+body.portal-mode .dropdown {
+position: relative;
+}
+body.portal-mode .dropdown-content {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+background-color: #142f4f;
+min-width: 240px;
+max-height: calc(100vh - 140px);
+overflow-y: auto;
+overflow-x: hidden;
+border-radius: 4px;
+padding: 6px 0;
+box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+z-index: 2001;
+}
+body.portal-mode .dropdown-content a {
+display: block;
+padding: 7px 14px;
+color: #e6eefb;
+text-decoration: none;
+font-size: 0.85em;
+white-space: normal;
+text-align: left;
+}
+body.portal-mode .dropdown-content a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown:hover .dropdown-content {
+display: block;
+}
+body.portal-mode .dropdown-sub {
+position: relative;
+}
+body.portal-mode .dropdown-sub > a {
+display: block;
+padding: 7px 14px;
+text-align: left;
+color: #e6eefb;
+text-decoration: none;
+font-size: 0.85em;
+white-space: normal;
+}
+body.portal-mode .dropdown-sub > a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown-content-sub {
+display: none;
+position: static;
+background-color: #0e233b;
+width: 100%;
+padding: 4px 0 4px 10px;
+}
+body.portal-mode .dropdown-content-sub a {
+display: block;
+padding: 6px 12px;
+color: #dbe6f5;
+text-decoration: none;
+font-size: 0.82em;
+white-space: normal;
+text-align: left;
+}
+body.portal-mode .dropdown-content-sub a:hover {
+background-color: #1d3f66;
+color: #ffffff;
+}
+body.portal-mode .dropdown-sub:hover .dropdown-content-sub {
+display: block;
+}
+@media (min-width: 769px) {
+body.portal-mode .dropdown:has(.dropdown-content-sub) .dropdown-content {
+overflow: visible;
+max-height: none;
+}
+body.portal-mode .dropdown-content-sub {
+position: absolute;
+top: 0;
+left: 100%;
+width: auto;
+min-width: 250px;
+max-height: calc(100vh - 150px);
+overflow-y: auto;
+overflow-x: hidden;
+padding: 6px 0;
+border-radius: 4px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+z-index: 2002;
+}
+body.portal-mode nav.main-nav > .dropdown:nth-last-child(-n+3) .dropdown-content {
+right: 0;
+left: auto;
+}
+}
+@media (max-width: 768px) {
+body.portal-mode {
+overflow-y: auto;
+height: auto;
+}
+body.portal-mode nav.main-nav {
+justify-content: flex-start;
+gap: 10px 14px;
+}
+body.portal-mode .dropdown-content {
+position: absolute;
+left: 0;
+right: auto;
+max-width: calc(100vw - 24px);
+min-width: 210px;
+}
+body.portal-mode .dropdown-content-sub {
+position: relative;
+left: 0;
+top: 0;
+width: 100%;
+box-shadow: none;
+}
+}
+
 .logo { font-weight: bold; letter-spacing: 1px; color: var(--accent-unified); font-family: sans-serif; font-size: 0.85rem; min-width: 450px; }
 .back-link { font-weight: bold; font-size: 0.75rem; color: var(--accent-blue); text-decoration: none; font-family: sans-serif; min-width: 140px; text-align: right; }
 
@@ -35,7 +204,10 @@ border-bottom: 1px solid var(--border); background: #000; height: 50px; z-index:
 .screen.active { display: flex; }
 #screen-lab.active { display: flex; flex-direction: column; height: calc(100vh - 50px); }
 
-#screen-portal { justify-content: flex-start; padding-top: 4dvh; }
+#screen-portal { justify-content: flex-start; padding-top: 24px; overflow-y: auto; background: #b9d3e8; color: #222; }
+#screen-portal h1 { color: #0b1c2d; }
+#screen-portal > div > p { color: #2b3a4a !important; }
+#screen-portal .isfp-footer { color: #2b3a4a; }
 
 .portal-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; max-width: 1100px; margin-top: 20px; margin-bottom: 50px; }
 .portal-card {
@@ -43,6 +215,7 @@ background: var(--bg-card); border: 1px solid var(--border); padding: 15px 20px;
 }
 .portal-card:hover { border-color: var(--accent-unified); transform: translateY(-3px); }
 .portal-card h2 { font-size: 0.90rem; margin: 8px 0; color: #fff; line-height: 1.3; }
+.portal-card p { color: var(--text-main); }
 
 .briefing-box, .math-box, .summary-box {
 max-width: 850px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
@@ -83,9 +256,10 @@ input[type=range] { width: 100%; accent-color: var(--accent-unified); cursor: po
 .isfp-footer { width: 100%; text-align: center; padding: 12px 0; font-family: sans-serif; font-size: 0.75rem; color: var(--text-dim); letter-spacing: 1px; background: transparent; flex-shrink: 0; }
 </style>
 </head>
-<body>
+<body class="portal-mode">
+<div id="site-nav-mount"></div>
 
-<nav>
+<nav class="stage-top-nav">
 <div class="logo">Σ STAGE 47 — DOMAIN OF PARTICLES (QUANTIZED EXCITATIONS)</div>
 <div id="nav-briefing-controls">
 <button class="btn-nav-menu" onclick="showScreen('portal')">BACK TO MENU</button>
@@ -100,7 +274,7 @@ input[type=range] { width: 100%; accent-color: var(--accent-unified); cursor: po
 <div id="nav-summary-controls">
 <button class="btn-nav-menu" onclick="showScreen('portal')">BACK TO MENU</button>
 </div>
-<a href="../index.html" class="back-link">BACK TO WEBSITE</a>
+<a id="top-nav-right-link" href="../index.html" class="back-link">BACK TO WEBSITE</a>
 </nav>
 
 <div id="screen-portal" class="screen active">
@@ -680,7 +854,7 @@ brief: `
 <p>Particles are not arbitrary objects— <strong>👉 They are allowed realizations of symmetry structure</strong>.</p>
 
 <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">🔷 STRUCTURAL ROLE IN STAGE 47</h3>
-<p>Now we have: $$\\text{Field} \\;\\Rightarrow\\; \\text{Modes} \\;\\Rightarrow\\; \\text{Quanta} \\;\\Rightarrow\\; \\text{Identity}$$</p>
+<p>Now we have: $$\\text{Field} \\;\\rightarrow\\; \\text{Modes} \\;\\rightarrow\\; \\text{Quanta} \\;\\rightarrow\\; \\text{Identity}$$</p>
 
 <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">🔷 BRIDGE FORWARD</h3>
 <p>Next module will establish: <strong>👉 When these identities become physically observable particles</strong> (using on-shell condition).</p>
@@ -932,12 +1106,31 @@ document.getElementById('telemetry-area').innerHTML = content.telemetry;
 showScreen('briefing');
 }
 
+function updateTopRightNavLink(screenId) {
+const linkEl = document.getElementById('top-nav-right-link');
+if (!linkEl) return;
+if (screenId === 'lab') {
+linkEl.textContent = 'BACK TO MENU';
+linkEl.setAttribute('href', '#');
+linkEl.onclick = function(e) {
+e.preventDefault();
+showScreen('portal');
+};
+} else {
+linkEl.textContent = 'BACK TO WEBSITE';
+linkEl.setAttribute('href', '../index.html');
+linkEl.onclick = null;
+}
+}
+
 function showScreen(id) {
+document.body.classList.toggle('portal-mode', id === 'portal');
 document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
 document.getElementById('screen-' + id).classList.add('active');
 document.getElementById('nav-briefing-controls').style.display = id === 'briefing' ? 'flex' : 'none';
 document.getElementById('nav-math-controls').style.display = id === 'math' ? 'flex' : 'none';
 document.getElementById('nav-summary-controls').style.display = id === 'summary' ? 'flex' : 'none';
+updateTopRightNavLink(id);
 if (window.MathJax) { MathJax.typesetPromise(); }
 }
 
