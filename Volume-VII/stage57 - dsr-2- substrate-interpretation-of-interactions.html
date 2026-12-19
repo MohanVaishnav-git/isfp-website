@@ -253,6 +253,39 @@ input[type=range] { width: 100%; accent-color: var(--accent-unified); cursor: po
 .btn-nav-menu { background: transparent; border: 1px solid #333; color: var(--text-dim); padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.70rem; text-transform: uppercase; }
 
 .isfp-footer { width: 100%; text-align: center; padding: 12px 0; font-family: sans-serif; font-size: 0.75rem; color: var(--text-dim); letter-spacing: 1px; background: transparent; flex-shrink: 0; }
+
+@media (min-width: 1600px) {
+#screen-portal {
+padding-top: 48px;
+}
+#screen-portal h1 {
+font-size: 2.6rem;
+}
+#screen-portal > div > p {
+font-size: 1.2rem;
+margin-bottom: 32px !important;
+}
+.portal-grid {
+max-width: 1560px;
+gap: 28px;
+margin-top: 28px;
+margin-bottom: 60px;
+}
+.portal-card {
+width: calc((100% - 56px) / 3);
+min-width: 420px;
+padding: 30px 28px;
+border-radius: 16px;
+}
+.portal-card h2 {
+font-size: 1.18rem;
+margin: 12px 0;
+}
+.portal-card p {
+font-size: 1.05rem;
+}
+}
+
 </style>
 </head>
 <body class="portal-mode">
@@ -278,7 +311,7 @@ input[type=range] { width: 100%; accent-color: var(--accent-unified); cursor: po
 
 <div id="screen-portal" class="screen active">
 <div style="text-align:center;">
-<h1 style="font-size: 2.0rem; margin: 0px 0 5px 0;">Substrate Interpretation</h1>
+<h1 style="font-size: 2.0rem; margin: 0px 0 5px 0;">Substrate Interpretation - Volume VII</h1>
 <p style="color:var(--text-dim); margin-bottom:20px;">Gauge interactions as emergent manifestations of substrate dynamics.</p>
 <div class="portal-grid">
 <div class="portal-card" onclick="openTool(1)" style="border-color: var(--accent-lim);">
