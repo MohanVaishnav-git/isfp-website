@@ -270,24 +270,6 @@ width: 100%; text-align: center; padding: 12px 0; font-family: sans-serif; font-
 color: var(--text-dim); letter-spacing: 1px; background: transparent; flex-shrink: 0;
 }
 
-<!-- NEW ADDITION FOR REFRESH MECHANISM -->
-
-html[data-initial-screen="screen-briefing"] #screen-briefing,
-html[data-initial-screen="screen-math"] #screen-math,
-html[data-initial-screen="screen-summary"] #screen-summary,
-html[data-initial-screen="screen-lab"] #screen-lab {
-display: flex !important;
-}
-
-html[data-initial-screen="screen-briefing"] #screen-portal,
-html[data-initial-screen="screen-math"] #screen-portal,
-html[data-initial-screen="screen-summary"] #screen-portal,
-html[data-initial-screen="screen-lab"] #screen-portal {
-display: none !important;
-}
-
-<!-- END ADDITION FOR REFRESH MECHANISM -->
-
 @media (min-width: 1600px) {
 #screen-portal {
 padding-top: 48px;
@@ -319,6 +301,24 @@ margin: 12px 0;
 font-size: 1.05rem;
 }
 }
+
+<!-- NEW ADDITION FOR REFRESH MECHANISM -->
+
+html[data-initial-screen="screen-briefing"] #screen-briefing,
+html[data-initial-screen="screen-math"] #screen-math,
+html[data-initial-screen="screen-summary"] #screen-summary,
+html[data-initial-screen="screen-lab"] #screen-lab {
+display: flex !important;
+}
+
+html[data-initial-screen="screen-briefing"] #screen-portal,
+html[data-initial-screen="screen-math"] #screen-portal,
+html[data-initial-screen="screen-summary"] #screen-portal,
+html[data-initial-screen="screen-lab"] #screen-portal {
+display: none !important;
+}
+
+<!-- END ADDITION FOR REFRESH MECHANISM -->
 
 </style>
 </head>
