@@ -3,18 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Institute of Structural Foundations of Physics (ISFP)</title>
 <link rel="stylesheet" href="style.css">
 <script src="nav.js?v=20261216" defer></script>
 
 <style>
-
 main h1 {
 font-size: 2rem;
 font-weight: 700;
+text-align: center;
 margin-top: 0px;
-margin-bottom: 36px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main h2 {
@@ -37,6 +75,14 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main ul {
@@ -55,250 +101,46 @@ main li:last-child {
 margin-bottom: 0;
 }
 
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
+}
 </style>
-
-
 </head>
 
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="index.html">Home</a>
-<a href="about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <main>
 
-<h1 style="text-align:center;">Independent Research Institute</h1>
+<h1 id="page-title" style="text-align:center;">Independent Research Institute</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <p>
 The <strong>Institute of Structural Foundations of Physics (ISFP)</strong> is an
 independent research institute devoted to the first-principles study of the
@@ -308,7 +150,6 @@ structural foundations of physical reality.
 <p>
 Through the 17-volume <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>,
 ISFP develops the Synthesis Framework: a unified mathematical architecture—the <em>Substrate Paradigm</em>—that derives the mechanical structure of the underlying Substrate from first principles and reconstructs established physics as successive manifestations across scales.</p>
-
 
 <h3>The Synthesis Framework</h3>
 
@@ -322,11 +163,10 @@ the Substrate and derives their correspondence with observable physics.
 <li><strong>At the macroscopic level:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) and
 Synthesis Pressure (<strong><em>P</em></strong>) act as the principal vacuum
 moduli governing structural resistance and large-scale expansion.</li>
-<li><strong>At the internal level:</strong> The eleven canonical substrate constants 
-form a normalized invariant hierarchy governing stability, coupling, transport, 
+<li><strong>At the internal level:</strong> The eleven canonical substrate constants
+form a normalized invariant hierarchy governing stability, coupling, transport,
 quantization, resonance, inertia, geometry, entropy, topology, scaling, and recursive interaction.</li>
 </ul>
-
 
 <h3>Research Domains</h3>
 
@@ -350,16 +190,15 @@ quantization, resonance, inertia, geometry, entropy, topology, scaling, and recu
 <p>
 The theoretical development of the Synthesis Framework is presented through the
 <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, a systematic body of work that
-presents the full derivation in continuous sequence—from foundational substrate principles 
-and native laws through the recovery of quantum mechanics, gravitation, the Standard Model, 
+presents the full derivation in continuous sequence—from foundational substrate principles
+and native laws through the recovery of quantum mechanics, gravitation, the Standard Model,
 cosmology, dark-sector behavior, and singularity resolution.
 </p>
 
-
 <h3>Guiding Principle</h3>
 
-<p><strong>Physical reality forms an organic whole</strong> with a common structural origin. 
-The Synthesis Framework derives that origin from the Substrate and reconstructs 
+<p><strong>Physical reality forms an organic whole</strong> with a common structural origin.
+The Synthesis Framework derives that origin from the Substrate and reconstructs
 the domains of physics as a continuous hierarchy of structure, dynamics, and observable phenomena.
 </p>
 
@@ -375,10 +214,311 @@ foundation.
 <h3>Status</h3>
 
 <p>
-The Institute operates as an independent research institute. 
+The Institute operates as an independent research institute.
 Its research programme is centered on the development, mathematical formulation, publication, and empirical
 testability of the <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> and the <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>.
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Institute of Structural Foundations of Physics (ISFP)</strong> भौतिक यथार्थ की संरचनात्मक नींव के प्रथम-सिद्धांत (first-principles) अध्ययन को समर्पित एक स्वतंत्र शोध संस्थान है।
+</p>
+
+<p>
+17 खंडों के <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> के माध्यम से ISFP, Synthesis Framework विकसित करता है: एक एकीकृत गणितीय संरचना—<em>Substrate Paradigm</em>—जो मूल Substrate की यांत्रिक संरचना को प्रथम सिद्धांतों से व्युत्पन्न करती है और स्थापित भौतिकी को विभिन्न पैमानों पर क्रमिक अभिव्यक्तियों के रूप में पुनर्निर्मित करती है।
+</p>
+
+<h3>Synthesis Framework</h3>
+
+<p>
+<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> पृथक परिघटनात्मक नियमों के बजाय Substrate के प्रथम सिद्धांतों से आरंभ होता है। इसका मूल सूत्रीकरण Substrate की संरचनात्मक राशियाँ, क्षेत्र, tensors, स्थिरांक और नियामक संबंध स्थापित करता है तथा प्रेक्षणीय भौतिकी से उनका संगत संबंध व्युत्पन्न करता है।
+</p>
+<ul>
+<li><strong>स्थूल स्तर पर:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) और Synthesis Pressure (<strong><em>P</em></strong>) संरचनात्मक प्रतिरोध तथा वृहत्-पैमाने के विस्तार को नियंत्रित करने वाले प्रमुख vacuum moduli के रूप में कार्य करते हैं।</li>
+<li><strong>आंतरिक स्तर पर:</strong> ग्यारह विहित substrate स्थिरांक एक सामान्यीकृत अपरिवर्तनीय पदानुक्रम बनाते हैं, जो स्थिरता, युग्मन, परिवहन, क्वांटमीकरण, अनुनाद, जड़त्व, ज्यामिति, एन्ट्रॉपी, टोपोलॉजी, अनुमापन और पुनरावर्ती अंतःक्रिया को नियंत्रित करता है।</li>
+</ul>
+
+<h3>शोध क्षेत्र</h3>
+
+<ul>
+<li>Substrate संरचना और प्रथम-सिद्धांत भौतिकी</li>
+<li>Quantum Mechanics (सूक्ष्म कणों की यांत्रिकी) और gauge अंतःक्रिया</li>
+<li>द्रव्य-उत्पत्ति और Triadic Genesis</li>
+<li>गुरुत्वाकर्षण और Synthesis Tensor</li>
+<li>Vacuum Stiffness और Synthesis Pressure</li>
+<li>ब्रह्मांडविज्ञान और dark sector का संरचनात्मक समाधान</li>
+<li>Quantum–General Relativity एकीकरण</li>
+<li>विशिष्ट सापेक्षिक यांत्रिकी और जड़त्व</li>
+<li>ऊष्मागतिकी और अनुत्क्रमणीय भौतिक प्रक्रियाएँ</li>
+<li>Synthesis Anchor और प्रथम-सिद्धांत विलक्षणता-समाधान</li>
+<li>पैमाना-स्वतंत्र संरचनात्मक गतिकी</li>
+<li>मात्रात्मक और falsifiable भौतिक भविष्यवाणियाँ</li>
+</ul>
+
+<h3>Treatise on Substrate Physics</h3>
+
+<p>
+Synthesis Framework का सैद्धांतिक विकास <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> के माध्यम से प्रस्तुत किया गया है—एक व्यवस्थित ग्रंथ जो आधारभूत substrate सिद्धांतों और मूल नियमों से लेकर quantum mechanics, गुरुत्वाकर्षण, Standard Model, ब्रह्मांडविज्ञान, dark-sector व्यवहार और विलक्षणता-समाधान तक संपूर्ण व्युत्पत्ति को निरंतर क्रम में रखता है।
+</p>
+
+<h3>मार्गदर्शक सिद्धांत</h3>
+
+<p><strong>भौतिक यथार्थ एक जैविक समग्रता बनाता है</strong>, जिसका संरचनात्मक उद्गम साझा है। Synthesis Framework उस उद्गम को Substrate से व्युत्पन्न करता है और भौतिकी के क्षेत्रों को संरचना, गतिकी तथा प्रेक्षणीय परिघटनाओं के सतत पदानुक्रम के रूप में पुनर्निर्मित करता है।</p>
+
+<h3>वैज्ञानिक उद्देश्य</h3>
+
+<p>
+ISFP का उद्देश्य भौतिक यथार्थ का एक पूर्ण, आंतरिक रूप से सुसंगत और मात्रात्मक रूप से परीक्षण योग्य प्रथम-सिद्धांत विवरण स्थापित करना है, जिसमें आधुनिक भौतिकी के प्रमुख क्षेत्र एक साझा संरचनात्मक आधार से उत्पन्न हों।
+</p>
+
+<h3>स्थिति</h3>
+
+<p>
+संस्थान एक स्वतंत्र शोध संस्थान के रूप में कार्य करता है। इसका शोध कार्यक्रम <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> और <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> के विकास, गणितीय सूत्रीकरण, प्रकाशन तथा प्रायोगिक परीक्षण-योग्यता पर केंद्रित है।
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Institute of Structural Foundations of Physics (ISFP)</strong> એ ભૌતિક વાસ્તવિકતાના માળખાકીય પાયાના પ્રથમ-સિદ્ધાંત (first-principles) અભ્યાસને સમર્પિત સ્વતંત્ર સંશોધન સંસ્થા છે.
+</p>
+
+<p>
+17 ખંડના <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> દ્વારા ISFP, Synthesis Framework વિકસાવે છે: એકીકૃત ગાણિતિક માળખું—<em>Substrate Paradigm</em>—જે મૂળ Substrateની યાંત્રિક રચનાને પ્રથમ સિદ્ધાંતો પરથી તારવે છે અને સ્થાપિત ભૌતિકશાસ્ત્રને વિવિધ સ્તરો પર ક્રમિક પ્રગટીકરણ તરીકે પુનર્નિર્મિત કરે છે.
+</p>
+
+<h3>Synthesis Framework</h3>
+
+<p>
+<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> અલગ ઘટનાલક્ષી નિયમોને બદલે Substrateના પ્રથમ સિદ્ધાંતોથી શરૂ થાય છે. તેનું મૂળ સૂત્રીકરણ Substrateની માળખાકીય રાશિઓ, ક્ષેત્રો, tensors, અચળાંકો અને નિયમન સંબંધો સ્થાપિત કરે છે તથા અવલોકનીય ભૌતિકશાસ્ત્ર સાથેનો તેમનો સુમેળ તારવે છે.
+</p>
+<ul>
+<li><strong>સ્થૂળ સ્તરે:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) અને Synthesis Pressure (<strong><em>P</em></strong>) માળખાકીય પ્રતિકાર તથા વિશાળ વિસ્તરણને નિયંત્રિત કરતા મુખ્ય vacuum moduli તરીકે કાર્ય કરે છે.</li>
+<li><strong>આંતરિક સ્તરે:</strong> અગિયાર પ્રમાણભૂત substrate અચળાંકો સામાન્યીકૃત અપરિવર્તનીય પદાનુક્રમ રચે છે, જે સ્થિરતા, જોડાણ, વહન, ક્વોન્ટમીકરણ, અનુનાદ, જડત્વ, ભૂમિતિ, એન્ટ્રોપી, ટોપોલોજી, માપન અને પુનરાવર્તી આંતરક્રિયાનું સંચાલન કરે છે.</li>
+</ul>
+
+<h3>સંશોધન ક્ષેત્રો</h3>
+
+<ul>
+<li>Substrate રચના અને પ્રથમ-સિદ્ધાંત ભૌતિકશાસ્ત્ર</li>
+<li>Quantum Mechanics (સૂક્ષ્મ કણોનું વિજ્ઞાન) અને gauge આંતરક્રિયા</li>
+<li>દ્રવ્ય-ઉત્પત્તિ અને Triadic Genesis</li>
+<li>ગુરુત્વાકર્ષણ અને Synthesis Tensor</li>
+<li>Vacuum Stiffness અને Synthesis Pressure</li>
+<li>બ્રહ્માંડવિજ્ઞાન અને dark sectorનું માળખાકીય નિરાકરણ</li>
+<li>Quantum–General Relativity એકીકરણ</li>
+<li>વિશિષ્ટ સાપેક્ષતાવાદી યંત્રશાસ્ત્ર અને જડત્વ</li>
+<li>ઉષ્માગતિકી અને અનુત્ક્રમણીય ભૌતિક પ્રક્રિયાઓ</li>
+<li>Synthesis Anchor અને પ્રથમ-સિદ્ધાંત વિલક્ષણતા-નિરાકરણ</li>
+<li>સ્કેલ-સ્વતંત્ર માળખાકીય ગતિકી</li>
+<li>માત્રાત્મક અને falsifiable ભૌતિક આગાહીઓ</li>
+</ul>
+
+<h3>Treatise on Substrate Physics</h3>
+
+<p>
+Synthesis Frameworkનો સૈદ્ધાંતિક વિકાસ <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> મારફતે રજૂ થયો છે—એક વ્યવસ્થિત ગ્રંથ જે પાયાના substrate સિદ્ધાંતો અને મૂળ નિયમોથી શરૂ કરીને quantum mechanics, ગુરુત્વાકર્ષણ, Standard Model, બ્રહ્માંડવિજ્ઞાન, dark-sector વર્તન અને વિલક્ષણતા-નિરાકરણ સુધીની સંપૂર્ણ તારવણી સળંગ ક્રમમાં આપે છે.
+</p>
+
+<h3>માર્ગદર્શક સિદ્ધાંત</h3>
+
+<p><strong>ભૌતિક વાસ્તવિકતા એક જૈવિક સમગ્રતા રચે છે</strong>, જેનો માળખાકીય ઉદ્ગમ સમાન છે. Synthesis Framework તે ઉદ્ગમને Substrate પરથી તારવે છે અને ભૌતિકશાસ્ત્રના ક્ષેત્રોને રચના, ગતિકી અને અવલોકનીય ઘટનાઓના સતત પદાનુક્રમ તરીકે પુનર્નિર્મિત કરે છે.</p>
+
+<h3>વૈજ્ઞાનિક ઉદ્દેશ</h3>
+
+<p>
+ISFPનો ઉદ્દેશ ભૌતિક વાસ્તવિકતાનું સંપૂર્ણ, આંતરિક રીતે સુસંગત અને માત્રાત્મક રીતે ચકાસી શકાય તેવું પ્રથમ-સિદ્ધાંત વર્ણન સ્થાપિત કરવાનો છે, જેમાં આધુનિક ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રો સમાન માળખાકીય પાયામાંથી ઉદ્ભવે.
+</p>
+
+<h3>સ્થિતિ</h3>
+
+<p>
+સંસ્થા સ્વતંત્ર સંશોધન સંસ્થા તરીકે કાર્યરત છે. તેનો સંશોધન કાર્યક્રમ <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> અને <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>ના વિકાસ, ગાણિતિક સૂત્રીકરણ, પ્રકાશન અને પ્રાયોગિક ચકાસણી પર કેન્દ્રિત છે.
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+L&rsquo;<strong>Institute of Structural Foundations of Physics (ISFP)</strong> è un istituto di ricerca indipendente dedicato allo studio dai principi primi delle fondamenta strutturali della realtà fisica.
+</p>
+
+<p>
+Attraverso i 17 volumi del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, l&rsquo;ISFP sviluppa il Synthesis Framework: un&rsquo;architettura matematica unificata—il <em>Substrate Paradigm</em>—che deriva la struttura meccanica del Substrato sottostante dai principi primi e ricostruisce la fisica consolidata come successione di manifestazioni attraverso le scale.
+</p>
+
+<h3>Il Synthesis Framework</h3>
+
+<p>
+Il <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> parte dai principi primi del substrato anziché da leggi fenomenologiche separate. La sua formulazione nativa stabilisce grandezze strutturali, campi, tensori, costanti e relazioni di governo del Substrato, derivandone la corrispondenza con la fisica osservabile.
+</p>
+<ul>
+<li><strong>A livello macroscopico:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) e Synthesis Pressure (<strong><em>P</em></strong>) agiscono come principali moduli del vuoto che governano resistenza strutturale ed espansione su larga scala.</li>
+<li><strong>A livello interno:</strong> le undici costanti canoniche del substrato formano una gerarchia invariante normalizzata che regola stabilità, accoppiamento, trasporto, quantizzazione, risonanza, inerzia, geometria, entropia, topologia, scala e interazione ricorsiva.</li>
+</ul>
+
+<h3>Ambiti di ricerca</h3>
+
+<ul>
+<li>Struttura del substrato e fisica dai principi primi</li>
+<li>Fisica quantistica e interazione di gauge</li>
+<li>Generazione della massa e Triadic Genesis</li>
+<li>Gravitazione e Synthesis Tensor</li>
+<li>Vacuum Stiffness e Synthesis Pressure</li>
+<li>Cosmologia e risoluzione strutturale del settore oscuro</li>
+<li>Unificazione Quantum–General Relativity</li>
+<li>Meccanica relativistica ristretta e inerzia</li>
+<li>Termodinamica e processi fisici irreversibili</li>
+<li>Synthesis Anchor e risoluzione delle singolarità dai principi primi</li>
+<li>Dinamica strutturale indipendente dalla scala</li>
+<li>Previsioni fisiche quantitative e falsificabili</li>
+</ul>
+
+<h3>Il Treatise on Substrate Physics</h3>
+
+<p>
+Lo sviluppo teorico del Synthesis Framework è presentato nel <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, un corpus sistematico che espone l&rsquo;intera derivazione in sequenza continua: dai principi fondamentali del substrato e dalle leggi native fino al recupero della meccanica quantistica, della gravitazione, del Modello Standard, della cosmologia, del comportamento del settore oscuro e della risoluzione delle singolarità.
+</p>
+
+<h3>Principio guida</h3>
+
+<p><strong>La realtà fisica forma un tutto organico</strong> con un&rsquo;origine strutturale comune. Il Synthesis Framework deriva quell&rsquo;origine dal Substrato e ricostruisce i domini della fisica come una gerarchia continua di struttura, dinamica e fenomeni osservabili.</p>
+
+<h3>Obiettivo scientifico</h3>
+
+<p>
+L&rsquo;obiettivo dell&rsquo;ISFP è stabilire una descrizione della realtà fisica completa, internamente coerente e verificabile quantitativamente dai principi primi, in cui i principali domini della fisica moderna emergano da una base strutturale comune.
+</p>
+
+<h3>Stato</h3>
+
+<p>
+L&rsquo;Istituto opera come ente di ricerca indipendente. Il suo programma è centrato sullo sviluppo, sulla formulazione matematica, sulla pubblicazione e sulla verificabilità empirica del <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> e del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>.
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Institute of Structural Foundations of Physics (ISFP)</strong> es un instituto de investigación independiente dedicado al estudio desde primeros principios de los fundamentos estructurales de la realidad física.
+</p>
+
+<p>
+A través de los 17 volúmenes del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, el ISFP desarrolla el Synthesis Framework: una arquitectura matemática unificada—el <em>Substrate Paradigm</em>—que deriva la estructura mecánica del Sustrato subyacente desde primeros principios y reconstruye la física establecida como manifestaciones sucesivas a través de las escalas.
+</p>
+
+<h3>El Synthesis Framework</h3>
+
+<p>
+El <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> parte de los primeros principios del sustrato en lugar de leyes fenomenológicas separadas. Su formulación nativa establece las magnitudes estructurales, campos, tensores, constantes y relaciones rectoras del Sustrato y deriva su correspondencia con la física observable.
+</p>
+<ul>
+<li><strong>A nivel macroscópico:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) y Synthesis Pressure (<strong><em>P</em></strong>) actúan como los módulos principales del vacío que rigen la resistencia estructural y la expansión a gran escala.</li>
+<li><strong>A nivel interno:</strong> las once constantes canónicas del sustrato forman una jerarquía invariante normalizada que gobierna estabilidad, acoplamiento, transporte, cuantización, resonancia, inercia, geometría, entropía, topología, escala e interacción recursiva.</li>
+</ul>
+
+<h3>Áreas de investigación</h3>
+
+<ul>
+<li>Estructura del sustrato y física desde primeros principios</li>
+<li>Física cuántica e interacción gauge</li>
+<li>Generación de masa y Triadic Genesis</li>
+<li>Gravitación y Synthesis Tensor</li>
+<li>Vacuum Stiffness y Synthesis Pressure</li>
+<li>Cosmología y resolución estructural del sector oscuro</li>
+<li>Unificación Quantum–General Relativity</li>
+<li>Mecánica relativista especial e inercia</li>
+<li>Termodinámica y procesos físicos irreversibles</li>
+<li>Synthesis Anchor y resolución de singularidades desde primeros principios</li>
+<li>Dinámica estructural independiente de la escala</li>
+<li>Predicciones físicas cuantitativas y falsables</li>
+</ul>
+
+<h3>El Treatise on Substrate Physics</h3>
+
+<p>
+El desarrollo teórico del Synthesis Framework se presenta en el <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, una obra sistemática que expone la derivación completa en secuencia continua: desde los principios fundamentales del sustrato y las leyes nativas hasta la recuperación de la mecánica cuántica, la gravitación, el Modelo Estándar, la cosmología, el comportamiento del sector oscuro y la resolución de singularidades.
+</p>
+
+<h3>Principio rector</h3>
+
+<p><strong>La realidad física forma un todo orgánico</strong> con un origen estructural común. El Synthesis Framework deriva ese origen desde el Sustrato y reconstruye los dominios de la física como una jerarquía continua de estructura, dinámica y fenómenos observables.</p>
+
+<h3>Objetivo científico</h3>
+
+<p>
+El objetivo del ISFP es establecer una descripción de la realidad física completa, internamente coherente y contrastable cuantitativamente desde primeros principios, en la que los dominios principales de la física moderna surjan de una base estructural común.
+</p>
+
+<h3>Estado</h3>
+
+<p>
+El Instituto opera como instituto de investigación independiente. Su programa se centra en el desarrollo, la formulación matemática, la publicación y la contrastabilidad empírica del <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> y del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>.
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Institute of Structural Foundations of Physics (ISFP)</strong> ist ein unabhängiges Forschungsinstitut, das sich der Untersuchung der strukturellen Grundlagen der physikalischen Realität aus Grundprinzipien widmet.
+</p>
+
+<p>
+Durch den 17-bändigen <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> entwickelt das ISFP das Synthesis Framework: eine einheitliche mathematische Architektur—das <em>Substrate Paradigm</em>—, die die mechanische Struktur des zugrunde liegenden Substrats aus Grundprinzipien ableitet und die etablierte Physik als aufeinanderfolgende Manifestationen über Skalen hinweg rekonstruiert.
+</p>
+
+<h3>Das Synthesis Framework</h3>
+
+<p>
+Das <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> geht von den Grundprinzipien des Substrats aus statt von getrennten phänomenologischen Gesetzen. Seine native Formulierung legt die strukturellen Größen, Felder, Tensoren, Konstanten und bestimmenden Beziehungen des Substrats fest und leitet deren Entsprechung zur beobachtbaren Physik ab.
+</p>
+<ul>
+<li><strong>Auf makroskopischer Ebene:</strong> Vacuum Stiffness (<strong><em>K</em></strong>) und Synthesis Pressure (<strong><em>P</em></strong>) wirken als die wesentlichen Vakuummoduli, die strukturellen Widerstand und großräumige Expansion steuern.</li>
+<li><strong>Auf interner Ebene:</strong> Die elf kanonischen Substratkonstanten bilden eine normierte invariante Hierarchie, die Stabilität, Kopplung, Transport, Quantisierung, Resonanz, Trägheit, Geometrie, Entropie, Topologie, Skalierung und rekursive Wechselwirkung bestimmt.</li>
+</ul>
+
+<h3>Forschungsbereiche</h3>
+
+<ul>
+<li>Substratstruktur und Physik aus Grundprinzipien</li>
+<li>Quantenphysik und Eichwechselwirkung</li>
+<li>Massenerzeugung und Triadic Genesis</li>
+<li>Gravitation und der Synthesis Tensor</li>
+<li>Vacuum Stiffness und Synthesis Pressure</li>
+<li>Kosmologie und strukturelle Auflösung des dunklen Sektors</li>
+<li>Vereinigung von Quantenmechanik und Allgemeiner Relativitätstheorie</li>
+<li>Spezielle relativistische Mechanik und Trägheit</li>
+<li>Thermodynamik und irreversible physikalische Prozesse</li>
+<li>Synthesis Anchor und Singularitätsauflösung aus Grundprinzipien</li>
+<li>Skalenunabhängige Strukturdynamik</li>
+<li>Quantitative und falsifizierbare physikalische Vorhersagen</li>
+</ul>
+
+<h3>Der Treatise on Substrate Physics</h3>
+
+<p>
+Die theoretische Entwicklung des Synthesis Framework wird im <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> dargestellt—einem systematischen Werk, das die vollständige Ableitung in fortlaufender Folge präsentiert: von den grundlegenden Substratprinzipien und nativen Gesetzen über die Wiedergewinnung von Quantenmechanik, Gravitation, Standardmodell, Kosmologie und Dark-Sector-Verhalten bis hin zur Singularitätsauflösung.
+</p>
+
+<h3>Leitprinzip</h3>
+
+<p><strong>Die physikalische Realität bildet ein organisches Ganzes</strong> mit einem gemeinsamen strukturellen Ursprung. Das Synthesis Framework leitet diesen Ursprung aus dem Substrat ab und rekonstruiert die Bereiche der Physik als kontinuierliche Hierarchie aus Struktur, Dynamik und beobachtbaren Phänomenen.</p>
+
+<h3>Wissenschaftliches Ziel</h3>
+
+<p>
+Das Ziel des ISFP ist es, eine vollständige, intern konsistente und quantitativ überprüfbare Beschreibung der physikalischen Realität aus Grundprinzipien zu schaffen, in der die Hauptbereiche der modernen Physik aus einem gemeinsamen strukturellen Fundament hervorgehen.
+</p>
+
+<h3>Status</h3>
+
+<p>
+Das Institut arbeitet als unabhängiges Forschungsinstitut. Sein Forschungsprogramm konzentriert sich auf Entwicklung, mathematische Formulierung, Veröffentlichung und empirische Überprüfbarkeit des <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> und des <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>.
+</p>
+</div>
 
 </main>
 
@@ -388,6 +528,32 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 © 2026 Mohan Vaishnav. All rights reserved. The original content of the Treatise on Substrate Physics and of this website, including graphics, diagrams, and visualizations, may not be reproduced, republished, or redistributed without prior written permission of the copyright holder, except as permitted by applicable law.
 </p>
 </footer>
+
+<script>
+var PAGE_META = {
+en: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'Independent Research Institute' },
+hi: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'स्वतंत्र शोध संस्थान' },
+gu: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'સ્વતંત્ર સંશોધન સંસ્થા' },
+it: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'Istituto di Ricerca Indipendente' },
+es: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'Instituto de Investigación Independiente' },
+de: { title: 'Institute of Structural Foundations of Physics (ISFP)', heading: 'Unabhängiges Forschungsinstitut' }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.textContent = PAGE_META[lang].heading;
+}
+}
+</script>
 
 </body>
 </html>

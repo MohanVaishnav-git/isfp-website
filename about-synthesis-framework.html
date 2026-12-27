@@ -3,18 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>About the Synthesis Framework | ISFP</title>
 <link rel="stylesheet" href="style.css">
 <script src="nav.js?v=20261216" defer></script>
 
 <style>
-
 main h1 {
 font-size: 2rem;
 font-weight: 700;
+text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main h2 {
@@ -37,6 +75,14 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main ul {
@@ -55,250 +101,46 @@ main li:last-child {
 margin-bottom: 0;
 }
 
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
+}
 </style>
-
-
 </head>
 
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="index.html">Home</a>
-<a href="about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a> 
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings, 
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <main>
 
-<h1 style="text-align:center;">About the Synthesis Framework</h1>
+<h1 id="page-title" style="text-align:center;">About the Synthesis Framework</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <h3>The Problem of Disconnected Pillars in Modern Physics</h3>
 
 <p>
@@ -388,11 +230,474 @@ Across the 17-volume <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_bla
 <li><strong><em>Synthesis Gravitational Theory</em></strong></li>
 <li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
 </ul>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<h3>आधुनिक भौतिकी के असंबद्ध स्तंभों की समस्या</h3>
+
+<p>
+आधुनिक भौतिकी अत्यंत सटीक किंतु वैचारिक रूप से असंबद्ध स्तंभों पर टिकी है। Quantum Mechanics (सूक्ष्म कणों की यांत्रिकी) प्रायिकतामूलक तरंग-गतिकी से सूक्ष्म जगत को नियंत्रित करती है; General Relativity (गुरुत्वाकर्षण और दिक्-काल का सापेक्षतावाद) वक्रता के माध्यम से दिक्-काल का वर्णन करती है; Standard Model गेज सममितियों से कण-अंतःक्रियाओं की व्याख्या करता है; और ब्रह्मांडविज्ञान dark matter व dark energy के सहारे वृहत्-पैमाने के विकास को मॉडल करता है। प्रत्येक अपने क्षेत्र में काम करता है, पर कोई भी साझा उद्गम या तार्किक रूप से सतत समग्रता नहीं बनाता।
+</p>
+
+<p>
+Synthesis Framework भौतिक यथार्थ को अलग-अलग नियमों का संग्रह नहीं, बल्कि एक गहरे मूल माध्यम—<strong>substrate</strong>—से उत्पन्न सुसंगत संरचना के रूप में प्रस्तुत करता है, जो दो मूल संरचनात्मक प्राचलों से संचालित है:
+</p>
+
+<ul>
+<li><strong>Vacuum Stiffness (<em>K</em>):</strong> विरूपण के प्रति substrate का आंतरिक प्रतिरोध—संरचना, निरंतरता और पुनर्स्थापक व्यवहार को नियंत्रित करने वाला स्थिरकारी पक्ष।</li>
+<li><strong>Synthesis Pressure (<em>P</em>):</strong> प्रकटीकरण, विस्तार और गत्यात्मक विकास की प्रेरक प्रवृत्ति—गति, विभेदन और परिवर्तन उत्पन्न करने वाला जनक पक्ष।</li>
+</ul>
+
+<p>
+<em>K</em> और <em>P</em> की अंतःक्रिया से भौतिक परिघटनाओं का संपूर्ण वर्णक्रम उभरता है।
+</p>
+
+<h3>व्युत्पत्ति की दिशा: Substrate से प्रेक्षणीय राशियों तक</h3>
+
+<p>
+यह ढाँचा कठोर रूप से substrate के प्रथम सिद्धांतों (first principles) से आगे बढ़ता है। मूल राशियाँ, नियम और गणितीय संरचनाएँ प्रेक्षणीय भौतिकी से जुड़ने से पहले स्वयं substrate से व्युत्पन्न की जाती हैं। अतः स्थापित सिद्धांत और ज्ञात परिघटनाएँ स्वतंत्र अभिधारणाओं के बजाय पूर्ण substrate सूत्रीकरण के परिणाम के रूप में आती हैं।
+</p>
+
+<ul>
+<li><strong>ज्यामिति और गुरुत्व:</strong> दिक्-काल की वक्रता मूल नहीं है; यह <em>K</em> और <em>P</em> के अंतर्गत substrate की प्रतिक्रिया के रूप में उभरती है। गुरुत्व स्वतंत्र बल के बजाय substrate के भीतर संरचनात्मक असंतुलन से आता है।</li>
+<li><strong>Quantum Mechanics:</strong> तरंग-फलन substrate की वास्तविक उत्तेजन-विधा को दर्शाता है, जहाँ प्रायिकता उत्तेजन-घनत्व के रूप में उत्पन्न होती है। संकारक, अनिश्चितता और विकास-समीकरण बाहरी अभिगृहीतों के बजाय कला-गतिकी से निकलते हैं।</li>
+<li><strong>Standard Model:</strong> गेज सममितियाँ substrate उत्तेजनाओं की सममिति-संरचनाओं के रूप में उभरती हैं। युग्मन स्थिरांक और अंतःक्रिया-प्रबलताएँ स्वतंत्र निवेश के बजाय substrate अवस्था के फलन बनती हैं।</li>
+</ul>
+
+<h3>नियामक अनुपात: <em>P/K</em></h3>
+
+<p>
+इस ढाँचे का एक केंद्रीय चरण <em>P/K</em> अनुपात को भौतिक यथार्थ के नियामक चर के रूप में पहचानना है। ऊर्जा-पैमाने, अंतःक्रिया-प्रबलताएँ और ब्रह्मांडीय विकास <em>P/K</em> से शासित होते हैं: ऊर्जा-पैमाने (विद्युत-दुर्बल और महा-एकीकरण पैमानों सहित) substrate की आंतरिक stiffness से मापित <em>P/K</em> के विशिष्ट मानों से आते हैं, जबकि ब्रह्मांडीय विस्तार का इतिहास <em>K</em> के सापेक्ष <em>P</em> के विकास से निकलता है—जिससे स्वतंत्र स्फीति-क्षेत्रों या dark energy प्राचलों की आवश्यकता समाप्त होती है। इससे एक एकीकृत शृंखला बनती है:
+</p>
+
+<p style="text-align:center;">
+<strong>
+<em>P/K</em> &rarr; <em>z</em> &rarr; <em>E</em> &rarr; <em>g<sub>i</sub></em> &rarr; <em>H(z)</em>
+</strong>
+</p>
+
+<p>
+भौतिक पैमानों और विस्तार-इतिहास से लेकर ब्रह्मांड के पूर्ण गत्यात्मक जीवन-चक्र तक फैली हुई, <em>P/K</em> एक ऐसी विकासात्मक निर्देशांक है जो कण भौतिकी और ब्रह्मांडविज्ञान को एक ही मूल गतिकी की भिन्न अभिव्यक्तियों के रूप में जोड़ती है।
+</p>
+
+<h3>प्रथम-सिद्धांत पुनर्प्राप्ति और मूल संरचनाएँ</h3>
+
+<p>
+युग्मन स्थिरांक, द्रव्यमान-पैमाने और ब्रह्मांडीय प्राचलों को स्वतंत्र रूप से जोड़ने के बजाय, यह ढाँचा General Relativity, Quantum Mechanics, विशिष्ट सापेक्षिक यांत्रिकी, गेज सिद्धांत, Standard Model, मूल स्थिरांकों और वृहत् ब्रह्मांडीय संरचना को साझा substrate गतिकी से पुनर्निर्मित करके मनमानापन समाप्त करता है—आधुनिक भौतिकी की उपलब्धियों को सुरक्षित रखते हुए साझा उद्गम देता है। अपने पूर्ण रूप में इसने इन क्षेत्रों में संरचनात्मक एकीकरण और ब्रह्मांडीय प्रेक्षणों से सुसंगत संबंध स्थापित किया है।
+</p>
+
+<p>
+इस पुनर्प्राप्ति से स्वतंत्र रूप से, पूर्ण ढाँचा एक स्व-निहित मूल substrate सूत्रीकरण खड़ा करता है, जो इन पर आधारित है:
+</p>
+
+<ul>
+<li><strong>मूल संरचनाएँ:</strong> <em>Synthesis Tensor</em>, <em>Synthesis Anchor</em> और <em>Substrate Mass–Energy Equivalence Equation</em>, जिन्हें स्पष्ट पत्राचार से प्रेक्षणीय राशियों से जोड़ने के पहले मूल रूप से व्युत्पन्न किया गया है।</li>
+<li><strong>ग्यारह विहित substrate स्थिरांक:</strong> विमाहीन अपरिवर्तनीय राशियाँ जो उसी मूल substrate से उभरती हैं और भौतिक यथार्थ के संरचनात्मक संगठन व पुनरावर्ती गतिकी को नियंत्रित करती हैं।</li>
+</ul>
+
+<h3>संरचनात्मक अनिवार्यता और Substrate Paradigm</h3>
+
+<p>
+अपने अंतिम रूप में यह ढाँचा प्रायोगिक शुद्धता से संरचनात्मक अनिवार्यता की ओर बढ़ता है और substrate प्राचलों व भौतिक यथार्थ के बीच एकैकी (bijective) संबंध स्थापित करता है:
+</p>
+
+<p style="text-align:center;">
+<strong>
+(<em>K, P</em>) &harr; All Physical Phenomena
+</strong>
+</p>
+
+<p>
+परवर्ती खंड इस ढाँचे को <strong>Substrate Paradigm</strong> में विकसित करते हैं—विहित substrate स्थिरांकों और उनकी स्थानीय-से-ब्रह्मांडीय पुनर्निर्माण क्षमता पर आधारित स्थिर प्रचालनात्मक वास्तुकला। यह क्वांटम संरचना, ब्रह्मांडविज्ञान, dark-sector समाधान, ऊष्मागतिकी, विशिष्ट सापेक्षिक यांत्रिकी, गुरुत्व, Synthesis Anchor द्वारा विलक्षणता-समाधान और वृहत् परिघटनाविज्ञान को एक गणितीय प्रणाली में जोड़ता है।
+</p>
+
+<h3>भविष्यवाणियाँ और मौलिक सिद्धांत</h3>
+
+<p>
+17 खंडों के <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> में यह ढाँचा क्रमिक रूप से विकसित होता है—substrate प्रथम सिद्धांतों से लेकर स्थापित भौतिकी की पुनर्प्राप्ति, मूल substrate नियमों के सूत्रीकरण और एकीकृत संरचनात्मक वर्णन तक—जहाँ प्रत्येक खंड इस सतत वास्तुकला की एक अलग परत को संबोधित करता है। इस शृंखला के भीतर Synthesis Framework <strong>50 से अधिक मात्रात्मक भविष्यवाणियाँ</strong> देता है, जिन्हें प्रेक्षण से सीधे परखा और प्रयोगात्मक रूप से falsify किया जा सकता है। यह तीन मौलिक प्रथम-सिद्धांत सूत्रीकरण भी स्थापित करता है:
+</p>
+
+<ul>
+<li><strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong></li>
+<li><strong><em>Synthesis Gravitational Theory</em></strong></li>
+<li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
+</ul>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<h3>આધુનિક ભૌતિકશાસ્ત્રના અસંબદ્ધ સ્તંભોની સમસ્યા</h3>
+
+<p>
+આધુનિક ભૌતિકશાસ્ત્ર અત્યંત ચોક્કસ છતાં વૈચારિક રીતે અલગ સ્તંભો પર ઊભું છે. Quantum Mechanics (સૂક્ષ્મ કણોનું વિજ્ઞાન) સંભાવનાત્મક તરંગ-ગતિકીથી સૂક્ષ્મ જગતનું સંચાલન કરે છે; General Relativity (ગુરુત્વાકર્ષણ અને અવકાશ-કાળનો સાપેક્ષતાવાદ) વક્રતા દ્વારા અવકાશ-કાળ વર્ણવે છે; Standard Model ગેજ સમમિતિઓથી કણ-આંતરક્રિયાઓ સમજાવે છે; અને બ્રહ્માંડવિજ્ઞાન dark matter તથા dark energy વડે વિશાળ વિકાસનું મોડેલ બનાવે છે. દરેક પોતાના ક્ષેત્રમાં કાર્ય કરે છે, પણ કોઈ સમાન ઉદ્ગમ કે સળંગ તાર્કિક સમગ્રતા રચતું નથી.
+</p>
+
+<p>
+Synthesis Framework ભૌતિક વાસ્તવિકતાને છૂટાછવાયા નિયમોનો સમૂહ નહીં, પણ ઊંડા મૂળ માધ્યમ—<strong>substrate</strong>—માંથી ઉદ્ભવતી સુસંગત રચના તરીકે રજૂ કરે છે, જે બે પાયાના માળખાકીય પરિમાણોથી સંચાલિત છે:
+</p>
+
+<ul>
+<li><strong>Vacuum Stiffness (<em>K</em>):</strong> વિકૃતિ સામે substrateનો આંતરિક પ્રતિકાર—રચના, સાતત્ય અને પુનઃસ્થાપક વર્તનને નિયંત્રિત કરતું સ્થિરકારી પાસું.</li>
+<li><strong>Synthesis Pressure (<em>P</em>):</strong> પ્રગટીકરણ, વિસ્તરણ અને ગત્યાત્મક વિકાસ તરફની પ્રેરક વૃત્તિ—ગતિ, ભેદ અને પરિવર્તન સર્જતું જનક પાસું.</li>
+</ul>
+
+<p>
+<em>K</em> અને <em>P</em>ની આંતરક્રિયામાંથી ભૌતિક ઘટનાઓનો સંપૂર્ણ વર્ણપટ ઊપસે છે.
+</p>
+
+<h3>તારવણીની દિશા: Substrateથી અવલોકનીય રાશિઓ સુધી</h3>
+
+<p>
+આ માળખું સખત રીતે substrateના પ્રથમ સિદ્ધાંતો (first principles) પરથી આગળ વધે છે. મૂળ રાશિઓ, નિયમો અને ગાણિતિક રચનાઓ અવલોકનીય ભૌતિકશાસ્ત્ર સાથે જોડાતા પહેલાં substrateમાંથી જ તારવવામાં આવે છે. તેથી સ્થાપિત સિદ્ધાંતો અને જાણીતી ઘટનાઓ સ્વતંત્ર ધારણાઓને બદલે પૂર્ણ substrate સૂત્રીકરણના પરિણામરૂપે આવે છે.
+</p>
+
+<ul>
+<li><strong>ભૂમિતિ અને ગુરુત્વાકર્ષણ:</strong> અવકાશ-કાળની વક્રતા મૂળભૂત નથી; તે <em>K</em> અને <em>P</em> હેઠળ substrateના પ્રતિસાદરૂપે ઊપસે છે. ગુરુત્વાકર્ષણ સ્વતંત્ર બળને બદલે substrateમાં માળખાકીય અસંતુલનમાંથી આવે છે.</li>
+<li><strong>Quantum Mechanics:</strong> તરંગ-વિધેય substrateના વાસ્તવિક ઉત્તેજન-સ્વરૂપને દર્શાવે છે, જ્યાં સંભાવના ઉત્તેજન-ઘનતા રૂપે ઉદ્ભવે છે. ઓપરેટરો, અનિશ્ચિતતા અને વિકાસ-સમીકરણો બાહ્ય અભિગૃહીતોને બદલે કળા-ગતિકીમાંથી આવે છે.</li>
+<li><strong>Standard Model:</strong> ગેજ સમમિતિઓ substrate ઉત્તેજનાઓની સમમિતિ-રચનાઓ તરીકે ઊપસે છે. જોડાણ અચળાંકો અને આંતરક્રિયા-બળો સ્વતંત્ર ઇનપુટને બદલે substrate સ્થિતિના વિધેય બને છે.</li>
+</ul>
+
+<h3>નિયામક ગુણોત્તર: <em>P/K</em></h3>
+
+<p>
+આ માળખાનું કેન્દ્રીય પગલું <em>P/K</em> ગુણોત્તરને ભૌતિક વાસ્તવિકતાના નિયમન ચલ તરીકે ઓળખવાનું છે. ઊર્જા-સ્તરો, આંતરક્રિયા-બળો અને બ્રહ્માંડીય વિકાસ <em>P/K</em>થી નિયંત્રિત થાય છે: ઊર્જા-સ્તરો (ઇલેક્ટ્રોવીક અને ગ્રાન્ડ યુનિફિકેશન સ્તરો સહિત) substrateની આંતરિક stiffness વડે માપાંકિત <em>P/K</em>ના ચોક્કસ મૂલ્યોમાંથી આવે છે, જ્યારે બ્રહ્માંડીય વિસ્તરણનો ઇતિહાસ <em>K</em>ની સાપેક્ષે <em>P</em>ના વિકાસમાંથી મળે છે—જેનાથી સ્વતંત્ર ઇન્ફ્લેશન ક્ષેત્રો કે dark energy પરિમાણોની જરૂર રહેતી નથી. આ એકીકૃત શૃંખલા આપે છે:
+</p>
+
+<p style="text-align:center;">
+<strong>
+<em>P/K</em> &rarr; <em>z</em> &rarr; <em>E</em> &rarr; <em>g<sub>i</sub></em> &rarr; <em>H(z)</em>
+</strong>
+</p>
+
+<p>
+ભૌતિક સ્તરો અને વિસ્તરણ-ઇતિહાસથી માંડીને બ્રહ્માંડના સંપૂર્ણ ગત્યાત્મક જીવન-ચક્ર સુધી વિસ્તરેલો <em>P/K</em> એવો વિકાસાત્મક નિર્દેશાંક છે જે કણ ભૌતિકશાસ્ત્ર અને બ્રહ્માંડવિજ્ઞાનને એક જ મૂળ ગતિકીની ભિન્ન અભિવ્યક્તિ તરીકે જોડે છે.
+</p>
+
+<h3>પ્રથમ-સિદ્ધાંત પુનઃપ્રાપ્તિ અને મૂળ રચનાઓ</h3>
+
+<p>
+જોડાણ અચળાંકો, દળ-સ્તરો અને બ્રહ્માંડીય પરિમાણો સ્વતંત્ર રીતે ઉમેરવાને બદલે, આ માળખું General Relativity, Quantum Mechanics, વિશિષ્ટ સાપેક્ષતાવાદી યંત્રશાસ્ત્ર, ગેજ સિદ્ધાંત, Standard Model, મૂળ અચળાંકો અને વિશાળ બ્રહ્માંડીય રચનાને સમાન substrate ગતિકીમાંથી પુનર્નિર્મિત કરીને મનસ્વીતા દૂર કરે છે—આધુનિક ભૌતિકશાસ્ત્રની સફળતા જાળવીને સમાન ઉદ્ગમ આપે છે. તેના પૂર્ણ સૂત્રીકરણમાં આ ક્ષેત્રોમાં માળખાકીય એકીકરણ અને બ્રહ્માંડીય અવલોકનો સાથે સુસંગત જોડાણ સધાયું છે.
+</p>
+
+<p>
+આ પુનઃપ્રાપ્તિથી સ્વતંત્ર રીતે, પૂર્ણ માળખું સ્વયંસંપૂર્ણ મૂળ substrate સૂત્રીકરણ સ્થાપે છે, જે આના પર આધારિત છે:
+</p>
+
+<ul>
+<li><strong>મૂળ રચનાઓ:</strong> <em>Synthesis Tensor</em>, <em>Synthesis Anchor</em> અને <em>Substrate Mass–Energy Equivalence Equation</em>, જે સ્પષ્ટ પત્રાચારથી અવલોકનીય રાશિઓ સાથે જોડાતા પહેલાં મૂળ રૂપે તારવવામાં આવ્યા છે.</li>
+<li><strong>અગિયાર પ્રમાણભૂત substrate અચળાંકો:</strong> પરિમાણરહિત અપરિવર્તનીય રાશિઓ જે એ જ મૂળ substrateમાંથી ઊપસે છે અને ભૌતિક વાસ્તવિકતાના માળખાકીય સંગઠન તથા પુનરાવર્તી ગતિકીનું સંચાલન કરે છે.</li>
+</ul>
+
+<h3>માળખાકીય અનિવાર્યતા અને Substrate Paradigm</h3>
+
+<p>
+તેના અંતિમ સ્વરૂપમાં આ માળખું પ્રાયોગિક ચોકસાઈથી માળખાકીય અનિવાર્યતા તરફ આગળ વધે છે અને substrate પરિમાણો તથા ભૌતિક વાસ્તવિકતા વચ્ચે એકૈકી (bijective) સંબંધ સ્થાપે છે:
+</p>
+
+<p style="text-align:center;">
+<strong>
+(<em>K, P</em>) &harr; All Physical Phenomena
+</strong>
+</p>
+
+<p>
+પાછળના ખંડો આ માળખાને <strong>Substrate Paradigm</strong>માં વિકસાવે છે—પ્રમાણભૂત substrate અચળાંકો અને તેમની સ્થાનિક-થી-બ્રહ્માંડીય પુનર્નિર્માણ ક્ષમતા પર આધારિત સ્થિર કાર્યકારી સ્થાપત્ય. તે ક્વોન્ટમ રચના, બ્રહ્માંડવિજ્ઞાન, dark-sector નિરાકરણ, ઉષ્માગતિકી, વિશિષ્ટ સાપેક્ષતાવાદી યંત્રશાસ્ત્ર, ગુરુત્વાકર્ષણ, Synthesis Anchor દ્વારા વિલક્ષણતા-નિરાકરણ અને વિશાળ ઘટનાવિજ્ઞાનને ગાણિતિક પ્રણાલીમાં જોડે છે.
+</p>
+
+<h3>આગાહીઓ અને મૌલિક સિદ્ધાંતો</h3>
+
+<p>
+17 ખંડના <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>માં આ માળખું ક્રમિક રીતે વિકસે છે—substrate પ્રથમ સિદ્ધાંતોથી સ્થાપિત ભૌતિકશાસ્ત્રની પુનઃપ્રાપ્તિ, મૂળ substrate નિયમોના સૂત્રીકરણ અને એકીકૃત માળખાકીય વર્ણન સુધી—જ્યાં દરેક ખંડ આ સળંગ સ્થાપત્યના અલગ સ્તરને સંબોધે છે. આ શૃંખલામાં Synthesis Framework <strong>50થી વધુ માત્રાત્મક આગાહીઓ</strong> આપે છે, જે અવલોકન સામે સીધી મૂકીને પ્રાયોગિક રીતે falsify કરી શકાય છે. તે ત્રણ મૌલિક પ્રથમ-સિદ્ધાંત સૂત્રીકરણો પણ સ્થાપે છે:
+</p>
+
+<ul>
+<li><strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong></li>
+<li><strong><em>Synthesis Gravitational Theory</em></strong></li>
+<li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
+</ul>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<h3>Il problema dei pilastri sconnessi nella fisica moderna</h3>
+
+<p>
+La fisica moderna poggia su pilastri notevolmente precisi ma concettualmente sconnessi. La Quantum Mechanics governa il mondo microscopico tramite dinamiche d&rsquo;onda probabilistiche; la General Relativity descrive lo spaziotempo attraverso la curvatura; il Modello Standard rende conto delle interazioni tra particelle mediante simmetrie di gauge; e la cosmologia modella l&rsquo;evoluzione su larga scala usando dark matter e dark energy. Ciascuno funziona nel proprio dominio, ma nessuno nasce da un&rsquo;origine comune né forma un tutto logicamente continuo.
+</p>
+
+<p>
+Il Synthesis Framework presenta la realtà fisica non come un insieme di leggi separate, ma come un&rsquo;unica struttura coerente che nasce da un mezzo soggiacente più profondo—il <strong>substrate</strong>—governato da due parametri strutturali fondamentali:
+</p>
+
+<ul>
+<li><strong>Vacuum Stiffness (<em>K</em>):</strong> la resistenza intrinseca del substrate alla deformazione—l&rsquo;aspetto stabilizzante che governa struttura, continuità e comportamento restaurativo.</li>
+<li><strong>Synthesis Pressure (<em>P</em>):</strong> la tendenza motrice verso manifestazione, espansione ed evoluzione dinamica—l&rsquo;aspetto generativo che produce moto, differenziazione e cambiamento.</li>
+</ul>
+
+<p>
+Dall&rsquo;interazione tra <em>K</em> e <em>P</em> emerge l&rsquo;intero spettro dei fenomeni fisici.
+</p>
+
+<h3>Direzione di derivazione: dal substrate agli osservabili</h3>
+
+<p>
+Il framework procede rigorosamente dai principi primi del substrate. Grandezze native, leggi e strutture matematiche sono derivate direttamente dal substrate prima di essere collegate alla fisica osservabile. Teorie consolidate e fenomeni noti emergono quindi come conseguenze della formulazione completata del substrate, anziché essere assunti come postulati indipendenti.
+</p>
+
+<ul>
+<li><strong>Geometria e gravità:</strong> la curvatura dello spaziotempo non è fondamentale; nasce come risposta del substrate sotto <em>K</em> e <em>P</em>. La gravità emerge da uno squilibrio strutturale interno al substrate, non come forza indipendente.</li>
+<li><strong>Quantum Mechanics:</strong> la funzione d&rsquo;onda rappresenta un modo reale di eccitazione del substrate, con la probabilità che emerge come densità di eccitazione. Operatori, indeterminazione ed equazioni di evoluzione seguono dalla dinamica di fase.</li>
+<li><strong>Modello Standard:</strong> le simmetrie di gauge emergono come strutture di simmetria delle eccitazioni del substrate. Costanti di accoppiamento e intensità di interazione diventano funzioni dello stato del substrate.</li>
+</ul>
+
+<h3>Il rapporto regolatore: <em>P/K</em></h3>
+
+<p>
+Un passaggio centrale del framework è individuare il rapporto <em>P/K</em> come variabile regolatrice della realtà fisica. Scale energetiche, intensità di interazione ed evoluzione cosmologica sono governate da <em>P/K</em>: le scale energetiche (comprese quelle elettrodebole e di grande unificazione) nascono da valori specifici di <em>P/K</em> scalati dalla stiffness intrinseca del substrate, mentre la storia dell&rsquo;espansione cosmica segue l&rsquo;evoluzione di <em>P</em> rispetto a <em>K</em>—eliminando campi d&rsquo;inflazione indipendenti o parametri di dark energy. Ciò produce un&rsquo;unica catena unificata:
+</p>
+
+<p style="text-align:center;">
+<strong>
+<em>P/K</em> &rarr; <em>z</em> &rarr; <em>E</em> &rarr; <em>g<sub>i</sub></em> &rarr; <em>H(z)</em>
+</strong>
+</p>
+
+<p>
+Estendendosi dalle scale fisiche e dalla storia dell&rsquo;espansione fino all&rsquo;intero ciclo vitale dinamico dell&rsquo;universo, <em>P/K</em> funge da coordinata evolutiva unica che unisce fisica delle particelle e cosmologia.
+</p>
+
+<h3>Recupero dai principi primi e costrutti nativi</h3>
+
+<p>
+Invece di introdurre separatamente costanti di accoppiamento, scale di massa e parametri cosmologici, il framework mira a eliminare l&rsquo;arbitrarietà ricostruendo General Relativity, Quantum Mechanics, meccanica relativistica ristretta, teoria di gauge, Modello Standard, costanti fondamentali e struttura cosmologica a partire da dinamiche comuni del substrate, mantenendo i successi della fisica moderna e offrendo un&rsquo;origine unificata.
+</p>
+
+<p>
+Indipendentemente da questo recupero, il framework completato stabilisce una formulazione nativa autonoma del substrate costruita attorno a:
+</p>
+
+<ul>
+<li><strong>Costrutti principali:</strong> il <em>Synthesis Tensor</em>, il <em>Synthesis Anchor</em> e la <em>Substrate Mass–Energy Equivalence Equation</em>, derivati nativamente prima del collegamento agli osservabili.</li>
+<li><strong>Le undici costanti canoniche del substrate:</strong> invarianti adimensionali emergenti dallo stesso substrate, che governano organizzazione strutturale e dinamica ricorsiva della realtà fisica.</li>
+</ul>
+
+<h3>Necessità strutturale e Substrate Paradigm</h3>
+
+<p>
+Nella sua forma finale, il framework passa dalla correttezza empirica alla necessità strutturale, stabilendo una relazione biiettiva tra parametri del substrate e realtà fisica:
+</p>
+
+<p style="text-align:center;">
+<strong>
+(<em>K, P</em>) &harr; All Physical Phenomena
+</strong>
+</p>
+
+<p>
+I volumi successivi sviluppano questo quadro nel <strong>Substrate Paradigm</strong>—un&rsquo;architettura operativa stabilizzata basata sulle costanti canoniche del substrate e sulla loro capacità di ricostruzione dal locale al cosmico, organizzando in un sistema matematico struttura quantistica, cosmologia, risoluzione del settore oscuro, termodinamica, meccanica relativistica ristretta, gravitazione, risoluzione delle singolarità tramite il Synthesis Anchor e fenomenologia su larga scala.
+</p>
+
+<h3>Previsioni e teorie originali</h3>
+
+<p>
+Nei 17 volumi del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, il framework si sviluppa progressivamente—dai principi primi del substrate al recupero della fisica consolidata, alla formulazione delle leggi native e a una descrizione strutturale unificata. All&rsquo;interno della serie, il Synthesis Framework produce <strong>oltre 50 previsioni quantitative</strong> confrontabili con l&rsquo;osservazione e falsificabili sperimentalmente, oltre a tre formulazioni teoriche originali dai principi primi:
+</p>
+
+<ul>
+<li><strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong></li>
+<li><strong><em>Synthesis Gravitational Theory</em></strong></li>
+<li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
+</ul>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<h3>El problema de los pilares desconectados en la física moderna</h3>
+
+<p>
+La física moderna se apoya en pilares notablemente precisos pero desconectados en lo conceptual. La Quantum Mechanics rige el mundo microscópico mediante dinámicas de ondas probabilísticas; la General Relativity describe el espaciotiempo a través de la curvatura; el Modelo Estándar explica las interacciones de partículas mediante simetrías gauge; y la cosmología modela la evolución a gran escala con dark matter y dark energy. Cada uno funciona en su ámbito, pero ninguno surge de un origen común ni forma un todo lógicamente continuo.
+</p>
+
+<p>
+El Synthesis Framework presenta la realidad física no como un conjunto de leyes separadas, sino como una estructura coherente única que surge de un medio subyacente más profundo—el <strong>substrate</strong>—regido por dos parámetros estructurales fundamentales:
+</p>
+
+<ul>
+<li><strong>Vacuum Stiffness (<em>K</em>):</strong> la resistencia intrínseca del substrate a la deformación—el aspecto estabilizador que rige estructura, continuidad y conducta restauradora.</li>
+<li><strong>Synthesis Pressure (<em>P</em>):</strong> la tendencia impulsora hacia la manifestación, la expansión y la evolución dinámica—el aspecto generativo que produce movimiento, diferenciación y cambio.</li>
+</ul>
+
+<p>
+De la interacción entre <em>K</em> y <em>P</em> emerge el espectro completo de los fenómenos físicos.
+</p>
+
+<h3>Dirección de derivación: del substrate a los observables</h3>
+
+<p>
+El marco avanza estrictamente desde los primeros principios del substrate. Las magnitudes nativas, leyes y estructuras matemáticas se derivan directamente del substrate antes de vincularse con la física observable. Las teorías consolidadas y los fenómenos conocidos surgen así como consecuencias de la formulación completada del substrate, y no como postulados independientes.
+</p>
+
+<ul>
+<li><strong>Geometría y gravedad:</strong> la curvatura del espaciotiempo no es fundamental; surge como respuesta del substrate bajo <em>K</em> y <em>P</em>. La gravedad emerge de un desequilibrio estructural interno del substrate, no como fuerza independiente.</li>
+<li><strong>Quantum Mechanics:</strong> la función de onda representa un modo real de excitación del substrate, con la probabilidad surgiendo como densidad de excitación. Operadores, incertidumbre y ecuaciones de evolución siguen a la dinámica de fase.</li>
+<li><strong>Modelo Estándar:</strong> las simetrías gauge emergen como estructuras de simetría de las excitaciones del substrate. Constantes de acoplamiento e intensidades de interacción pasan a ser funciones del estado del substrate.</li>
+</ul>
+
+<h3>La razón rectora: <em>P/K</em></h3>
+
+<p>
+Un paso central del marco es identificar la razón <em>P/K</em> como variable rectora de la realidad física. Escalas de energía, intensidades de interacción y evolución cosmológica quedan regidas por <em>P/K</em>: las escalas de energía (incluidas la electrodébil y la de gran unificación) surgen de valores específicos de <em>P/K</em> escalados por la stiffness intrínseca del substrate, mientras que la historia de expansión cósmica sigue la evolución de <em>P</em> respecto a <em>K</em>—eliminando campos de inflación independientes o parámetros de dark energy. Esto arroja una cadena unificada:
+</p>
+
+<p style="text-align:center;">
+<strong>
+<em>P/K</em> &rarr; <em>z</em> &rarr; <em>E</em> &rarr; <em>g<sub>i</sub></em> &rarr; <em>H(z)</em>
+</strong>
+</p>
+
+<p>
+Al extenderse desde las escalas físicas y la historia de expansión hasta el ciclo vital dinámico completo del universo, <em>P/K</em> actúa como coordenada evolutiva única que une física de partículas y cosmología.
+</p>
+
+<h3>Recuperación desde primeros principios y constructos nativos</h3>
+
+<p>
+En lugar de introducir por separado constantes de acoplamiento, escalas de masa y parámetros cosmológicos, el marco busca eliminar la arbitrariedad reconstruyendo General Relativity, Quantum Mechanics, mecánica relativista especial, teoría gauge, Modelo Estándar, constantes fundamentales y estructura cosmológica a partir de dinámicas comunes del substrate, preservando los éxitos de la física moderna con un origen unificado.
+</p>
+
+<p>
+De forma independiente a esta recuperación, el marco completado establece una formulación nativa autocontenida del substrate articulada en torno a:
+</p>
+
+<ul>
+<li><strong>Constructos centrales:</strong> el <em>Synthesis Tensor</em>, el <em>Synthesis Anchor</em> y la <em>Substrate Mass–Energy Equivalence Equation</em>, derivados de forma nativa antes de vinculárseles con observables.</li>
+<li><strong>Las once constantes canónicas del substrate:</strong> invariantes adimensionales que emergen del mismo substrate y rigen la organización estructural y la dinámica recursiva de la realidad física.</li>
+</ul>
+
+<h3>Necesidad estructural y Substrate Paradigm</h3>
+
+<p>
+En su forma final, el marco pasa de la corrección empírica a la necesidad estructural, estableciendo una relación biyectiva entre los parámetros del substrate y la realidad física:
+</p>
+
+<p style="text-align:center;">
+<strong>
+(<em>K, P</em>) &harr; All Physical Phenomena
+</strong>
+</p>
+
+<p>
+Los volúmenes posteriores desarrollan este marco en el <strong>Substrate Paradigm</strong>—una arquitectura operativa estabilizada sobre las constantes canónicas del substrate y su capacidad de reconstrucción de lo local a lo cósmico, organizando en un sistema matemático estructura cuántica, cosmología, resolución del sector oscuro, termodinámica, mecánica relativista especial, gravitación, resolución de singularidades mediante el Synthesis Anchor y fenomenología a gran escala.
+</p>
+
+<h3>Predicciones y teorías originales</h3>
+
+<p>
+A lo largo de los 17 volúmenes del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a>, el marco se desarrolla de forma progresiva—desde los primeros principios del substrate hasta la recuperación de la física establecida, la formulación de leyes nativas y una descripción estructural unificada. Dentro de esta serie, el Synthesis Framework produce <strong>más de 50 predicciones cuantitativas</strong> contrastables con la observación y falsables experimentalmente, además de tres formulaciones teóricas originales desde primeros principios:
+</p>
+
+<ul>
+<li><strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong></li>
+<li><strong><em>Synthesis Gravitational Theory</em></strong></li>
+<li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
+</ul>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<h3>Das Problem unverbundener Säulen in der modernen Physik</h3>
+
+<p>
+Die moderne Physik ruht auf bemerkenswert präzisen, doch konzeptionell unverbundenen Säulen. Die Quantum Mechanics beschreibt die mikroskopische Welt über probabilistische Wellendynamik; die General Relativity erfasst die Raumzeit durch Krümmung; das Standardmodell erklärt Teilchenwechselwirkungen über Eichsymmetrien; und die Kosmologie modelliert die großräumige Entwicklung mit Dark Matter und Dark Energy. Jeder Bereich funktioniert in seinem Rahmen, doch keiner entspringt einem gemeinsamen Ursprung oder bildet ein logisch geschlossenes Ganzes.
+</p>
+
+<p>
+Das Synthesis Framework stellt die physikalische Realität nicht als Sammlung getrennter Gesetze dar, sondern als eine einzige kohärente Struktur aus einem tiefer liegenden Medium—dem <strong>Substrate</strong>—gesteuert durch zwei grundlegende Strukturparameter:
+</p>
+
+<ul>
+<li><strong>Vacuum Stiffness (<em>K</em>):</strong> Der intrinsische Widerstand des Substrats gegen Verformung—der stabilisierende Aspekt, der Struktur, Kontinuität und rückstellendes Verhalten bestimmt.</li>
+<li><strong>Synthesis Pressure (<em>P</em>):</strong> Die treibende Tendenz zu Manifestation, Expansion und dynamischer Entwicklung—der generative Aspekt, der Bewegung, Differenzierung und Wandel hervorbringt.</li>
+</ul>
+
+<p>
+Aus dem Zusammenspiel von <em>K</em> und <em>P</em> entsteht das gesamte Spektrum physikalischer Phänomene.
+</p>
+
+<h3>Ableitungsrichtung: Vom Substrate zu den Observablen</h3>
+
+<p>
+Das Framework geht strikt von den Grundprinzipien des Substrats aus. Native Größen, Gesetze und mathematische Strukturen werden direkt aus dem Substrat abgeleitet, bevor sie mit der beobachtbaren Physik verknüpft werden. Etablierte Theorien und bekannte Phänomene ergeben sich daher als Konsequenzen der vollendeten Substratformulierung und nicht als unabhängige Postulate.
+</p>
+
+<ul>
+<li><strong>Geometrie und Gravitation:</strong> Raumzeitkrümmung ist nicht fundamental; sie entsteht als Reaktion des Substrats unter <em>K</em> und <em>P</em>. Gravitation erwächst aus einem strukturellen Ungleichgewicht im Substrat und nicht als unabhängige Kraft.</li>
+<li><strong>Quantum Mechanics:</strong> Die Wellenfunktion repräsentiert eine reale Anregungsmode des Substrats, wobei Wahrscheinlichkeit als Anregungsdichte entsteht. Operatoren, Unschärfe und Entwicklungsgleichungen folgen aus der Phasendynamik.</li>
+<li><strong>Standardmodell:</strong> Eichsymmetrien entstehen als Symmetriestrukturen von Substratanregungen. Kopplungskonstanten und Wechselwirkungsstärken werden zu Funktionen des Substratzustands.</li>
+</ul>
+
+<h3>Das leitende Verhältnis: <em>P/K</em></h3>
+
+<p>
+Ein zentraler Schritt des Frameworks besteht darin, das Verhältnis <em>P/K</em> als leitende Variable der physikalischen Realität zu bestimmen. Energieskalen, Wechselwirkungsstärken und kosmologische Entwicklung werden durch <em>P/K</em> gesteuert: Energieskalen (einschließlich der elektroschwachen und der großen Vereinigungsskala) ergeben sich aus bestimmten Werten von <em>P/K</em>, skaliert durch die intrinsische Stiffness des Substrats, während die kosmische Expansionsgeschichte der Entwicklung von <em>P</em> relativ zu <em>K</em> folgt—ohne separate Inflationsfelder oder Dark-Energy-Parameter. Dies ergibt eine einheitliche Kette:
+</p>
+
+<p style="text-align:center;">
+<strong>
+<em>P/K</em> &rarr; <em>z</em> &rarr; <em>E</em> &rarr; <em>g<sub>i</sub></em> &rarr; <em>H(z)</em>
+</strong>
+</p>
+
+<p>
+Von den physikalischen Skalen und der Expansionsgeschichte bis zum vollständigen dynamischen Lebenszyklus des Universums dient <em>P/K</em> als einzige Entwicklungskoordinate, die Teilchenphysik und Kosmologie verbindet.
+</p>
+
+<h3>Rekonstruktion aus Grundprinzipien und native Konstrukte</h3>
+
+<p>
+Anstatt Kopplungskonstanten, Massenskalen und kosmologische Parameter unabhängig einzuführen, zielt das Framework darauf ab, Willkür zu beseitigen, indem General Relativity, Quantum Mechanics, spezielle relativistische Mechanik, Eichtheorie, Standardmodell, fundamentale Konstanten und großräumige kosmologische Struktur aus einer gemeinsamen Substratdynamik rekonstruiert werden—unter Bewahrung der Erfolge der modernen Physik mit einem einheitlichen Ursprung.
+</p>
+
+<p>
+Unabhängig von dieser Rekonstruktion etabliert das vollendete Framework eine eigenständige native Substratformulierung rund um:
+</p>
+
+<ul>
+<li><strong>Kernkonstrukte:</strong> Den <em>Synthesis Tensor</em>, den <em>Synthesis Anchor</em> und die <em>Substrate Mass–Energy Equivalence Equation</em>, nativ abgeleitet vor der Verknüpfung mit Observablen.</li>
+<li><strong>Die elf kanonischen Substratkonstanten:</strong> Dimensionslose Invarianten aus demselben Substrat, welche die strukturelle Organisation und rekursive Dynamik der physikalischen Realität steuern.</li>
+</ul>
+
+<h3>Strukturelle Notwendigkeit und das Substrate Paradigm</h3>
+
+<p>
+In seiner Endform bewegt sich das Framework von empirischer Richtigkeit zu struktureller Notwendigkeit und etabliert eine bijektive Beziehung zwischen den Substratparametern und der physikalischen Realität:
+</p>
+
+<p style="text-align:center;">
+<strong>
+(<em>K, P</em>) &harr; All Physical Phenomena
+</strong>
+</p>
+
+<p>
+Die späteren Bände entwickeln dieses Framework zum <strong>Substrate Paradigm</strong>—einer stabilisierten Betriebsarchitektur auf Basis der kanonischen Substratkonstanten und ihrer Rekonstruktionsfähigkeit vom Lokalen bis zum Kosmischen, die Quantenstruktur, Kosmologie, Auflösung des dunklen Sektors, Thermodynamik, spezielle relativistische Mechanik, Gravitation, Singularitätsauflösung über den Synthesis Anchor und großräumige Phänomenologie in einem mathematischen System bündelt.
+</p>
+
+<h3>Vorhersagen und ursprüngliche Theorien</h3>
+
+<p>
+Über die 17 Bände des <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Treatise on Substrate Physics</em></a> entwickelt sich das Framework schrittweise—von den Grundprinzipien des Substrats über die Rekonstruktion etablierter Physik und die Formulierung nativer Gesetze bis zur einheitlichen Strukturbeschreibung. Innerhalb dieser Reihe liefert das Synthesis Framework <strong>über 50 quantitative Vorhersagen</strong>, die direkt mit Beobachtungen konfrontiert und experimentell falsifiziert werden können, sowie drei ursprüngliche Formulierungen aus Grundprinzipien:
+</p>
+
+<ul>
+<li><strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong></li>
+<li><strong><em>Synthesis Gravitational Theory</em></strong></li>
+<li><strong><em>Synthesis Singularity Resolution Theory</em></strong></li>
+</ul>
+</div>
 
 </main>
-
-
-
 
 <footer>
 Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthesis Framework © Mohan Vaishnav
@@ -400,6 +705,32 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 © 2026 Mohan Vaishnav. All rights reserved. The original content of the Treatise on Substrate Physics and of this website, including graphics, diagrams, and visualizations, may not be reproduced, republished, or redistributed without prior written permission of the copyright holder, except as permitted by applicable law.
 </p>
 </footer>
+
+<script>
+var PAGE_META = {
+en: { title: 'About the Synthesis Framework | ISFP', heading: 'About the Synthesis Framework' },
+hi: { title: 'About the Synthesis Framework | ISFP', heading: 'Synthesis Framework के बारे में' },
+gu: { title: 'About the Synthesis Framework | ISFP', heading: 'Synthesis Framework વિશે' },
+it: { title: 'About the Synthesis Framework | ISFP', heading: 'Informazioni sul Synthesis Framework' },
+es: { title: 'About the Synthesis Framework | ISFP', heading: 'Acerca del Synthesis Framework' },
+de: { title: 'About the Synthesis Framework | ISFP', heading: 'Über das Synthesis Framework' }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.textContent = PAGE_META[lang].heading;
+}
+}
+</script>
 
 </body>
 </html>

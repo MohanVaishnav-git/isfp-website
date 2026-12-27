@@ -167,6 +167,7 @@ MAIN CONTENT
 <button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
 <button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
 <button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
 </div>
 </div>
 
@@ -315,6 +316,35 @@ MAIN CONTENT
 </div>
 </div>
 
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p class="brief-subtitle">Das Framework eines Forschers aus Ahmedabad zur Vereinigung der Hauptbereiche der Physik</p>
+
+<p class="interview-date"><strong>Ahmedabad, Indien</strong></p>
+
+<h2>Die Prämisse</h2>
+
+<p>Die moderne Physik stützt sich auf getrennte Regelwerke für verschiedene Skalen—Allgemeine Relativitätstheorie für Gravitation und Kosmos, Quantenmechanik für subatomare Teilchen sowie unbestätigte Ergänzungen wie Dunkle Materie und Dunkle Energie, um großräumige Beobachtungen in Einklang zu bringen. Das in über 11 Jahren Forschung von dem in Ahmedabad ansässigen Forscher Mohan Vaishnav entwickelte <strong>Synthesis Framework</strong> (<em>Treatise on Substrate Physics</em>, Bände I–XVII) untersucht, ob diese Phänomene aus einem einzigen kontinuierlichen physikalischen Medium—einem grundlegenden <strong>Substrat</strong>—hervorgehen, das durch feste intrinsische Eigenschaften bestimmt wird statt durch getrennte, skalenspezifische Korrekturen.</p>
+
+<h2>Kernideen in einfachen Worten</h2>
+
+<ul>
+<li><strong>Raum als aktives Medium:</strong> Anstatt den leeren Raum als passiven Hintergrund zu behandeln, modelliert das Framework ihn als kontinuierliches physikalisches Medium mit messbarer <strong>Vakuumsteifigkeit</strong> (<em>vacuum stiffness</em>, \(K = 11.350\)) und <strong>Synthesedruck</strong> (<em>synthesis pressure</em>, \(P = 0.6900\)). Teilchen, Trägheit und Gravitation entstehen als lokalisierte Zustände und Spannungen dieses Substrats.</li>
+
+<li><strong>Gleichgewicht über alle Skalen:</strong> Über den <strong>Synthesis Tensor</strong> (eine einheitliche Bilanz aus Steifigkeit, Druck und Dehnung) und den <strong>Self-Interaction Modulus</strong> (die Fähigkeit des Substrats zur Selbstkohäsion) organisieren sich Systeme natürlich in dichte <strong>Kerne</strong> (<em>Cores</em>) und ausgedehnte <strong>Peripherien</strong> (<em>Peripheries</em>)—wodurch flache galaktische Rotationskurven und die großräumige kosmische Expansion ohne Dunkle-Materie-Halos oder eine separate kosmologische Konstante (\(\Lambda\)) erklärt werden.</li>
+
+<li><strong>Falsifizierbare Prüfung und intellektuelle Offenheit:</strong> Da die Kernparameter in allen sechzehn technischen Bänden fest bleiben und nicht phänomenweise angepasst werden, liefert die Abhandlung über 50 quantitative, falsifizierbare Vorhersagen für galaktische Dynamik, Kosmologie und kompakte Objekte. Obwohl die interne mathematische Konsistenz der Herleitungen vollständig ist, beruht die empirische Geltung strikt auf unabhängigen Beobachtungstests.</li>
+
+<li><strong>176 Sonette in 17 Bänden:</strong> Ungewöhnlich für eine Abhandlung der theoretischen Physik ist Poesie in die gesamte Architektur verwoben: Jeder der sechzehn technischen Bände eröffnet mit einem Widmungssonett und einem Danksagungssonett zu Ehren wegweisender Wissenschaftler (32 Sonette) und gipfelt in Band XVII—einer eigenständigen Sammlung von 144 strengen zehnsilbigen jambischen Pentameter-Sonetten (insgesamt 176), welche die physikalische und philosophische Kohärenz der Abhandlung verdichtet.</li>
+</ul>
+
+<div class="brief-callout">
+<h2>Verfügbarkeit für Interviews und Medien</h2>
+
+<p>Verfügbar für Print-Interviews, Q&amp;A-Beiträge und schriftliche Kommentare zu theoretischen Grundlagen, der Philosophie wissenschaftlicher Vereinigung sowie der Schnittstelle zwischen mathematischer Strenge und klassischem Versmaß. Anfragen können über die <a href="../contact.html" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">ISFP-Kontaktseite</a> geleitet werden.</p>
+</div>
+</div>
+
 </main>
 
 <!-- ==================================================
@@ -334,11 +364,12 @@ en: { title: 'Press Brief & Media Overview | ISFP', heading: 'Press Brief & Medi
 hi: { title: 'प्रेस ब्रीफ़ और मीडिया अवलोकन | ISFP', heading: 'प्रेस ब्रीफ़ और मीडिया अवलोकन' },
 gu: { title: 'પ્રેસ બ્રીફ અને મીડિયા રૂપરેખા | ISFP', heading: 'પ્રેસ બ્રીફ અને મીડિયા રૂપરેખા' },
 it: { title: 'Comunicato stampa e panoramica per i media | ISFP', heading: 'Comunicato stampa e panoramica per i media' },
-es: { title: 'Nota de prensa y resumen para medios | ISFP', heading: 'Nota de prensa y resumen para medios' }
+es: { title: 'Nota de prensa y resumen para medios | ISFP', heading: 'Nota de prensa y resumen para medios' },
+de: { title: 'Pressemitteilung & Medienübersicht | ISFP', heading: 'Pressemitteilung & Medienübersicht' }
 };
 
 function setLang(lang) {
-['en', 'hi', 'gu', 'it', 'es'].forEach(function(code) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
 var block = document.getElementById('lang-' + code);
 var btn = document.getElementById('btn-' + code);
 if (block) block.style.display = (code === lang) ? 'block' : 'none';

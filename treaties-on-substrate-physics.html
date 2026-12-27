@@ -3,18 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Treatise on Substrate Physics | ISFP</title>
 <link rel="stylesheet" href="style.css">
 <script src="nav.js?v=20261216" defer></script>
 
 <style>
-
 main h1 {
 font-size: 2rem;
 font-weight: 700;
+text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main h2 {
@@ -37,6 +75,12 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p {
+line-height: 1.75;
 }
 
 .volume-link {
@@ -48,265 +92,57 @@ text-decoration: none;
 text-decoration: underline;
 }
 
-</style>
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
 
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
+}
+</style>
 </head>
 
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="index.html">Home</a>
-<a href="about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a> 
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings, 
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <main>
 
-<h1 style="text-align:center;">Treatise on Substrate Physics</h1>
+<h1 id="page-title" style="text-align:center;">Treatise on Substrate Physics</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
 By Mohan Vaishnav
 </p>
 
-<!-- ========================================= -->
-<!-- TREATISE ON SUBSTRATE PHYSICS -->
-<!-- ========================================= -->
-
 <p>
 The <em>Treatise on Substrate Physics</em>
-develops the <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> 
-through the following interconnected volumes, each establishing a distinct stage in the first-principles reconstruction of physical reality from the underlying substrate and each constituting an independent monograph in itself. 
-<strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">Click here</a> 
+develops the <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a>
+through the following interconnected volumes, each establishing a distinct stage in the first-principles reconstruction of physical reality from the underlying substrate and each constituting an independent monograph in itself.
+<strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">Click here</a>
 to visit the Amazon page for all volumes of the Treatise (print and Kindle), and click any volume title below to open its specially priced Indian Edition.</strong>
 </p>
-
 
 <h3>
 <a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">
@@ -479,7 +315,7 @@ This Volume presents the conceptual architecture of the framework in poetic form
 </p>
 
 <p>
-<strong>Across the <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a></strong>, 
+<strong>Across the <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a></strong>,
 the Synthesis Framework produces more than 50 quantitative predictions expressed as definite mathematical relations yielding testable physical consequences, providing direct empirical routes for confrontation with observation and experimental falsification. It also establishes three original first-principles theoretical formulations: the <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, the <strong><em>Synthesis Gravitational Theory</em></strong>, and the <strong><em>Synthesis Singularity Resolution Theory</em></strong>.
 </p>
 
@@ -490,6 +326,377 @@ Spanning Quantum Physics, quantum measurement, the unification of Quantum Mechan
 <p>
 <strong>In addition to these volumes</strong>, the Synthesis Framework is presented in a structured visual, conceptual, and mathematical form through this website of the Institute of Structural Foundations of Physics (ISFP). Functioning as an interactive laboratory, its staged modules link concepts, equations, and graphical representations into a single coherent progression across print and digital media, allowing readers to engage dynamically with the complete expression of the framework.
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
+लेखक: मोहन वैष्णव
+</p>
+
+<p>
+<em>Treatise on Substrate Physics</em>, <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> को परस्पर संबद्ध खंडों के माध्यम से विकसित करता है; प्रत्येक खंड मूल substrate से भौतिक यथार्थ के प्रथम-सिद्धांत पुनर्निर्माण का एक विशिष्ट चरण स्थापित करता है और स्वयं में एक स्वतंत्र मोनोग्राफ है। <strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">यहाँ क्लिक करें</a> और Treatise के सभी खंडों (प्रिंट व Kindle) के लिए Amazon पृष्ठ देखें, या नीचे किसी भी खंड के शीर्षक पर क्लिक करके उसका Indian Edition खोलें।</strong>
+</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड I: <em>The Architecture of the Universe: Gravity, Matter, and the Hidden Structure of the Substrate</em></a></h3>
+<p>यह खंड ढाँचे की वैचारिक और संरचनात्मक सत्तामीमांसा स्थापित करता है: त्रिआयामी vacuum fields, उभरती Vacuum Stiffness व Synthesis Pressure, और substrate यांत्रिकी की ज्यामितीय प्रतिक्रिया के रूप में गुरुत्व।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड II: <em>Quantum Physics in the Synthesis Framework</em></a></h3>
+<p>यह खंड क्वांटम परिघटनाओं—तरंग-फलन, प्रायिकता क्षेत्र, क्वांटित अवस्थाएँ, कण-निर्माण, vacuum fluctuations और उत्तेजनाओं—को substrate गतिकी से पुनर्निर्मित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड III: <em>The First-Principles Recovery of Quantum Measurement from the Substrate</em></a></h3>
+<p>यह खंड संपूर्ण क्वांटम मापन प्रक्रिया को substrate गतिकी से व्युत्पन्न करता है और मापन, परिणाम-यथार्थ तथा अवस्था-चयन को Recursive Equilibrium के परिणाम के रूप में स्पष्ट करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iv/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड IV: <em>The First-Principles Unification of Quantum Mechanics and General Relativity from the Substrate</em></a></h3>
+<p>यह खंड साझा substrate आधार से Quantum Mechanics और General Relativity का पूर्ण प्रथम-सिद्धांत एकीकरण स्थापित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-v/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड V: <em>The First-Principles Derivation of Symmetry from the Substrate</em></a></h3>
+<p>यह खंड वैश्विक व स्थानीय सममितियों, gauge fields, अंतःक्रियाओं, सममिति-भंग, द्रव्यमान और एकीकरण को पुनरावर्ती substrate संतुलन से व्युत्पन्न करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vi/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड VI: <em>The First-Principles Realization of the Standard Model from the Substrate</em></a></h3>
+<p>यह खंड gauge अंतःक्रियाओं, मूल कणों और Standard Model को substrate गतिकी की उभरती अभिव्यक्ति के रूप में पुनर्निर्मित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड VII: <em>Substrate Realization, Dark Sector Resolution and Closure</em></a></h3>
+<p>यह खंड substrate के भौतिक साकार रूप को पूर्ण करता है, dark sector का समाधान देता है, Synthesis Tensor सूत्रबद्ध करता है और गणितीय-वैचारिक संवरण स्थापित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-viii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड VIII: <em>The First-Principles Standard Physics Recovery from the Substrate</em></a></h3>
+<p>यह खंड substrate संतुलन से भौतिक यथार्थ की स्थापित संरचना को पुनः प्राप्त करता है और ढाँचे की संरचनात्मक अनिवार्यता व प्रायोगिक संगति दर्शाता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ix/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड IX: <em>The Dynamics of the Substrate and the P/K Ratio</em></a></h3>
+<p>यह खंड <em>P/K</em> को मुख्य विकासात्मक निर्देशांक और ऊर्जा-उद्गम के रूप में विकसित करता है, तथा शृंखला <em>P/K</em> → <em>z</em> → <em>E</em> → <em>g</em><sub>i</sub> → <em>H</em> के साथ ब्रह्मांडीय विस्तार जोड़ता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-x/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड X: <em>Genesis of the Eleven Dimensionless Substrate Constants</em></a></h3>
+<p>यह खंड ग्यारह विहित substrate स्थिरांक व्युत्पन्न करता है, जो Substrate Self-Interaction Modulus <em>γ</em><sub>S</sub> और <em>K</em>, <em>P</em> से इसके संबंध में परिणत होते हैं।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xi/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XI: <em>The First-Principles Reconstruction of Physical Reality from the Eleven Substrate Constants</em></a></h3>
+<p>यह खंड मूल भौतिक स्थिरांकों और प्रेक्षणीय राशियों को विहित substrate स्थिरांकों के पूर्ण पदानुक्रम से सीधे पुनर्निर्मित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XII: <em>Implications of the Eleven Substrate Constants for the Substrate Paradigm</em></a></h3>
+<p>यह खंड substrate स्थिरांकों के व्यापक भौतिक निहितार्थ पूर्ण करता है और ढाँचे को Recursive Simultaneity व <em>γ</em><sub>S</sub> Engineering तक फैलाता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XIII: <em>The First-Principles Recovery of Special Relativistic Mechanics from the Substrate</em></a></h3>
+<p>यह खंड सापेक्षिक यांत्रिकी का मूल substrate सूत्रीकरण विकसित करता है, Substrate Mass–Energy Equivalence Equation स्थापित करता है और Lorentz transformations व समय-विस्तारण पुनः प्राप्त करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiv/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XIV: <em>The Synthesis Gravitational Theory and Singularity Resolution</em></a></h3>
+<p>यह खंड गुरुत्वीय क्षेत्र को पूर्ण करता है, Synthesis Tensor सूत्रबद्ध करता है और पारंपरिक singularities के स्थान पर परिमित Synthesis Anchors रखता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xv/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XV: <em>The Substrate Ontology Mathematical Theory of Physics</em></a></h3>
+<p>यह खंड substrate सत्तामीमांसा से भौतिकी का गणितीय सिद्धांत स्थापित करता है और भौतिक यथार्थ को एक जैविक समग्रता में जोड़ता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvi/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XVI: <em>The Signature Contributions of the Synthesis Framework</em></a></h3>
+<p>यह खंड ढाँचे के प्रमुख वैज्ञानिक योगदान प्रस्तुत करता है और Core–Periphery पदानुक्रम (Galactic Core व Cosmic Core) को स्थापित करता है।</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvii/" target="_blank" rel="noopener noreferrer" class="volume-link">खंड XVII: <em>Sonnets of Substrate: Poetic Expression of the Synthesis Framework</em></a></h3>
+<p>यह खंड ढाँचे की वैचारिक वास्तुकला को काव्य-रूप में प्रस्तुत करता है और sonnets की शृंखला के माध्यम से संपूर्ण Treatise का सार देता है।</p>
+
+<p>
+<strong>संपूर्ण <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a> में</strong>, Synthesis Framework 50 से अधिक मात्रात्मक भविष्यवाणियाँ देता है और तीन मौलिक प्रथम-सिद्धांत सूत्रीकरण स्थापित करता है: <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, <strong><em>Synthesis Gravitational Theory</em></strong> और <strong><em>Synthesis Singularity Resolution Theory</em></strong>।
+</p>
+
+<p>
+ये सत्रह खंड भौतिकी के प्रमुख क्षेत्रों को एक सुसंगत समग्रता में जोड़ते हैं। <em>Synthesis Framework इन खंडों में विभाजित नहीं है; बल्कि इनके माध्यम से अभिव्यक्त होता है।</em>
+</p>
+
+<p>
+<strong>इन खंडों के अतिरिक्त</strong>, Synthesis Framework को Institute of Structural Foundations of Physics (ISFP) के इस वेब-पोर्टल पर दृश्य, वैचारिक और गणितीय रूप में प्रस्तुत किया गया है।
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
+લેખક: મોહન વૈષ્ણવ
+</p>
+
+<p>
+<em>Treatise on Substrate Physics</em>, <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a>ને પરસ્પર જોડાયેલા ખંડો દ્વારા વિકસાવે છે; દરેક ખંડ મૂળ substrate પરથી ભૌતિક વાસ્તવિકતાના પ્રથમ-સિદ્ધાંત પુનર્નિર્માણનો સ્પષ્ટ તબક્કો સ્થાપે છે અને પોતે સ્વતંત્ર મોનોગ્રાફ છે. <strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">અહીં ક્લિક કરો</a> અને Treatiseના તમામ ખંડો (પ્રિન્ટ અને Kindle) માટે Amazon પૃષ્ઠ જુઓ, અથવા નીચેના કોઈપણ ખંડના શીર્ષક પર ક્લિક કરીને તેનું Indian Edition ખોલો.</strong>
+</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ I: <em>The Architecture of the Universe: Gravity, Matter, and the Hidden Structure of the Substrate</em></a></h3>
+<p>આ ખંડ માળખાની વૈચારિક અને માળખાકીય સત્તામીમાંસા સ્થાપે છે: ત્રિઅંગી vacuum fields, ઊભરતી Vacuum Stiffness અને Synthesis Pressure, તથા substrate યાંત્રિકતાના ભૌમિતિક પ્રતિસાદરૂપે ગુરુત્વાકર્ષણ.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ II: <em>Quantum Physics in the Synthesis Framework</em></a></h3>
+<p>આ ખંડ ક્વોન્ટમ ઘટનાઓ—તરંગ-વિધેયો, સંભાવના ક્ષેત્રો, ક્વોન્ટિત અવસ્થાઓ, કણ-રચના, vacuum fluctuations અને ઉત્તેજનાઓ—ને substrate ગતિકીમાંથી પુનર્નિર્મિત કરે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ III: <em>The First-Principles Recovery of Quantum Measurement from the Substrate</em></a></h3>
+<p>આ ખંડ સંપૂર્ણ ક્વોન્ટમ માપન પ્રક્રિયાને substrate ગતિકીમાંથી તારવે છે અને માપન, પરિણામ-સાકારતા અને અવસ્થા-પસંદગીને Recursive Equilibriumના પરિણામરૂપે સ્પષ્ટ કરે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iv/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ IV: <em>The First-Principles Unification of Quantum Mechanics and General Relativity from the Substrate</em></a></h3>
+<p>આ ખંડ સમાન substrate પાયા પરથી Quantum Mechanics અને General Relativityનું સંપૂર્ણ પ્રથમ-સિદ્ધાંત એકીકરણ સ્થાપે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-v/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ V: <em>The First-Principles Derivation of Symmetry from the Substrate</em></a></h3>
+<p>આ ખંડ વૈશ્વિક અને સ્થાનિક સમમિતિઓ, gauge fields, આંતરક્રિયાઓ, સમમિતિ-ભંગ, દળ અને એકીકરણને પુનરાવર્તી substrate સંતુલનમાંથી તારવે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vi/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ VI: <em>The First-Principles Realization of the Standard Model from the Substrate</em></a></h3>
+<p>આ ખંડ gauge આંતરક્રિયાઓ, મૂળ કણો અને Standard Modelને substrate ગતિકીની ઊભરતી અભિવ્યક્તિ તરીકે પુનર્નિર્મિત કરે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ VII: <em>Substrate Realization, Dark Sector Resolution and Closure</em></a></h3>
+<p>આ ખંડ substrateના ભૌતિક સાકાર સ્વરૂપને પૂર્ણ કરે છે, dark sectorનું નિરાકરણ આપે છે, Synthesis Tensor સૂત્રબદ્ધ કરે છે અને ગાણિતિક-વૈચારિક સંવરણ સ્થાપે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-viii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ VIII: <em>The First-Principles Standard Physics Recovery from the Substrate</em></a></h3>
+<p>આ ખંડ substrate સંતુલનમાંથી ભૌતિક વાસ્તવિકતાની સ્થાપિત રચના પુનઃપ્રાપ્ત કરે છે અને માળખાની અનિવાર્યતા તથા પ્રાયોગિક સુસંગતતા દર્શાવે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ix/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ IX: <em>The Dynamics of the Substrate and the P/K Ratio</em></a></h3>
+<p>આ ખંડ <em>P/K</em>ને મુખ્ય વિકાસાત્મક નિર્દેશાંક અને ઊર્જા-ઉદ્ગમ તરીકે વિકસાવે છે, અને શૃંખલા <em>P/K</em> → <em>z</em> → <em>E</em> → <em>g</em><sub>i</sub> → <em>H</em> સાથે બ્રહ્માંડીય વિસ્તરણ જોડે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-x/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ X: <em>Genesis of the Eleven Dimensionless Substrate Constants</em></a></h3>
+<p>આ ખંડ અગિયાર પ્રમાણભૂત substrate અચળાંકો તારવે છે, જે Substrate Self-Interaction Modulus <em>γ</em><sub>S</sub> અને <em>K</em>, <em>P</em> સાથેના જોડાણમાં પરિણમે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xi/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XI: <em>The First-Principles Reconstruction of Physical Reality from the Eleven Substrate Constants</em></a></h3>
+<p>આ ખંડ મૂળ ભૌતિક અચળાંકો અને અવલોકનીય રાશિઓને પ્રમાણભૂત substrate અચળાંકોના પૂર્ણ પદાનુક્રમ પરથી સીધી પુનર્નિર્મિત કરે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XII: <em>Implications of the Eleven Substrate Constants for the Substrate Paradigm</em></a></h3>
+<p>આ ખંડ substrate અચળાંકોના વ્યાપક ભૌતિક પરિણામો પૂર્ણ કરે છે અને માળખાને Recursive Simultaneity તથા <em>γ</em><sub>S</sub> Engineering સુધી વિસ્તારે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XIII: <em>The First-Principles Recovery of Special Relativistic Mechanics from the Substrate</em></a></h3>
+<p>આ ખંડ સાપેક્ષતાવાદી યંત્રશાસ્ત્રનું મૂળ substrate સૂત્રીકરણ વિકસાવે છે, Substrate Mass–Energy Equivalence Equation સ્થાપે છે અને Lorentz transformations પુનઃપ્રાપ્ત કરે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiv/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XIV: <em>The Synthesis Gravitational Theory and Singularity Resolution</em></a></h3>
+<p>આ ખંડ ગુરુત્વીય ક્ષેત્રને પૂર્ણ કરે છે, Synthesis Tensor સૂત્રબદ્ધ કરે છે અને પરંપરાગત singularitiesને બદલે પરિમિત Synthesis Anchors મૂકે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xv/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XV: <em>The Substrate Ontology Mathematical Theory of Physics</em></a></h3>
+<p>આ ખંડ substrate સત્તામીમાંસામાંથી ભૌતિકશાસ્ત્રનો ગાણિતિક સિદ્ધાંત સ્થાપે છે અને ભૌતિક વાસ્તવિકતાને એક જૈવિક સમગ્રતામાં જોડે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvi/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XVI: <em>The Signature Contributions of the Synthesis Framework</em></a></h3>
+<p>આ ખંડ માળખાના મુખ્ય વૈજ્ઞાનિક યોગદાન રજૂ કરે છે અને Core–Periphery પદાનુક્રમ (Galactic Core અને Cosmic Core) સ્થાપે છે.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvii/" target="_blank" rel="noopener noreferrer" class="volume-link">ખંડ XVII: <em>Sonnets of Substrate: Poetic Expression of the Synthesis Framework</em></a></h3>
+<p>આ ખંડ માળખાની વૈચારિક રચનાને કાવ્ય-સ્વરૂપે રજૂ કરે છે અને sonnetsની શૃંખલા દ્વારા સમગ્ર Treatiseનો સાર આપે છે.</p>
+
+<p>
+<strong>સમગ્ર <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a>માં</strong>, Synthesis Framework 50થી વધુ માત્રાત્મક આગાહીઓ આપે છે અને ત્રણ મૌલિક પ્રથમ-સિદ્ધાંત સૂત્રીકરણ સ્થાપે છે: <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, <strong><em>Synthesis Gravitational Theory</em></strong> અને <strong><em>Synthesis Singularity Resolution Theory</em></strong>.
+</p>
+
+<p>
+આ સત્તર ખંડ ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રોને સુસંગત સમગ્રતામાં જોડે છે. <em>Synthesis Framework આ ખંડોમાં વિભાજિત નથી; પરંતુ તેમના માધ્યમથી વ્યક્ત થાય છે.</em>
+</p>
+
+<p>
+<strong>આ ખંડો ઉપરાંત</strong>, Synthesis Frameworkને Institute of Structural Foundations of Physics (ISFP)ના આ વેબ-પોર્ટલ પર દ્રશ્ય, વૈચારિક અને ગાણિતિક સ્વરૂપે રજૂ કરવામાં આવ્યું છે.
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
+Di Mohan Vaishnav
+</p>
+
+<p>
+Il <em>Treatise on Substrate Physics</em> sviluppa il <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> attraverso volumi interconnessi, ciascuno dei quali costituisce una monografia autonoma e una tappa distinta nella ricostruzione dai principi primi della realtà fisica. <strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">Clicca qui</a> per visitare la pagina Amazon di tutti i volumi (cartaceo e Kindle), oppure clicca sul titolo di un volume per aprirne l&rsquo;edizione indiana.</strong>
+</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume I: <em>The Architecture of the Universe: Gravity, Matter, and the Hidden Structure of the Substrate</em></a></h3>
+<p>Stabilisce l&rsquo;ontologia concettuale e strutturale del framework: campi di vuoto triadici, vacuum stiffness e synthesis pressure emergenti, e gravità come risposta geometrica del substrate.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume II: <em>Quantum Physics in the Synthesis Framework</em></a></h3>
+<p>Ricostruisce fenomeni quantistici—funzioni d&rsquo;onda, campi di probabilità, stati quantizzati, formazione di particelle e fluttuazioni del vuoto—a partire dalla dinamica del substrate.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume III: <em>The First-Principles Recovery of Quantum Measurement from the Substrate</em></a></h3>
+<p>Deriva l&rsquo;intero processo di misura quantistica dalla dinamica del substrate, risolvendo misura, realizzazione dell&rsquo;esito e selezione dello stato come conseguenze del Recursive Equilibrium.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume IV: <em>The First-Principles Unification of Quantum Mechanics and General Relativity from the Substrate</em></a></h3>
+<p>Stabilisce un&rsquo;unificazione completa dai principi primi di Quantum Mechanics e General Relativity a partire dal substrate comune.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-v/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume V: <em>The First-Principles Derivation of Symmetry from the Substrate</em></a></h3>
+<p>Deriva simmetrie globali e locali, campi di gauge, interazioni, rottura di simmetria, massa e unificazione dall&rsquo;equilibrio ricorsivo del substrate.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume VI: <em>The First-Principles Realization of the Standard Model from the Substrate</em></a></h3>
+<p>Ricostruisce interazioni di gauge, particelle elementari e Modello Standard come manifestazioni emergenti del substrate.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume VII: <em>Substrate Realization, Dark Sector Resolution and Closure</em></a></h3>
+<p>Completa la realizzazione fisica del substrate, risolve il settore oscuro, formula il Synthesis Tensor e stabilisce la chiusura matematica e concettuale.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-viii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume VIII: <em>The First-Principles Standard Physics Recovery from the Substrate</em></a></h3>
+<p>Recupera la struttura consolidata della realtà fisica dall&rsquo;equilibrio del substrate, mostrando necessità strutturale e coerenza empirica.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ix/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume IX: <em>The Dynamics of the Substrate and the P/K Ratio</em></a></h3>
+<p>Sviluppa <em>P/K</em> come coordinata evolutiva principale e origine energetica lungo la catena <em>P/K</em> → <em>z</em> → <em>E</em> → <em>g</em><sub>i</sub> → <em>H</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-x/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume X: <em>Genesis of the Eleven Dimensionless Substrate Constants</em></a></h3>
+<p>Deriva le undici costanti canoniche del substrate, culminando nel modulo di auto-interazione <em>γ</em><sub>S</sub> e nel suo legame con <em>K</em> e <em>P</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XI: <em>The First-Principles Reconstruction of Physical Reality from the Eleven Substrate Constants</em></a></h3>
+<p>Ricostruisce costanti fisiche fondamentali e grandezze osservabili direttamente dalla gerarchia completa delle costanti canoniche.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XII: <em>Implications of the Eleven Substrate Constants for the Substrate Paradigm</em></a></h3>
+<p>Completa le implicazioni fisiche più ampie, estendendo il framework a Recursive Simultaneity e <em>γ</em><sub>S</sub> Engineering.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XIII: <em>The First-Principles Recovery of Special Relativistic Mechanics from the Substrate</em></a></h3>
+<p>Sviluppa una formulazione nativa della meccanica relativistica, stabilisce la Substrate Mass–Energy Equivalence Equation e recupera le trasformazioni di Lorentz.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XIV: <em>The Synthesis Gravitational Theory and Singularity Resolution</em></a></h3>
+<p>Completa il settore gravitazionale, formula il Synthesis Tensor e sostituisce le singolarità classiche con Synthesis Anchors finiti.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XV: <em>The Substrate Ontology Mathematical Theory of Physics</em></a></h3>
+<p>Stabilisce la teoria matematica della fisica dall&rsquo;ontologia del substrate, unificando la realtà fisica come un Tutto Organico.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XVI: <em>The Signature Contributions of the Synthesis Framework</em></a></h3>
+<p>Presenta i principali contributi scientifici e stabilisce la gerarchia ricorsiva Core–Periphery (Galactic Core e Cosmic Core).</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volume XVII: <em>Sonnets of Substrate: Poetic Expression of the Synthesis Framework</em></a></h3>
+<p>Presenta l&rsquo;architettura concettuale del framework in forma poetica, offrendo una sintesi letteraria dell&rsquo;intero Trattato tramite sonetti.</p>
+
+<p>
+<strong>Nell&rsquo;intero <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a></strong>, il Synthesis Framework produce oltre 50 previsioni quantitative e tre formulazioni teoriche originali: <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, <strong><em>Synthesis Gravitational Theory</em></strong> e <strong><em>Synthesis Singularity Resolution Theory</em></strong>.
+</p>
+
+<p>
+Questi diciassette volumi uniscono organicamente i principali domini della fisica. <em>Il Synthesis Framework non è diviso tra questi volumi; piuttosto, si esprime attraverso di essi.</em>
+</p>
+
+<p>
+<strong>Oltre a questi volumi</strong>, il Synthesis Framework è presentato in forma visiva, concettuale e matematica su questo sito dell&rsquo;Institute of Structural Foundations of Physics (ISFP).
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
+Por Mohan Vaishnav
+</p>
+
+<p>
+El <em>Treatise on Substrate Physics</em> desarrolla el <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> mediante volúmenes interconectados, cada uno una monografía independiente y una etapa en la reconstrucción desde primeros principios de la realidad física. <strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">Haz clic aquí</a> para visitar la página de Amazon de todos los volúmenes (impreso y Kindle), o haz clic en el título de un volumen para abrir su edición india.</strong>
+</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen I: <em>The Architecture of the Universe: Gravity, Matter, and the Hidden Structure of the Substrate</em></a></h3>
+<p>Establece la ontología conceptual y estructural del marco: campos de vacío triádicos, vacuum stiffness y synthesis pressure emergentes, y gravedad como respuesta geométrica del sustrato.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen II: <em>Quantum Physics in the Synthesis Framework</em></a></h3>
+<p>Reconstruye fenómenos cuánticos—funciones de onda, campos de probabilidad, estados cuantizados, formación de partículas y fluctuaciones del vacío—desde la dinámica del sustrato.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen III: <em>The First-Principles Recovery of Quantum Measurement from the Substrate</em></a></h3>
+<p>Deriva el proceso completo de medición cuántica desde la dinámica del sustrato, resolviendo medición, realización del resultado y selección de estado como consecuencias del Recursive Equilibrium.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen IV: <em>The First-Principles Unification of Quantum Mechanics and General Relativity from the Substrate</em></a></h3>
+<p>Establece una unificación completa desde primeros principios de Quantum Mechanics y General Relativity a partir del sustrato común.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-v/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen V: <em>The First-Principles Derivation of Symmetry from the Substrate</em></a></h3>
+<p>Deriva simetrías globales y locales, campos gauge, interacciones, ruptura de simetría, masa y unificación a partir del equilibrio recursivo del sustrato.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen VI: <em>The First-Principles Realization of the Standard Model from the Substrate</em></a></h3>
+<p>Reconstruye interacciones gauge, partículas elementales y el Modelo Estándar como manifestaciones emergentes del sustrato.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen VII: <em>Substrate Realization, Dark Sector Resolution and Closure</em></a></h3>
+<p>Completa la realización física del sustrato, resuelve el sector oscuro, formula el Synthesis Tensor y establece el cierre matemático y conceptual.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-viii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen VIII: <em>The First-Principles Standard Physics Recovery from the Substrate</em></a></h3>
+<p>Recupera la estructura establecida de la realidad física desde el equilibrio del sustrato, mostrando necesidad estructural y consistencia empírica.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ix/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen IX: <em>The Dynamics of the Substrate and the P/K Ratio</em></a></h3>
+<p>Desarrolla <em>P/K</em> como coordenada evolutiva maestra y origen energético a lo largo de la cadena <em>P/K</em> → <em>z</em> → <em>E</em> → <em>g</em><sub>i</sub> → <em>H</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-x/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen X: <em>Genesis of the Eleven Dimensionless Substrate Constants</em></a></h3>
+<p>Deriva las once constantes canónicas del sustrato, culminando en el módulo de autointeracción <em>γ</em><sub>S</sub> y su vínculo con <em>K</em> y <em>P</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XI: <em>The First-Principles Reconstruction of Physical Reality from the Eleven Substrate Constants</em></a></h3>
+<p>Reconstruye constantes físicas fundamentales y magnitudes observables directamente desde la jerarquía completa de constantes canónicas.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XII: <em>Implications of the Eleven Substrate Constants for the Substrate Paradigm</em></a></h3>
+<p>Completa las implicaciones físicas más amplias, extendiendo el marco a Recursive Simultaneity y <em>γ</em><sub>S</sub> Engineering.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XIII: <em>The First-Principles Recovery of Special Relativistic Mechanics from the Substrate</em></a></h3>
+<p>Desarrolla una formulación nativa de la mecánica relativista, establece la Substrate Mass–Energy Equivalence Equation y recupera las transformaciones de Lorentz.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XIV: <em>The Synthesis Gravitational Theory and Singularity Resolution</em></a></h3>
+<p>Completa el sector gravitatorio, formula el Synthesis Tensor y sustituye las singularidades clásicas por Synthesis Anchors finitos.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xv/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XV: <em>The Substrate Ontology Mathematical Theory of Physics</em></a></h3>
+<p>Establece la teoría matemática de la física desde la ontología del sustrato, unificando la realidad física como un Todo Orgánico.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvi/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XVI: <em>The Signature Contributions of the Synthesis Framework</em></a></h3>
+<p>Presenta las principales contribuciones científicas y establece la jerarquía recursiva Core–Periphery (Galactic Core y Cosmic Core).</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvii/" target="_blank" rel="noopener noreferrer" class="volume-link">Volumen XVII: <em>Sonnets of Substrate: Poetic Expression of the Synthesis Framework</em></a></h3>
+<p>Presenta la arquitectura conceptual del marco en forma poética, ofreciendo una síntesis literaria del Tratado mediante sonetos.</p>
+
+<p>
+<strong>A lo largo del <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a></strong>, el Synthesis Framework produce más de 50 predicciones cuantitativas y tres formulaciones teóricas originales: <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, <strong><em>Synthesis Gravitational Theory</em></strong> y <strong><em>Synthesis Singularity Resolution Theory</em></strong>.
+</p>
+
+<p>
+Estos diecisiete volúmenes unen orgánicamente los ámbitos principales de la física. <em>El Synthesis Framework no está dividido entre estos volúmenes; más bien, se expresa a través de ellos.</em>
+</p>
+
+<p>
+<strong>Además de estos volúmenes</strong>, el Synthesis Framework se presenta en forma visual, conceptual y matemática en este sitio del Institute of Structural Foundations of Physics (ISFP).
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p style="text-align:center; font-size:1.05rem; font-weight:600; margin-top:-8px; margin-bottom:28px; color:#1e3a8a;">
+Von Mohan Vaishnav
+</p>
+
+<p>
+Der <em>Treatise on Substrate Physics</em> entwickelt das <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> in miteinander verknüpften Bänden; jeder Band bildet eine eigenständige Monografie und eine Stufe in der Rekonstruktion der physikalischen Realität aus Grundprinzipien. <strong><a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;">Hier klicken</a> für die Amazon-Seite aller Bände (Print und Kindle) oder auf einen Bandtitel klicken, um die indische Ausgabe zu öffnen.</strong>
+</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-i/" target="_blank" rel="noopener noreferrer" class="volume-link">Band I: <em>The Architecture of the Universe: Gravity, Matter, and the Hidden Structure of the Substrate</em></a></h3>
+<p>Legt die begriffliche und strukturelle Ontologie des Frameworks fest: triadische Vakuumfelder, emergente Vacuum Stiffness und Synthesis Pressure sowie Gravitation als geometrische Reaktion des Substrats.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band II: <em>Quantum Physics in the Synthesis Framework</em></a></h3>
+<p>Rekonstruiert Quantenphänomene—Wellenfunktionen, Wahrscheinlichkeitsfelder, quantisierte Zustände, Teilchenbildung und Vakuumfluktuationen—aus der Substratdynamik.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band III: <em>The First-Principles Recovery of Quantum Measurement from the Substrate</em></a></h3>
+<p>Leitet den vollständigen Quantenmessprozess aus der Substratdynamik ab und erklärt Messung, Ergebnisrealisierung und Zustandsauswahl als Folgen des Recursive Equilibrium.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-iv/" target="_blank" rel="noopener noreferrer" class="volume-link">Band IV: <em>The First-Principles Unification of Quantum Mechanics and General Relativity from the Substrate</em></a></h3>
+<p>Etabliert eine vollständige Vereinigung von Quantum Mechanics und General Relativity aus Grundprinzipien auf Basis des gemeinsamen Substrats.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-v/" target="_blank" rel="noopener noreferrer" class="volume-link">Band V: <em>The First-Principles Derivation of Symmetry from the Substrate</em></a></h3>
+<p>Leitet globale und lokale Symmetrien, Eichfelder, Wechselwirkungen, Symmetriebruch, Masse und Vereinigung aus dem rekursiven Substratgleichgewicht ab.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vi/" target="_blank" rel="noopener noreferrer" class="volume-link">Band VI: <em>The First-Principles Realization of the Standard Model from the Substrate</em></a></h3>
+<p>Rekonstruiert Eichwechselwirkungen, Elementarteilchen und das Standardmodell als emergente Manifestationen der Substratdynamik.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-vii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band VII: <em>Substrate Realization, Dark Sector Resolution and Closure</em></a></h3>
+<p>Vollendet die physikalische Realisierung des Substrats, löst den dunklen Sektor auf, formuliert den Synthesis Tensor und schafft den mathematisch-begrifflichen Abschluss.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-viii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band VIII: <em>The First-Principles Standard Physics Recovery from the Substrate</em></a></h3>
+<p>Gewinnt die etablierte Struktur der physikalischen Realität aus dem Substratgleichgewicht zurück und zeigt strukturelle Notwendigkeit sowie empirische Konsistenz.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-ix/" target="_blank" rel="noopener noreferrer" class="volume-link">Band IX: <em>The Dynamics of the Substrate and the P/K Ratio</em></a></h3>
+<p>Entwickelt <em>P/K</em> als leitende Evolutionskoordinate und Energieursprung entlang der Kette <em>P/K</em> → <em>z</em> → <em>E</em> → <em>g</em><sub>i</sub> → <em>H</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-x/" target="_blank" rel="noopener noreferrer" class="volume-link">Band X: <em>Genesis of the Eleven Dimensionless Substrate Constants</em></a></h3>
+<p>Leitet die elf kanonischen Substratkonstanten ab und mündet in den Selbstwechselwirkungsmodul <em>γ</em><sub>S</sub> sowie dessen Verbindung zu <em>K</em> und <em>P</em>.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xi/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XI: <em>The First-Principles Reconstruction of Physical Reality from the Eleven Substrate Constants</em></a></h3>
+<p>Rekonstruiert fundamentale Naturkonstanten und beobachtbare Größen direkt aus der vollständigen Hierarchie der kanonischen Substratkonstanten.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XII: <em>Implications of the Eleven Substrate Constants for the Substrate Paradigm</em></a></h3>
+<p>Vervollständigt die weiterreichenden physikalischen Konsequenzen und erweitert das Framework auf Recursive Simultaneity und <em>γ</em><sub>S</sub> Engineering.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XIII: <em>The First-Principles Recovery of Special Relativistic Mechanics from the Substrate</em></a></h3>
+<p>Entwickelt eine native Substratformulierung der relativistischen Mechanik, begründet die Substrate Mass–Energy Equivalence Equation und gewinnt Lorentz-Transformationen zurück.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xiv/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XIV: <em>The Synthesis Gravitational Theory and Singularity Resolution</em></a></h3>
+<p>Vervollständigt den Gravitationssektor, formuliert den Synthesis Tensor und ersetzt klassische Singularitäten durch endliche Synthesis Anchors.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xv/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XV: <em>The Substrate Ontology Mathematical Theory of Physics</em></a></h3>
+<p>Begründet die mathematische Physik aus der Substratontologie und vereint die physikalische Realität als ein organisches Ganzes.</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvi/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XVI: <em>The Signature Contributions of the Synthesis Framework</em></a></h3>
+<p>Stellt die zentralen wissenschaftlichen Beiträge dar und etabliert die rekursive Core–Periphery-Hierarchie (Galactic Core und Cosmic Core).</p>
+
+<h3><a href="https://store.pothi.com/book/mohan-vaishnav-treatise-substrate-physics-volume-xvii/" target="_blank" rel="noopener noreferrer" class="volume-link">Band XVII: <em>Sonnets of Substrate: Poetic Expression of the Synthesis Framework</em></a></h3>
+<p>Präsentiert die konzeptionelle Architektur des Frameworks in poetischer Form und verdichtet den gesamten Treatise in einer Sonettfolge.</p>
+
+<p>
+<strong>Im gesamten <a href="https://www.amazon.com/dp/B0HMQWQHMB" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a; text-decoration: underline;"><em>Treatise</em></a></strong> erzeugt das Synthesis Framework über 50 quantitative Vorhersagen sowie drei ursprüngliche Formulierungen aus Grundprinzipien: <strong><em>Substrate Ontology Mathematical Theory of Physics</em></strong>, <strong><em>Synthesis Gravitational Theory</em></strong> und <strong><em>Synthesis Singularity Resolution Theory</em></strong>.
+</p>
+
+<p>
+Diese siebzehn Bände vereinen die Hauptbereiche der Physik organisch zu einem Ganzen. <em>Das Synthesis Framework ist nicht auf diese Bände aufgeteilt; vielmehr drückt es sich durch sie aus.</em>
+</p>
+
+<p>
+<strong>Über diese Bände hinaus</strong> wird das Synthesis Framework auf dieser Website des Institute of Structural Foundations of Physics (ISFP) visuell, konzeptionell und mathematisch dargestellt.
+</p>
+</div>
 
 </main>
 
@@ -499,6 +706,32 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 © 2026 Mohan Vaishnav. All rights reserved. The original content of the Treatise on Substrate Physics and of this website, including graphics, diagrams, and visualizations, may not be reproduced, republished, or redistributed without prior written permission of the copyright holder, except as permitted by applicable law.
 </p>
 </footer>
+
+<script>
+var PAGE_META = {
+en: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Treatise on Substrate Physics' },
+hi: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Treatise on Substrate Physics' },
+gu: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Treatise on Substrate Physics' },
+it: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Trattato sulla Fisica del Substrato' },
+es: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Tratado sobre Física del Sustrato' },
+de: { title: 'Treatise on Substrate Physics | ISFP', heading: 'Abhandlung über Substratphysik' }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.textContent = PAGE_META[lang].heading;
+}
+}
+</script>
 
 </body>
 </html>

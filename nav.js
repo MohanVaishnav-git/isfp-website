@@ -226,6 +226,7 @@ Ground-State Inertial Density</a>
 <a href="${prefix}Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
 <a href="${prefix}Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
 <a href="${prefix}Web-interviews/web-interview-press-brief.html">Press Brief & Media Overview</a>
+<a href="${prefix}Web-interviews/web-interview-press-interview.html">Press Interview — Condensed Q&A</a>
 
 </div>
 </div>
