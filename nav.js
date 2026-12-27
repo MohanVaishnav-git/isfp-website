@@ -233,7 +233,7 @@ Ground-State Inertial Density</a>
 
 <div class="dropdown">
 <span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content" style="left: 50%; right: auto; transform: translateX(-50%);">
+<div class="dropdown-content" style="left: 80%; right: auto; transform: translateX(-50%);">
 <a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
 <a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
 <a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
