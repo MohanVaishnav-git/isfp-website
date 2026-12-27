@@ -225,8 +225,7 @@ Ground-State Inertial Density</a>
 <a href="${prefix}Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
 <a href="${prefix}Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
 <a href="${prefix}Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-<a href="${prefix}Web-interviews/web-interview-press-brief.html">Press Brief & Media Overview</a>
-<a href="${prefix}Web-interviews/web-interview-press-brief-hindi.html">प्रेस ब्रीफ़ और मीडिया अवलोकन</a>
+<a href="${prefix}Web-interviews/web-interview-press-brief-5combined.html">Press Brief & Media Overview</a>
 
 </div>
 </div>
