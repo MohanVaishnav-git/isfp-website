@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>The Eleven Canonical Dimensionless Substrate Constants | ISFP</title>
 <link rel="stylesheet" href="style.css">
 <script src="nav.js?v=20261216" defer></script>
@@ -11,9 +12,47 @@
 main h1 {
 font-size: 2rem;
 font-weight: 700;
+text-align: center;
 margin-top: 0px;
 margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main h2 {
@@ -36,38 +75,48 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
 }
 
-.lang-toggle-bar {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-justify-content: center;
-margin: 0 0 24px 0;
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
-.lang-btn {
-padding: 6px 14px;
-border: 1.5px solid #1e3a8a;
-background: #ffffff;
-color: #1e3a8a;
-font-weight: 600;
-cursor: pointer;
-border-radius: 4px;
+main ul {
+margin-left: 22px;
+margin-bottom: 5px;
 }
 
-.lang-btn.active,
-.lang-btn:hover {
-background: #1e3a8a;
-color: #ffffff;
+main li {
+margin-bottom: 5px;
+line-height: 1.65;
+text-align: justify;
+text-justify: inter-word;
 }
 
-.lang-panel {
-display: none;
+main li:last-child {
+margin-bottom: 0;
 }
 
-.lang-panel.active {
-display: block;
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -77,18 +126,21 @@ display: block;
 
 <main>
 
-<!-- ================= ENGLISH ================= -->
-<section id="lang-en" class="lang-panel active" lang="en">
-<h1 style="text-align:center;">The Eleven Canonical Dimensionless Substrate Constants and the Two Vacuum Moduli</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn active" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
+<h1 id="page-title" style="text-align:center;">The Eleven Canonical Dimensionless Substrate Constants and the Two Vacuum Moduli</h1>
+
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
 </div>
 
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <p>
 The <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em></a> establishes a canonical hierarchy of eleven dimensionless substrate constants that characterize the structural organization and recursive dynamics of the Substrate. These constants are not introduced as independent empirical parameters but emerge as structural invariants of the Substrate through first-principles derivation.
 </p>
@@ -143,171 +195,141 @@ Together, the eleven dimensionless constants govern substrate stability, restora
 <p>The two vacuum moduli, <em>K</em> and <em>P</em>, represent the principal macroscopic mechanical properties of the Substrate. Vacuum Stiffness determines the structural resistance associated with gravitational response, while Synthesis Pressure determines the intrinsic pressure associated with large-scale cosmic expansion.</p>
 <p>The three Ground-State Substrate Densities characterize the physical manifestation of the Substrate in its stabilized ground state. The Ground-State Inertial Density establishes the inertial basis governing substrate propagation; the Ground-State Equilibrium Substrate Pressure Density determines the cosmological constant contribution, represented by the density parameter (&Lambda;<sub>sub</sub> = 0.683935); and the Ground-State Equilibrium Substrate Stiffness Density determines the cold dark matter contribution, represented by (&Omega;<sub>c,sub</sub> = 0.265). Together, these three densities connect the ground-state structural properties of the Substrate with propagation and the principal cosmological density components.</p>
 <p>Together, the eleven canonical dimensionless substrate constants, the two vacuum moduli, and the three Ground-State Substrate Densities provide the complete stabilized parameter architecture of the Substrate Paradigm, connecting the internal structural organization of the Substrate with its macroscopic mechanical properties and physical manifestations across scales, from substrate propagation to the principal cosmological density components.</p>
-</section>
+</div>
 
 <!-- ================= HINDI ================= -->
-<section id="lang-hi" class="lang-panel" lang="hi">
-<h1 style="text-align:center;">ग्यारह विहित विमाहीन अधिष्ठान स्थिरांक और दो निर्वात मापांक</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn active" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
-</div>
-
+<div id="lang-hi" style="display: none;">
 <p>
-<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>संश्लेषण ढाँचा</em></a> ग्यारह विहित विमाहीन अधिष्ठान स्थिरांकों का एक अनुक्रम स्थापित करता है, जो अधिष्ठान की संरचनात्मक व्यवस्था और पुनरावर्ती गतिकी को स्पष्ट करते हैं। ये स्थिरांक स्वतंत्र प्रायोगिक प्राचलों के रूप में नहीं, बल्कि प्रथम सिद्धांतों से व्युत्पन्न संरचनात्मक निश्चरों के रूप में प्रकट होते हैं।
+<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em> (सिंथेसिस फ्रेमवर्क)</a> ग्यारह canonical dimensionless <strong>Substrate Constants</strong> (सब्सट्रेट कॉन्स्टेंट्स) का एक अनुक्रम स्थापित करता है, जो <strong>Substrate</strong> (सब्सट्रेट) की structural organization और recursive dynamics को स्पष्ट करते हैं। ये constants स्वतंत्र empirical parameters के रूप में नहीं, बल्कि first principles से derived structural invariants के रूप में प्रकट होते हैं।
 </p>
 
 <p>
-ये ग्यारह विमाहीन स्थिरांक संयुक्त रूप से अधिष्ठान की स्थिरता, प्रत्यानयन युग्मन, संचरण, क्वांटीकरण, अनुनाद, जड़त्व, ज्यामिति, एन्ट्रॉपी, स्थैतिक संवरण, बहु-मापनी सुसंगतता और अरेखीय स्व-अन्योन्यक्रिया को नियंत्रित करते हैं।
+ये ग्यारह dimensionless constants संयुक्त रूप से stability, restorative coupling, transport, quantization, resonance, inertia, geometry, entropy, topological closure, cross-scale coherence और non-linear self-interaction को नियंत्रित करते हैं।
 </p>
 
 <p style="text-align:center; line-height:1.1;">
 <strong>(<em>S<sub>&chi;</sub></em>, &nbsp;&kappa;<sub>S</sub>, &nbsp;&Omega;<sub>sub</sub>, &nbsp;&delta;<sub>S</sub>, &nbsp;&Gamma;<sub>S</sub>, &nbsp;&mu;<sub>S</sub>, &nbsp;&chi;<sub>S</sub>, &nbsp;&sigma;<sub>S</sub>, &nbsp;&nu;<sub>S</sub>, &nbsp;&Lambda;<sub>S</sub>, &nbsp;&gamma;<sub>S</sub>)</strong>
 </p>
 
-<p>नीचे संपूर्ण विहित अनुक्रम और दो उद्भूत निर्वात मापांक प्रस्तुत हैं।</p>
+<p>नीचे संपूर्ण canonical hierarchy और दो emergent <strong>Vacuum Moduli</strong> (वैक्यूम मॉड्यूली) प्रस्तुत हैं।</p>
 
-<h3>अधिष्ठान स्थिरांक, निर्वात मापांक और मूल-अवस्था अधिष्ठान घनत्वों की सारणी</h3>
+<h3>Substrate Constants (सब्सट्रेट कॉन्स्टेंट्स), Vacuum Moduli (वैक्यूम मॉड्यूली) और Ground-State Substrate Densities (ग्राउंड-स्टेट सब्सट्रेट डेंसिटीज़) की सारणी</h3>
 
 <div style="overflow-x:auto;">
 <table style="width:100%; border-collapse:collapse; text-align:center;">
 <tr>
-<th style="border:1px solid #000; padding:8px;">क्र.</th>
-<th style="border:1px solid #000; padding:8px;">स्थिरांक का नाम</th>
-<th style="border:1px solid #000; padding:8px;">प्रतीक</th>
-<th style="border:1px solid #000; padding:8px;">मान</th>
-<th style="border:1px solid #000; padding:8px;">मुख्य क्षेत्र</th>
+<th style="border:1px solid #000; padding:8px;">No.</th>
+<th style="border:1px solid #000; padding:8px;">Constant Name</th>
+<th style="border:1px solid #000; padding:8px;">Symbol</th>
+<th style="border:1px solid #000; padding:8px;">Value</th>
+<th style="border:1px solid #000; padding:8px;">Primary Domain</th>
 </tr>
-<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">स्थिरता सीमा</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">परिरोध</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">प्रत्यानयन युग्मन</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">पुनर्प्राप्ति</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">संचरण प्रतिबाधा</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">संचरण</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">क्वांटीकरण अवशेष</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">क्वांटीकरण</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">अनुनाद सुसंगतता</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">अनुनाद</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">जड़त्वीय मापन</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">जड़त्व</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">ज्यामितीय शाखन</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">ज्यामिति</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">सूचना एन्ट्रॉपी</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">अनुत्क्रमणीयता</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">प्रावस्था-बंधन देहली</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">स्थैतिक क्वांटीकरण</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">सुसंगतता क्षीणन</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">मापनी स्थायित्व</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">स्व-अन्योन्यक्रिया मापांक</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">पुनरावर्ती प्रतिपुष्टि</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>निर्वात मापांक (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">निर्वात दृढ़ता</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">वक्रता प्रतिरोध</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">संश्लेषण दाब</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">ब्रह्माण्डीय प्रसार</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">भौतिक K</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">वक्रता प्रतिरोध</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">भौतिक P</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">ब्रह्माण्डीय प्रसार</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>मूल-अवस्था अधिष्ठान घनत्व (अधिष्ठान से तम-क्षेत्र गुणों का उद्भव)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">मूल-अवस्था जड़त्वीय घनत्व<br>(संचरण-वेग प्रतिबंध)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">अधिष्ठान संचरण</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">सामान्यीकृत मूल-अवस्था जड़त्वीय घनत्व<br>(संचरण-वेग प्रतिबंध)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">अधिष्ठान संचरण</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">मूल-अवस्था साम्य अधिष्ठान दृढ़ता घनत्व<br>(पारंपरिक शीत तम-द्रव्य गुण)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">शीत तम-द्रव्य का प्रतिस्थापन: <em>&Omega;<sub>c</sub></em></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">मूल-अवस्था साम्य अधिष्ठान दाब घनत्व<br>(पारंपरिक तम-ऊर्जा गुण)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">तम-ऊर्जा का प्रतिस्थापन: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stability Boundary (स्टेबिलिटी बाउंड्री)</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinement</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Restorative Coupling (रेस्टोरेटिव कपलिंग)</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recovery</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transport Impedance (ट्रांसपोर्ट इम्पीडेंस)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantization Residue (क्वांटाइजेशन रेसिड्यू)</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonance Coherence (रेज़ोनेंस कोहेरेंस)</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Inertial Scaling (इनर्शियल स्केलिंग)</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inertia</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometric Branching (ज्योमेट्रिक ब्रांचिंग)</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometry</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Information Entropy (इन्फॉर्मेशन एंट्रॉपी)</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibility</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phase-Lock Threshold (फेज़-लॉक थ्रेशोल्ड)</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topological Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Coherence Attenuation (कोहेरेंस अटैम्यूएशन)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Scaling Persistence</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Self-Interaction Modulus (सेल्फ-इंटरेक्शन मॉड्यूलस)</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Recursive Feedback</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vacuum Moduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vacuum Stiffness (वैक्यूम स्टिफनेस)</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesis Pressure (सिंथेसिस प्रेशर)</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physical K (फिजिकल K)</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physical P (फिजिकल P)</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Ground-State Substrate Densities (सब्सट्रेट से Dark Sector attributes का emergence)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalised Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Stiffness Density<br>(Cold Dark Matter Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Cold Dark Matter Replacement: <em>&Omega;<sub>c</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Pressure Density<br>(Dark Energy Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Dark Energy Replacement: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
 </table>
 </div>
 
-<h3>विहित अधिष्ठान स्थिरांकों की भूमिका</h3>
-<p>ग्यारह विहित विमाहीन अधिष्ठान स्थिरांक स्थिरता, युग्मन, संचरण, क्वांटीकरण, अनुनाद, जड़त्व, ज्यामिति, एन्ट्रॉपी, स्थैतिकी, मापनी और पुनरावर्ती अन्योन्यक्रिया में अधिष्ठान की आंतरिक संरचना को परिभाषित करते हैं।</p>
-<p>दो निर्वात मापांक <em>K</em> और <em>P</em> अधिष्ठान के मुख्य स्थूल यांत्रिक गुणों को दर्शाते हैं: निर्वात दृढ़ता गुरुत्वीय अनुक्रिया से जुड़े संरचनात्मक प्रतिरोध को और संश्लेषण दाब ब्रह्माण्डीय प्रसार से जुड़े आंतरिक दाब को निर्धारित करता है।</p>
-<p>तीनों मूल-अवस्था अधिष्ठान घनत्व (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935, और &Omega;<sub>c,sub</sub> = 0.265) संचरण और प्रमुख ब्रह्माण्डीय घटकों को जोड़ते हैं।</p>
-<p>ये सभी मिलकर अधिष्ठान प्रतिमान का पूर्ण स्थिरीकृत प्राचल ढाँचा बनाते हैं।</p>
-</section>
+<h3>Canonical Substrate Constants (कैनोनिकल सब्सट्रेट कॉन्स्टेंट्स) की भूमिका</h3>
+<p>ग्यारह canonical dimensionless <strong>Substrate Constants</strong> (सब्सट्रेट कॉन्स्टेंट्स) <em>Treatise on Substrate Physics</em> (ट्रीटाइज़ ऑन सब्सट्रेट फिजिक्स) के भीतर stability, coupling, transport, quantization, resonance, inertia, geometry, entropy, topology, scaling और recursive interaction में internal structure को define करते हैं।</p>
+<p>दो <strong>Vacuum Moduli</strong> (वैक्यूम मॉड्यूली) <em>K</em> और <em>P</em> <strong>Substrate</strong> (सब्सट्रेट) के मुख्य macroscopic mechanical properties को दर्शाते हैं: <strong>Vacuum Stiffness</strong> (वैक्यूम स्टिफनेस) gravitational response से जुड़े structural resistance को और <strong>Synthesis Pressure</strong> (सिंथेसिस प्रेशर) cosmic expansion से जुड़े intrinsic pressure को determine करता है।</p>
+<p>तीनों <strong>Ground-State Substrate Densities</strong> (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935, और &Omega;<sub>c,sub</sub> = 0.265) propagation और प्रमुख cosmological components को जोड़ते हैं।</p>
+<p>ये सभी मिलकर <strong>Substrate Paradigm</strong> (सब्सट्रेट पैराडाइम) का पूर्ण stabilized parameter architecture बनाते हैं।</p>
+</div>
 
 <!-- ================= GUJARATI ================= -->
-<section id="lang-gu" class="lang-panel" lang="gu">
-<h1 style="text-align:center;">અગિયાર પ્રમાણભૂત પરિમાણરહિત અધિષ્ઠાન અચળાંકો અને બે શૂન્યાવકાશ મોડ્યુલી</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn active" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
-</div>
-
+<div id="lang-gu" style="display: none;">
 <p>
-<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>સંશ્લેષણ માળખું</em></a> અગિયાર પ્રમાણભૂત પરિમાણરહિત અધિષ્ઠાન અચળાંકોનો ક્રમ સ્થાપિત કરે છે, જે અધિષ્ઠાનની સંરચનાત્મક વ્યવસ્થા અને પુનરાવર્તી ગતિશીલતાને દર્શાવે છે. આ અચળાંકો સ્વતંત્ર પ્રાયોગિક પ્રાચલો તરીકે નહીં, પરંતુ પ્રથમ સિદ્ધાંતોમાંથી વ્યુત્પન્ન સંરચનાત્મક અચળો તરીકે ઉદ્ભવે છે.
+<a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em> (સિન્થેસિસ ફ્રેમવર્ક)</a> અગિયાર canonical dimensionless <strong>Substrate Constants</strong> (સબસ્ટ્રેટ કોન્સ્ટન્ટ્સ) નો ક્રમ સ્થાપિત કરે છે, જે <strong>Substrate</strong> (સબસ્ટ્રેટ) ની structural organization અને recursive dynamics ને દર્શાવે છે. આ constants સ્વતંત્ર empirical parameters તરીકે નહીં, પરંતુ first principles માંથી derived structural invariants તરીકે ઊભરે છે.
 </p>
 
 <p>
-આ અગિયાર અચળાંકો સંયુક્ત રીતે સ્થિરતા, પુનઃસ્થાપક યુગ્મન, પ્રસરણ, ક્વોન્ટાઇઝેશન, અનુનાદ, જડત્વ, ભૌમિતિકતા, એન્ટ્રોપી, ટોપોલોજિકલ બંધન, બહુ-માપદંડ સુસંગતતા અને અરૈખિક સ્વ-આંતરક્રિયાનું નિયમન કરે છે.
+આ અગિયાર dimensionless constants સંયુક્ત રીતે stability, restorative coupling, transport, quantization, resonance, inertia, geometry, entropy, topological closure, cross-scale coherence અને non-linear self-interaction નું નિયમન કરે છે.
 </p>
 
 <p style="text-align:center; line-height:1.1;">
 <strong>(<em>S<sub>&chi;</sub></em>, &nbsp;&kappa;<sub>S</sub>, &nbsp;&Omega;<sub>sub</sub>, &nbsp;&delta;<sub>S</sub>, &nbsp;&Gamma;<sub>S</sub>, &nbsp;&mu;<sub>S</sub>, &nbsp;&chi;<sub>S</sub>, &nbsp;&sigma;<sub>S</sub>, &nbsp;&nu;<sub>S</sub>, &nbsp;&Lambda;<sub>S</sub>, &nbsp;&gamma;<sub>S</sub>)</strong>
 </p>
 
-<p>સંપૂર્ણ પ્રમાણભૂત ક્રમ અને બે ઉદ્ભવતા શૂન્યાવકાશ મોડ્યુલી નીચે દર્શાવેલ છે.</p>
+<p>સંપૂર્ણ canonical hierarchy અને બે emergent <strong>Vacuum Moduli</strong> (વેક્યુમ મોડ્યુલી) નીચે દર્શાવેલ છે.</p>
 
-<h3>અધિષ્ઠાન અચળાંકો, શૂન્યાવકાશ મોડ્યુલી અને મૂળ-અવસ્થા ઘનતાઓનું સારાંશ કોષ્ટક</h3>
+<h3>Substrate Constants (સબસ્ટ્રેટ કોન્સ્ટન્ટ્સ), Vacuum Moduli (વેક્યુમ મોડ્યુલી) અને Ground-State Substrate Densities (ગ્રાઉન્ડ-સ્ટેટ સબસ્ટ્રેટ ડેન્સિટીઝ) નું કોષ્ટક</h3>
 
 <div style="overflow-x:auto;">
 <table style="width:100%; border-collapse:collapse; text-align:center;">
 <tr>
-<th style="border:1px solid #000; padding:8px;">ક્રમ</th>
-<th style="border:1px solid #000; padding:8px;">અચળાંકનું નામ</th>
-<th style="border:1px solid #000; padding:8px;">સંજ્ઞા</th>
-<th style="border:1px solid #000; padding:8px;">મૂલ્ય</th>
-<th style="border:1px solid #000; padding:8px;">મુખ્ય ક્ષેત્ર</th>
+<th style="border:1px solid #000; padding:8px;">No.</th>
+<th style="border:1px solid #000; padding:8px;">Constant Name</th>
+<th style="border:1px solid #000; padding:8px;">Symbol</th>
+<th style="border:1px solid #000; padding:8px;">Value</th>
+<th style="border:1px solid #000; padding:8px;">Primary Domain</th>
 </tr>
-<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">સ્થિરતા સીમા</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">બંધન</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">પુનઃસ્થાપક યુગ્મન</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">પુનઃપ્રાપ્તિ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">પ્રસરણ અવરોધ</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">પ્રસરણ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">ક્વોન્ટાઇઝેશન શેષ</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">ક્વોન્ટાઇઝેશન</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">અનુનાદ સુસંગતતા</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">અનુનાદ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">જડત્વીય માપદંડ</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">જડત્વ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">ભૌમિતિક શાખા</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">ભૌમિતિકતા</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">માહિતી એન્ટ્રોપી</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">અનુત્ક્રમણિયતા</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">કળા-બંધન મર્યાદા</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">ટોપોલોજિકલ ક્વોન્ટાઇઝેશન</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">સુસંગતતા ક્ષય</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">માપદંડ સાતત્ય</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">સ્વ-આંતરક્રિયા મોડ્યુલસ</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">પુનરાવર્તી પ્રતિભાવ</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>શૂન્યાવકાશ મોડ્યુલી (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">શૂન્યાવકાશ દૃઢતા</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">વક્રતા પ્રતિકાર</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">સંશ્લેષણ દબાણ</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">બ્રહ્માંડીય વિસ્તરણ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">ભૌતિક K</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">વક્રતા પ્રતિકાર</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">ભૌતિક P</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">બ્રહ્માંડીય વિસ્તરણ</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>મૂળ-અવસ્થા અધિષ્ઠાન ઘનતાઓ (અધિષ્ઠાનમાંથી ડાર્ક સેક્ટર ગુણોનું ઉદ્ભવ)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">મૂળ-અવસ્થા જડત્વીય ઘનતા<br>(પ્રસરણ-વેગ મર્યાદા)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">અધિષ્ઠાન પ્રસરણ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">સામાન્યીકૃત મૂળ-અવસ્થા જડત્વીય ઘનતા<br>(પ્રસરણ-વેગ મર્યાદા)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">અધિષ્ઠાન પ્રસરણ</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">મૂળ-અવસ્થા સમતુલા અધિષ્ઠાન દૃઢતા ઘનતા<br>(પરંપરાગત ડાર્ક મેટર ગુણ)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">કોલ્ડ ડાર્ક મેટરનું વિકલ્પ: <em>&Omega;<sub>c</sub></em></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">મૂળ-અવસ્થા સમતુલા અધિષ્ઠાન દબાણ ઘનતા<br>(પરંપરાગત ડાર્ક એનર્જી ગુણ)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">ડાર્ક એનર્જીનું વિકલ્પ: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stability Boundary (સ્ટેબિલિટી બાઉન્ડ્રી)</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinement</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Restorative Coupling (રેસ્ટોરેટિવ કપલિંગ)</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recovery</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transport Impedance (ટ્રાન્સપોર્ટ ઇમ્પીડન્સ)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantization Residue (ક્વોન્ટાઇઝેશન રેસિડ્યુ)</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonance Coherence (રેઝોનન્સ કોહેરન્સ)</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Inertial Scaling (ઇનર્શિયલ સ્કેલિંગ)</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inertia</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometric Branching (જ્યોમેટ્રિક બ્રાન્ચિંગ)</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometry</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Information Entropy (ઇન્ફોર્મેશન એન્ટ્રોપી)</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibility</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phase-Lock Threshold (ફેઝ-લોક થ્રેશોલ્ડ)</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topological Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Coherence Attenuation (કોહેરન્સ એટેન્યુએશન)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Scaling Persistence</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Self-Interaction Modulus (સેલ્ફ-ઇન્ટરેક્શન મોડ્યુલસ)</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Recursive Feedback</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vacuum Moduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vacuum Stiffness (વેક્યુમ સ્ટિફનેસ)</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesis Pressure (સિન્થેસિસ પ્રેશર)</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physical K (ફિઝિકલ K)</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physical P (ફિઝિકલ P)</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Ground-State Substrate Densities (સબસ્ટ્રેટમાંથી Dark Sector attributes નું emergence)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalised Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Stiffness Density<br>(Cold Dark Matter Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Cold Dark Matter Replacement: <em>&Omega;<sub>c</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Pressure Density<br>(Dark Energy Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Dark Energy Replacement: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
 </table>
 </div>
 
-<h3>પ્રમાણભૂત અધિષ્ઠાન અચળાંકોની ભૂમિકા</h3>
-<p>અગિયાર પ્રમાણભૂત પરિમાણરહિત અધિષ્ઠાન અચળાંકો સ્થિરતા, યુગ્મન, પ્રસરણ, ક્વોન્ટાઇઝેશન, અનુનાદ, જડત્વ, ભૌમિતિકતા, એન્ટ્રોપી, ટોપોલોજી, માપદંડ અને પુનરાવર્તી આંતરક્રિયામાં અધિષ્ઠાનની આંતરિક સંરચના નક્કી કરે છે.</p>
-<p>બે શૂન્યાવકાશ મોડ્યુલી <em>K</em> અને <em>P</em> અધિષ્ઠાનના મુખ્ય સ્થૂળ યાંત્રિક ગુણધર્મો રજૂ કરે છે: શૂન્યાવકાશ દૃઢતા ગુરુત્વીય પ્રતિકાર અને સંશ્લેષણ દબાણ બ્રહ્માંડીય વિસ્તરણ સાથે સંકળાયેલ છે.</p>
-<p>ત્રણ મૂળ-અવસ્થા ઘનતાઓ (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935, અને &Omega;<sub>c,sub</sub> = 0.265) પ્રસરણ અને મુખ્ય બ્રહ્માંડીય ઘટકોને જોડે છે.</p>
-<p>આ સમગ્ર માળખું અધિષ્ઠાન પ્રતિમાનની સ્થિર પ્રાચલ વ્યવસ્થા પૂરી પાડે છે.</p>
-</section>
-
-<!-- ================= ITALIAN ================= -->
-<section id="lang-it" class="lang-panel" lang="it">
-<h1 style="text-align:center;">Le undici costanti canoniche adimensionali del substrato e i due moduli di vuoto</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn active" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
+<h3>Canonical Substrate Constants (કેનોનિકલ સબસ્ટ્રેટ કોન્સ્ટન્ટ્સ) ની ભૂમિકા</h3>
+<p>અગિયાર canonical dimensionless <strong>Substrate Constants</strong> (સબસ્ટ્રેટ કોન્સ્ટન્ટ્સ) <em>Treatise on Substrate Physics</em> (ટ્રીટાઇઝ ઓન સબસ્ટ્રેટ ફિઝિક્સ) માં stability, coupling, transport, quantization, resonance, inertia, geometry, entropy, topology, scaling અને recursive interaction માં internal structure ને define કરે છે.</p>
+<p>બે <strong>Vacuum Moduli</strong> (વેક્યુમ મોડ્યુલી) <em>K</em> અને <em>P</em> <strong>Substrate</strong> (સબસ્ટ્રેટ) ના મુખ્ય macroscopic mechanical properties રજૂ કરે છે: <strong>Vacuum Stiffness</strong> (વેક્યુમ સ્ટિફનેસ) gravitational response અને <strong>Synthesis Pressure</strong> (સિન્થેસિસ પ્રેશર) cosmic expansion સાથે સંકળાયેલ છે.</p>
+<p>ત્રણ <strong>Ground-State Substrate Densities</strong> (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935, અને &Omega;<sub>c,sub</sub> = 0.265) propagation અને મુખ્ય cosmological components ને જોડે છે.</p>
+<p>આ સમગ્ર માળખું <strong>Substrate Paradigm</strong> (સબસ્ટ્રેટ પેરાડાઇમ) ની stabilized parameter architecture પૂરી પાડે છે.</p>
 </div>
 
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
 <p>
-Il <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Framework di Sintesi</em></a> stabilisce una gerarchia canonica di undici costanti adimensionali del substrato che caratterizzano l'organizzazione strutturale e la dinamica ricorsiva del substrato. Queste costanti emergono come invarianti strutturali tramite derivazione da principi primi.
+Il <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em> (Framework di Sintesi)</a> stabilisce una gerarchia canonica di undici <strong>Substrate Constants</strong> (costanti del substrato) che caratterizzano l'organizzazione strutturale e la dinamica ricorsiva del <strong>Substrate</strong>. Queste costanti emergono come invarianti strutturali tramite derivazione da <em>first principles</em> (principi primi).
 </p>
 
 <p>
-Insieme, le undici costanti governano stabilità, accoppiamento ristoratore, trasporto, quantizzazione, risonanza, inerzia, geometria, entropia, chiusura topologica, coerenza multiscala e autointerazione non lineare.
+Insieme, le undici costanti governano stability, restorative coupling, transport, quantization, resonance, inertia, geometry, entropy, topological closure, cross-scale coherence e non-linear self-interaction.
 </p>
 
 <p style="text-align:center; line-height:1.1;">
 <strong>(<em>S<sub>&chi;</sub></em>, &nbsp;&kappa;<sub>S</sub>, &nbsp;&Omega;<sub>sub</sub>, &nbsp;&delta;<sub>S</sub>, &nbsp;&Gamma;<sub>S</sub>, &nbsp;&mu;<sub>S</sub>, &nbsp;&chi;<sub>S</sub>, &nbsp;&sigma;<sub>S</sub>, &nbsp;&nu;<sub>S</sub>, &nbsp;&Lambda;<sub>S</sub>, &nbsp;&gamma;<sub>S</sub>)</strong>
 </p>
 
-<p>Di seguito sono riportate la gerarchia canonica completa e i due moduli emergenti di vuoto.</p>
+<p>Di seguito sono riportate la gerarchia canonica completa e i due <strong>Vacuum Moduli</strong> (moduli di vuoto) emergenti.</p>
 
-<h3>Tabella riassuntiva delle costanti del substrato, moduli di vuoto e densità allo stato fondamentale</h3>
+<h3>Tabella riassuntiva di <em>Substrate Constants</em>, <em>Vacuum Moduli</em> e <em>Ground-State Substrate Densities</em></h3>
 
 <div style="overflow-x:auto;">
 <table style="width:100%; border-collapse:collapse; text-align:center;">
@@ -318,64 +340,54 @@ Insieme, le undici costanti governano stabilità, accoppiamento ristoratore, tra
 <th style="border:1px solid #000; padding:8px;">Valore</th>
 <th style="border:1px solid #000; padding:8px;">Dominio principale</th>
 </tr>
-<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Soglia di stabilità</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinamento</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Accoppiamento ristoratore</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recupero</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Impedenza di trasporto</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Trasporto</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Residuo di quantizzazione</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantizzazione</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Coerenza di risonanza</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Risonanza</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Scala inerziale</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inerzia</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Ramificazione geometrica</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometria</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Entropia dell'informazione</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibilità</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Soglia di bloccaggio di fase</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Quantizzazione topologica</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Attenuazione di coerenza</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Persistenza di scala</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Modulo di autointerazione</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Retroazione ricorsiva</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Moduli di vuoto (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Rigidità del vuoto</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Resistenza alla curvatura</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Pressione di sintesi</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Espansione cosmica</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">K fisico</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Resistenza alla curvatura</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">P fisico</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Espansione cosmica</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Densità del substrato allo stato fondamentale (Emersione degli attributi del settore oscuro)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Densità inerziale allo stato fondamentale<br>(Vincolo di velocità di propagazione)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Propagazione del substrato</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Densità inerziale normalizzata allo stato fondamentale<br>(Vincolo di velocità di propagazione)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Propagazione del substrato</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Densità di rigidità del substrato all'equilibrio fondamentale<br>(Attributo tradizionale della materia oscura)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Sostituzione della materia oscura fredda: <em>&Omega;<sub>c</sub></em></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Densità di pressione del substrato all'equilibrio fondamentale<br>(Attributo tradizionale dell'energia oscura)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Sostituzione dell'energia oscura: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stability Boundary (Soglia di stabilità)</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinement</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Restorative Coupling (Accoppiamento ristoratore)</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recovery</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transport Impedance (Impedenza di trasporto)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantization Residue (Residuo di quantizzazione)</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonance Coherence (Coerenza di risonanza)</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Inertial Scaling (Scala inerziale)</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inertia</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometric Branching (Ramificazione geometrica)</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometry</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Information Entropy (Entropia dell'informazione)</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibility</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phase-Lock Threshold (Soglia di bloccaggio di fase)</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topological Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Coherence Attenuation (Attenuazione di coerenza)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Scaling Persistence</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Self-Interaction Modulus (Modulo di autointerazione)</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Recursive Feedback</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vacuum Moduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vacuum Stiffness (Rigidità del vuoto)</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesis Pressure (Pressione di sintesi)</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physical K (K fisico)</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physical P (P fisico)</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Ground-State Substrate Densities (Emersione degli attributi del Dark Sector)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalised Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Stiffness Density<br>(Cold Dark Matter Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Cold Dark Matter Replacement: <em>&Omega;<sub>c</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Pressure Density<br>(Dark Energy Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Dark Energy Replacement: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
 </table>
 </div>
 
-<h3>Ruolo delle costanti canoniche del substrato</h3>
-<p>Le undici costanti canoniche adimensionali del substrato definiscono l'organizzazione strutturale interna del substrato attraverso stabilità, accoppiamento, trasporto, quantizzazione, risonanza, inerzia, geometria, entropia, topologia, scala e interazione ricorsiva.</p>
-<p>I due moduli di vuoto, <em>K</em> e <em>P</em>, rappresentano le principali proprietà meccaniche macroscopiche del substrato: la rigidità del vuoto determina la resistenza gravitazionale e la pressione di sintesi determina la pressione intrinseca dell'espansione cosmica.</p>
-<p>Le tre densità del substrato allo stato fondamentale collegano la propagazione e le principali componenti cosmologiche (&Lambda;<sub>sub</sub> = 0.683935 e &Omega;<sub>c,sub</sub> = 0.265).</p>
-<p>Insieme costituiscono l'architettura parametrica stabilizzata del paradigma del substrato.</p>
-</section>
-
-<!-- ================= SPANISH ================= -->
-<section id="lang-es" class="lang-panel" lang="es">
-<h1 style="text-align:center;">Las once constantes canónicas adimensionales del sustrato y los dos módulos de vacío</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn active" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
+<h3>Ruolo delle <em>Substrate Constants</em> canoniche</h3>
+<p>Le undici <strong>Substrate Constants</strong> adimensionali definiscono l'organizzazione strutturale interna del <strong>Substrate</strong> nel <em>Treatise on Substrate Physics</em> (Trattato sulla Fisica del Substrato) attraverso stability, coupling, transport, quantization, resonance, inertia, geometry, entropy, topology, scaling e recursive interaction.</p>
+<p>I due <strong>Vacuum Moduli</strong> (moduli di vuoto), <em>K</em> e <em>P</em>, rappresentano le principali proprietà meccaniche macroscopiche: <strong>Vacuum Stiffness</strong> (rigidità del vuoto) determina la resistenza gravitazionale e <strong>Synthesis Pressure</strong> (pressione di sintesi) determina la pressione intrinseca dell'espansione cosmica.</p>
+<p>Le tre <strong>Ground-State Substrate Densities</strong> (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935 e &Omega;<sub>c,sub</sub> = 0.265) collegano la propagazione e le principali componenti cosmologiche.</p>
+<p>Insieme costituiscono l'architettura parametrica stabilizzata del <strong>Substrate Paradigm</strong>.</p>
 </div>
 
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
 <p>
-El <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Marco de Síntesis</em></a> establece una jerarquía canónica de once constantes adimensionales del sustrato que caracterizan la organización estructural y la dinámica recursiva del sustrato. Estas constantes no se introducen como parámetros empíricos independientes, sino que emergen como invariantes estructurales mediante derivación desde primeros principios.
+El <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em> (Marco de Síntesis)</a> establece una jerarquía canónica de once <strong>Substrate Constants</strong> (constantes del sustrato) que caracterizan la organización estructural y la dinámica recursiva del <strong>Substrate</strong>. Estas constantes emergen como invariantes estructurales mediante derivación desde <em>first principles</em> (primeros principios).
 </p>
 
 <p>
-En conjunto, las once constantes adimensionales gobiernan la estabilidad del sustrato, el acoplamiento restaurador, el transporte, la cuantización, la resonancia, la inercia, la geometría, la entropía, el cierre topológico, la coherencia entre escalas y la autointeracción no lineal.
+En conjunto, las once constantes gobiernan stability, restorative coupling, transport, quantization, resonance, inertia, geometry, entropy, topological closure, cross-scale coherence y non-linear self-interaction.
 </p>
 
 <p style="text-align:center; line-height:1.1;">
 <strong>(<em>S<sub>&chi;</sub></em>, &nbsp;&kappa;<sub>S</sub>, &nbsp;&Omega;<sub>sub</sub>, &nbsp;&delta;<sub>S</sub>, &nbsp;&Gamma;<sub>S</sub>, &nbsp;&mu;<sub>S</sub>, &nbsp;&chi;<sub>S</sub>, &nbsp;&sigma;<sub>S</sub>, &nbsp;&nu;<sub>S</sub>, &nbsp;&Lambda;<sub>S</sub>, &nbsp;&gamma;<sub>S</sub>)</strong>
 </p>
 
-<p>A continuación se presentan la jerarquía canónica completa y los dos módulos emergentes de vacío.</p>
+<p>A continuación se presentan la jerarquía canónica completa y los dos <strong>Vacuum Moduli</strong> (módulos de vacío) emergentes.</p>
 
-<h3>Tabla resumen de constantes del sustrato, módulos de vacío y densidades en el estado fundamental</h3>
+<h3>Tabla resumen de <em>Substrate Constants</em>, <em>Vacuum Moduli</em> y <em>Ground-State Substrate Densities</em></h3>
 
 <div style="overflow-x:auto;">
 <table style="width:100%; border-collapse:collapse; text-align:center;">
@@ -386,64 +398,54 @@ En conjunto, las once constantes adimensionales gobiernan la estabilidad del sus
 <th style="border:1px solid #000; padding:8px;">Valor</th>
 <th style="border:1px solid #000; padding:8px;">Dominio principal</th>
 </tr>
-<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Límite de estabilidad</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinamiento</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Acoplamiento restaurador</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recuperación</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Impedancia de transporte</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transporte</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Residuo de cuantización</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Cuantización</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Coherencia de resonancia</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonancia</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Escalamiento inercial</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inercia</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Ramificación geométrica</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometría</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Entropía de información</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibilidad</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Umbral de bloqueo de fase</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Cuantización topológica</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Atenuación de coherencia</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Persistencia de escala</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Módulo de autointeracción</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Retroalimentación recursiva</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Módulos de vacío (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Rigidez del vacío</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Resistencia a la curvatura</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Presión de síntesis</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Expansión cósmica</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">K físico</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Resistencia a la curvatura</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">P físico</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Expansión cósmica</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Densidades del sustrato en estado fundamental (Emergencia de atributos del sector oscuro)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Densidad inercial en estado fundamental<br>(Restricción de velocidad de propagación)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Propagación del sustrato</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Densidad inercial normalizada en estado fundamental<br>(Restricción de velocidad de propagación)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Propagación del sustrato</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Densidad de rigidez del sustrato en equilibrio fundamental<br>(Atributo tradicional de materia oscura)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Sustitución de materia oscura fría: <em>&Omega;<sub>c</sub></em></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Densidad de presión del sustrato en equilibrio fundamental<br>(Atributo tradicional de energía oscura)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Sustitución de energía oscura: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stability Boundary (Límite de estabilidad)</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinement</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Restorative Coupling (Acoplamiento restaurador)</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recovery</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transport Impedance (Impedancia de transporte)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantization Residue (Residuo de cuantización)</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonance Coherence (Coherencia de resonancia)</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Inertial Scaling (Escalamiento inercial)</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inertia</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometric Branching (Ramificación geométrica)</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometry</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Information Entropy (Entropía de información)</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibility</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phase-Lock Threshold (Umbral de bloqueo de fase)</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topological Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Coherence Attenuation (Atenuación de coherencia)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Scaling Persistence</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Self-Interaction Modulus (Módulo de autointeracción)</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Recursive Feedback</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vacuum Moduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vacuum Stiffness (Rigidez del vacío)</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesis Pressure (Presión de síntesis)</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physical K (K físico)</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physical P (P físico)</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Ground-State Substrate Densities (Emergencia de atributos del Dark Sector)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalised Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Stiffness Density<br>(Cold Dark Matter Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Cold Dark Matter Replacement: <em>&Omega;<sub>c</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Pressure Density<br>(Dark Energy Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Dark Energy Replacement: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
 </table>
 </div>
 
-<h3>Papel de las constantes canónicas del sustrato</h3>
-<p>Las once constantes canónicas adimensionales del sustrato definen la organización estructural interna del sustrato a través de estabilidad, acoplamiento, transporte, cuantización, resonancia, inercia, geometría, entropía, topología, escalamiento e interacción recursiva.</p>
-<p>Los dos módulos de vacío, <em>K</em> y <em>P</em>, representan las propiedades mecánicas macroscópicas principales del sustrato: la rigidez del vacío determina la resistencia estructural gravitatoria y la presión de síntesis determina la presión intrínseca asociada a la expansión cósmica a gran escala.</p>
-<p>Las tres densidades del sustrato en estado fundamental caracterizan su manifestación estabilizada: la densidad inercial (&rho;<sub>0</sub>), la densidad de presión en equilibrio (&Lambda;<sub>sub</sub> = 0.683935) y la densidad de rigidez en equilibrio (&Omega;<sub>c,sub</sub> = 0.265).</p>
-<p>En conjunto, estos parámetros proporcionan la arquitectura estabilizada del paradigma del sustrato a lo largo de todas las escalas.</p>
-</section>
-
-<!-- ================= GERMAN ================= -->
-<section id="lang-de" class="lang-panel" lang="de">
-<h1 style="text-align:center;">Die elf kanonischen dimensionslosen Substratkonstanten und die beiden Vakuummoduli</h1>
-<div class="lang-toggle-bar" role="tablist" aria-label="Language switcher">
-<button type="button" class="lang-btn" data-lang="en" onclick="setPageLanguage('en')">English</button>
-<button type="button" class="lang-btn" data-lang="hi" onclick="setPageLanguage('hi')">हिन्दी</button>
-<button type="button" class="lang-btn" data-lang="gu" onclick="setPageLanguage('gu')">ગુજરાતી</button>
-<button type="button" class="lang-btn" data-lang="it" onclick="setPageLanguage('it')">Italiano</button>
-<button type="button" class="lang-btn" data-lang="es" onclick="setPageLanguage('es')">Español</button>
-<button type="button" class="lang-btn active" data-lang="de" onclick="setPageLanguage('de')">Deutsch</button>
+<h3>Papel de las <em>Substrate Constants</em> canónicas</h3>
+<p>Las once <strong>Substrate Constants</strong> adimensionales definen la organización estructural interna del <strong>Substrate</strong> en el <em>Treatise on Substrate Physics</em> (Tratado sobre Física del Sustrato) a través de stability, coupling, transport, quantization, resonance, inertia, geometry, entropy, topology, scaling y recursive interaction.</p>
+<p>Los dos <strong>Vacuum Moduli</strong> (módulos de vacío), <em>K</em> y <em>P</em>, representan las propiedades mecánicas macroscópicas principales: <strong>Vacuum Stiffness</strong> (rigidez del vacío) determina la resistencia gravitatoria y <strong>Synthesis Pressure</strong> (presión de síntesis) determina la presión intrínseca de la expansión cósmica.</p>
+<p>Las tres <strong>Ground-State Substrate Densities</strong> (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935 y &Omega;<sub>c,sub</sub> = 0.265) conectan la propagación y los componentes cosmológicos principales.</p>
+<p>En conjunto, proporcionan la arquitectura paramétrica estabilizada del <strong>Substrate Paradigm</strong>.</p>
 </div>
 
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
 <p>
-Das <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthese-Framework</em></a> etabliert eine kanonische Hierarchie aus elf dimensionslosen Substratkonstanten, welche die strukturelle Organisation und rekursive Dynamik des Substrats charakterisieren. Diese Konstanten werden nicht als unabhängige empirische Parameter eingeführt, sondern ergeben sich durch Herleitung aus ersten Prinzipien als strukturelle Invarianten des Substrats.
+Das <a href="https://isfp.in/about-synthesis-framework.html" target="_blank" rel="noopener noreferrer" class="volume-link" style="color: #1e3a8a;"><em>Synthesis Framework</em> (Synthese-Framework)</a> etabliert eine kanonische Hierarchie aus elf <strong>Substrate Constants</strong> (Substratkonstanten), welche die strukturelle Organisation und rekursive Dynamik des <strong>Substrate</strong> charakterisieren. Diese Konstanten ergeben sich durch Herleitung aus <em>first principles</em> (ersten Prinzipien) als strukturelle Invarianten.
 </p>
 
 <p>
-Zusammen bestimmen die elf dimensionslosen Konstanten Substratstabilität, Rückstellkopplung, Transport, Quantisierung, Resonanz, Trägheit, Geometrie, Entropie, topologischen Abschluss, skalenübergreifende Kohärenz und nichtlineare Selbstwechselwirkung. Sie bilden die kanonische normalisierte Konstantenhierarchie der stabilisierten Betriebsarchitektur des Substratparadigmas.
+Zusammen bestimmen die elf Konstanten stability, restorative coupling, transport, quantization, resonance, inertia, geometry, entropy, topological closure, cross-scale coherence und non-linear self-interaction.
 </p>
 
 <p style="text-align:center; line-height:1.1;">
 <strong>(<em>S<sub>&chi;</sub></em>, &nbsp;&kappa;<sub>S</sub>, &nbsp;&Omega;<sub>sub</sub>, &nbsp;&delta;<sub>S</sub>, &nbsp;&Gamma;<sub>S</sub>, &nbsp;&mu;<sub>S</sub>, &nbsp;&chi;<sub>S</sub>, &nbsp;&sigma;<sub>S</sub>, &nbsp;&nu;<sub>S</sub>, &nbsp;&Lambda;<sub>S</sub>, &nbsp;&gamma;<sub>S</sub>)</strong>
 </p>
 
-<p>Nachfolgend sind die vollständige kanonische Hierarchie und die beiden emergenten Vakuummoduli aufgeführt.</p>
+<p>Nachfolgend sind die vollständige kanonische Hierarchie und die beiden emergenten <strong>Vacuum Moduli</strong> (Vakuummoduli) aufgeführt.</p>
 
-<h3>Übersichtstabelle der Substratkonstanten, Vakuummoduli und Grundzustand-Substratdichten</h3>
+<h3>Übersichtstabelle der <em>Substrate Constants</em>, <em>Vacuum Moduli</em> und <em>Ground-State Substrate Densities</em></h3>
 
 <div style="overflow-x:auto;">
 <table style="width:100%; border-collapse:collapse; text-align:center;">
@@ -454,36 +456,36 @@ Zusammen bestimmen die elf dimensionslosen Konstanten Substratstabilität, Rück
 <th style="border:1px solid #000; padding:8px;">Wert</th>
 <th style="border:1px solid #000; padding:8px;">Primärer Bereich</th>
 </tr>
-<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stabilitätsgrenze</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Einschluss</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Rückstellkopplung</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Rückführung</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transportimpedanz</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantisierungsrest</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantisierung</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonanzkohärenz</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonanz</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Trägheitsskalierung</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Trägheit</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometrische Verzweigung</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometrie</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Informationsentropie</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibilität</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phasenkopplungsschwelle</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topologische Quantisierung</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Kohärenzdämpfung</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Skalenpersistenz</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Selbstwechselwirkungsmodul</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Rekursive Rückkopplung</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vakuummoduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vakuumsteifigkeit</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Krümmungswiderstand</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesedruck</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Kosmische Expansion</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physikalisches K</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Krümmungswiderstand</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physikalisches P</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Kosmische Expansion</td></tr>
-<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Grundzustand-Substratdichten (Emergenz dunkler Sektoreigenschaften aus dem Substrat)</strong></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Grundzustand-Trägheitsdichte<br>(Ausbreitungsgeschwindigkeitsbedingung)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substratausbreitung</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalisierte Grundzustand-Trägheitsdichte<br>(Ausbreitungsgeschwindigkeitsbedingung)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substratausbreitung</td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Grundzustand-Gleichgewichts-Substratsteifigkeitsdichte<br>(Klassisches Merkmal dunkler Materie)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Ersetzung kalter dunkler Materie: <em>&Omega;<sub>c</sub></em></td></tr>
-<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Grundzustand-Gleichgewichts-Substratdruckdichte<br>(Klassisches Merkmal dunkler Energie)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Ersetzung dunkler Energie: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">1</td><td style="border:1px solid #000; padding:8px;">Stability Boundary (Stabilitätsgrenze)</td><td style="border:1px solid #000; padding:8px;"><em>S<sub>&chi;</sub></em></td><td style="border:1px solid #000; padding:8px;">0.30680751</td><td style="border:1px solid #000; padding:8px;">Confinement</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">2</td><td style="border:1px solid #000; padding:8px;">Restorative Coupling (Rückstellkopplung)</td><td style="border:1px solid #000; padding:8px;"><em>&kappa;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.19795209</td><td style="border:1px solid #000; padding:8px;">Recovery</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">3</td><td style="border:1px solid #000; padding:8px;">Transport Impedance (Transportimpedanz)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.972733</td><td style="border:1px solid #000; padding:8px;">Transport</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">4</td><td style="border:1px solid #000; padding:8px;">Quantization Residue (Quantisierungsrest)</td><td style="border:1px solid #000; padding:8px;"><em>&delta;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01910299</td><td style="border:1px solid #000; padding:8px;">Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">5</td><td style="border:1px solid #000; padding:8px;">Resonance Coherence (Resonanzkohärenz)</td><td style="border:1px solid #000; padding:8px;"><em>&Gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.0126706</td><td style="border:1px solid #000; padding:8px;">Resonance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">6</td><td style="border:1px solid #000; padding:8px;">Inertial Scaling (Trägheitsskalierung)</td><td style="border:1px solid #000; padding:8px;"><em>&mu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.00054462</td><td style="border:1px solid #000; padding:8px;">Inertia</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">7</td><td style="border:1px solid #000; padding:8px;">Geometric Branching (Geometrische Verzweigung)</td><td style="border:1px solid #000; padding:8px;"><em>&chi;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">3.00164</td><td style="border:1px solid #000; padding:8px;">Geometry</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">8</td><td style="border:1px solid #000; padding:8px;">Information Entropy (Informationsentropie)</td><td style="border:1px solid #000; padding:8px;"><em>&sigma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.01617</td><td style="border:1px solid #000; padding:8px;">Irreversibility</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">9</td><td style="border:1px solid #000; padding:8px;">Phase-Lock Threshold (Phasenkopplungsschwelle)</td><td style="border:1px solid #000; padding:8px;"><em>&nu;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">1/19 &asymp; 0.05263158</td><td style="border:1px solid #000; padding:8px;">Topological Quantization</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">10</td><td style="border:1px solid #000; padding:8px;">Coherence Attenuation (Kohärenzdämpfung)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">0.92262676</td><td style="border:1px solid #000; padding:8px;">Scaling Persistence</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">11</td><td style="border:1px solid #000; padding:8px;">Self-Interaction Modulus (Selbstwechselwirkungsmodul)</td><td style="border:1px solid #000; padding:8px;"><em>&gamma;<sub>S</sub></em></td><td style="border:1px solid #000; padding:8px;">11/12 &asymp; 0.9167</td><td style="border:1px solid #000; padding:8px;">Recursive Feedback</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Vacuum Moduli (K, P, K<sub>phys</sub>, P<sub>phys</sub>)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-1</td><td style="border:1px solid #000; padding:8px;">Vacuum Stiffness (Vakuumsteifigkeit)</td><td style="border:1px solid #000; padding:8px;"><em>K</em></td><td style="border:1px solid #000; padding:8px;">11.350</td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-2</td><td style="border:1px solid #000; padding:8px;">Synthesis Pressure (Synthesedruck)</td><td style="border:1px solid #000; padding:8px;"><em>P</em></td><td style="border:1px solid #000; padding:8px;">0.6900</td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-3</td><td style="border:1px solid #000; padding:8px;">Physical K (Physikalisches K)</td><td style="border:1px solid #000; padding:8px;"><em>K<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">6.9 &times; 10<sup>-26</sup> m<sup>-1</sup></td><td style="border:1px solid #000; padding:8px;">Curvature Resistance</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">VM-4</td><td style="border:1px solid #000; padding:8px;">Physical P (Physikalisches P)</td><td style="border:1px solid #000; padding:8px;"><em>P<sub>phys</sub></em></td><td style="border:1px solid #000; padding:8px;">3.3 &times; 10<sup>-36</sup> s<sup>-2</sup></td><td style="border:1px solid #000; padding:8px;">Cosmic Expansion</td></tr>
+<tr><td colspan="5" style="border:1px solid #000; padding:8px;"><strong>Ground-State Substrate Densities (Emergenz von Dark-Sector-Merkmalen)</strong></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1</td><td style="border:1px solid #000; padding:8px;">Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;<sub>0</sub></em></td><td style="border:1px solid #000; padding:8px;">1.18837 &times; 10<sup>-10</sup> s<sup>2</sup>/km<sup>2</sup></td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-1a</td><td style="border:1px solid #000; padding:8px;">Normalised Ground-State Inertial Density<br>(Propagation-Speed Constraint)</td><td style="border:1px solid #000; padding:8px;"><em>&rho;</em><sub>0,norm</sub></td><td style="border:1px solid #000; padding:8px;">10.6833333</td><td style="border:1px solid #000; padding:8px;">Substrate Propagation</td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-2</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Stiffness Density<br>(Cold Dark Matter Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Omega;<sub>c,sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.265</td><td style="border:1px solid #000; padding:8px;">Cold Dark Matter Replacement: <em>&Omega;<sub>c</sub></em></td></tr>
+<tr><td style="border:1px solid #000; padding:8px;">GS-3</td><td style="border:1px solid #000; padding:8px;">Ground-State Equilibrium Substrate Pressure Density<br>(Dark Energy Attribute)</td><td style="border:1px solid #000; padding:8px;"><em>&Lambda;<sub>sub</sub></em></td><td style="border:1px solid #000; padding:8px;">0.683935</td><td style="border:1px solid #000; padding:8px;">Dark Energy Replacement: <em>&Omega;<sub>&Lambda;</sub></em></td></tr>
 </table>
 </div>
 
-<h3>Die Rolle der kanonischen Substratkonstanten</h3>
-<p>Die elf kanonischen dimensionslosen Substratkonstanten definieren die interne strukturelle Organisation des Substrats über Stabilität, Kopplung, Transport, Quantisierung, Resonanz, Trägheit, Geometrie, Entropie, Topologie, Skalierung und rekursive Wechselwirkung hinweg. Sie bilden die normalisierte invariante Hierarchie, aus der übergeordnete physikalische Strukturen und beobachtbare Gesetze zurückgewonnen werden.</p>
-<p>Die beiden Vakuummoduli <em>K</em> und <em>P</em> repräsentieren die wesentlichen makroskopischen mechanischen Eigenschaften des Substrats. Die Vakuumsteifigkeit bestimmt den strukturellen Widerstand der gravitativen Reaktion, während der Synthesedruck den intrinsischen Druck der großräumigen kosmischen Expansion bestimmt.</p>
-<p>Die drei Grundzustand-Substratdichten beschreiben die physikalische Manifestation des Substrats im stabilisierten Grundzustand. Die Grundzustand-Trägheitsdichte legt die Trägheitsgrundlage für die Substratausbreitung fest; die Grundzustand-Gleichgewichts-Substratdruckdichte bestimmt den Beitrag der kosmologischen Konstante (&Lambda;<sub>sub</sub> = 0.683935); und die Grundzustand-Gleichgewichts-Substratsteifigkeitsdichte bestimmt den Beitrag kalter dunkler Materie (&Omega;<sub>c,sub</sub> = 0.265). Zusammen verbinden sie die Grundzustandseigenschaften des Substrats mit der Ausbreitung und den wesentlichen kosmologischen Dichtekomponenten.</p>
-<p>Zusammen bilden die elf kanonischen dimensionslosen Substratkonstanten, die beiden Vakuummoduli und die drei Grundzustand-Substratdichten die vollständige stabilisierte Parameterarchitektur des Substratparadigmas.</p>
-</section>
+<h3>Rolle der kanonischen <em>Substrate Constants</em></h3>
+<p>Die elf dimensionslosen <strong>Substrate Constants</strong> definieren im <em>Treatise on Substrate Physics</em> (Abhandlung über Substratphysik) die interne Struktur des <strong>Substrate</strong> über stability, coupling, transport, quantization, resonance, inertia, geometry, entropy, topology, scaling und recursive interaction.</p>
+<p>Die beiden <strong>Vacuum Moduli</strong> (Vakuummoduli), <em>K</em> und <em>P</em>, repräsentieren die makroskopischen mechanischen Eigenschaften: <strong>Vacuum Stiffness</strong> (Vakuumsteifigkeit) bestimmt den gravitativen Widerstand und <strong>Synthesis Pressure</strong> (Synthesedruck) den intrinsischen Druck der kosmischen Expansion.</p>
+<p>Die drei <strong>Ground-State Substrate Densities</strong> (&rho;<sub>0</sub>, &Lambda;<sub>sub</sub> = 0.683935 und &Omega;<sub>c,sub</sub> = 0.265) verbinden Ausbreitung und kosmologische Komponenten.</p>
+<p>Zusammen bilden sie die stabilisierte Parameterarchitektur des <strong>Substrate Paradigm</strong>.</p>
+</div>
 
 </main>
 
@@ -495,32 +497,29 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </footer>
 
 <script>
-function setPageLanguage(lang) {
-var panels = document.querySelectorAll('.lang-panel');
-panels.forEach(function(panel) {
-panel.classList.toggle('active', panel.id === 'lang-' + lang);
-});
+var PAGE_META = {
+en: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'The Eleven Canonical Dimensionless Substrate Constants and the Two Vacuum Moduli' },
+hi: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'ग्यारह कैनोनिकल डाइमेंशनलेस सब्सट्रेट कॉन्स्टेंट्स और दो वैक्यूम मॉड्यूली' },
+gu: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'અગિયાર કેનોનિકલ ડાયમેન્શનલેસ સબસ્ટ્રેટ કોન્સ્ટન્ટ્સ અને બે વેક્યુમ મોડ્યુલી' },
+it: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'Le undici costanti canoniche adimensionali del Substrate e i due Vacuum Moduli' },
+es: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'Las once constantes canónicas adimensionales del Substrate y los dos Vacuum Moduli' },
+de: { title: 'The Eleven Canonical Dimensionless Substrate Constants | ISFP', heading: 'Die elf kanonischen dimensionslosen Substrate Constants und die zwei Vacuum Moduli' }
+};
 
-var buttons = document.querySelectorAll('.lang-btn');
-buttons.forEach(function(btn) {
-btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
 });
-
-document.documentElement.setAttribute('lang', lang);
-try {
-localStorage.setItem('isfp_lang', lang);
-} catch (e) {}
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.textContent = PAGE_META[lang].heading;
 }
-
-document.addEventListener('DOMContentLoaded', function() {
-var savedLang = 'en';
-try {
-savedLang = localStorage.getItem('isfp_lang') || 'en';
-} catch (e) {}
-if (document.getElementById('lang-' + savedLang)) {
-setPageLanguage(savedLang);
 }
-});
 </script>
 
 </body>
