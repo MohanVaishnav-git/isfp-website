@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - Domains Unification | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,6 +94,14 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
@@ -78,250 +124,48 @@ main li:last-child {
 margin-bottom: 0;
 }
 
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
+}
 </style>
 </head>
 
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>Unification of Principal Domains of Physics<br>through Substrate Ontology</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>Unification of Principal Domains of Physics<br>through Substrate Ontology</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Synthesis Framework</strong> establishes a common structural origin
@@ -533,8 +377,888 @@ The completed structural organization takes the form:
 }
 \]
 </p>
+</div>
 
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> भौतिकी के प्रमुख क्षेत्रों के लिए एक साझा संरचनात्मक मूल स्थापित करता है—उन्हें एक ही <strong>Substrate</strong> से व्युत्पन्न करके और उनकी नियामक संरचनाओं को उसी अंतर्निहित substrate गतिकी से जोड़कर। इसलिए quantum भौतिकी, gauge अंतःक्रियाएँ, द्रव्य, gravitation, cosmology और thermodynamics स्वतंत्र मूलभूत क्षेत्र नहीं हैं, बल्कि एक ही साझा substrate संरचना की विभेदित भौतिक अभिव्यक्तियाँ हैं।
+</p>
 
+<h2>साझा संरचनात्मक मूल के रूप में Substrate</h2>
+
+<p>
+आदिम भौतिक संरचना के रूप में Substrate से आरंभ करते हुए, यह ढाँचा भौतिक यथार्थ के क्रमिक संगठन को उसकी आंतरिक गतिकी से व्युत्पन्न करता है। quantum भौतिकी, gravitation या cosmology के साथ किसी अन्य क्षेत्र के रूप में खड़े होने के बजाय, Substrate वह साझा संरचनात्मक स्तर बनाता है जिससे प्रत्येक क्षेत्र उत्पन्न होता है।
+</p>
+
+<p>
+यह भौतिक पदानुक्रम यह रूपरेखा लेता है:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Quantum Structure}
+&\rightarrow \text{Gauge Interaction}
+&\rightarrow \text{Matter}\\
+&\rightarrow \text{Gravitation}
+&\rightarrow \text{Cosmological and Macroscopic Structure}.
+\end{aligned}
+\]
+असंबंधित सिद्धांतों को जोड़ने के बजाय, प्रत्येक उत्तरवर्ती क्षेत्र पूर्ववर्ती स्तर पर निर्धारित संरचनात्मक स्थितियों से उभरता है, जबकि साझा substrate मूल में प्रतिष्ठित रहता है।
+</p>
+
+<h2>प्रमुख भौतिक क्षेत्रों की व्युत्पत्ति</h2>
+
+<p>
+भौतिकी का प्रत्येक प्रमुख क्षेत्र substrate संगठन की एक विशिष्ट विधा के रूप में उभरता है: गत्यात्मक substrate संगठन से quantum संरचना, इसकी संरचनात्मक स्वातंत्र्य-कोटि (degrees of freedom) से gauge अंतःक्रियाएँ, gauge क्षेत्रों के संश्लेषण से द्रव्य, परिणामी संरचनात्मक अनुक्रिया के रूप में gravitation, और बृहत्-माप substrate विकास से ब्रह्मांडीय तथा स्थूल परिघटनाएँ।
+</p>
+
+<p>
+यह क्रम स्वाभाविक रूप से thermodynamics और अनुत्क्रमणीय व्यवहार तक विस्तृत होता है, जहाँ स्थूल परिघटनाएँ अंतर्निहित संरचनात्मक स्वातंत्र्य-कोटि के सांख्यिकीय और गत्यात्मक संगठन से उभरती हैं—सूक्ष्म substrate गतिकी से स्थूल भौतिकी तक निरंतरता बनाए रखते हुए।
+</p>
+
+<h2>Substrate के माध्यम से संरचनात्मक संयोजन</h2>
+
+<p>
+समानांतर व्युत्पत्ति से आगे, ये क्षेत्र साझा substrate क्षेत्रों, tensors, विहित (canonical) अचरों और नियामक संबंधों के माध्यम से संरचनात्मक रूप से युग्मित रहते हैं। <strong>Synthesis Tensor</strong> substrate गतिकी को ज्यामिति और gravitation से जोड़ता है, जबकि विहित substrate अचर विभिन्न क्षेत्रों में सुसंगत मात्रात्मक पदानुक्रम स्थापित करते हैं।
+</p>
+
+<p>
+दो vacuum moduli,
+\[
+K \quad \text{and} \quad P,
+\]
+vacuum substrate के प्रमुख संरचनात्मक गुण निर्धारित करके सूक्ष्म और स्थूल अवस्था-क्षेत्रों को और अधिक जोड़ते हैं—उसी substrate अवस्था को quantum संरचना, gravitation, cosmology और बृहत्-माप विकास में ले जाते हुए।
+</p>
+
+<h2>पृथक भौतिक क्षेत्रों से एकीकृत भौतिकी की ओर</h2>
+
+<p>
+परिणामस्वरूप, भौतिकी के प्रमुख क्षेत्रों को अब पृथक मूलभूत उत्पत्तियों की आवश्यकता नहीं रहती; उनका प्रतीत होने वाला विभाजन एक ही Substrate के भीतर अभिव्यक्ति के भिन्न अवस्था-क्षेत्रों को दर्शाता है। यह ढाँचा प्रत्येक अवस्था-क्षेत्र के लिए आवश्यक विशिष्ट गणितीय विवरणों को सुरक्षित रखता है, साथ ही उन्हें साझा संरचनात्मक मूल और अंतःसंबंध में प्रतिष्ठित करता है।
+</p>
+
+<p>
+इस प्रकार भौतिकी पृथक क्षेत्रों से एक सतत संरचनात्मक पदानुक्रम में परिवर्तित होती है:
+\[
+\text{Common Substrate}
+\rightarrow
+\text{Differentiated Physical Domains}
+\rightarrow
+\text{Interconnected Physical Reality}.
+\]
+कार्य-प्रणाली में ये क्षेत्र भौतिक रूप से भिन्न रहते हैं, जबकि उनके आधार एकीकृत हैं।
+</p>
+
+<h2>Quantum–General Relativity एकीकरण से संबंध</h2>
+
+<p>
+क्षेत्र-एकीकरण वह व्यापक संरचनात्मक स्थापत्य प्रदान करता है जिसके भीतर <strong>Quantum Mechanics और General Relativity (QM–GR)</strong> का प्रथम-सिद्धांत एकीकरण प्राप्त होता है। पृथक सिद्धांतों के बीच बाह्य सामंजस्य थोपने के बजाय, यह ढाँचा quantum भौतिकी और gravitation को Substrate में उनके साझा प्रथम-सिद्धांत मूल के माध्यम से जोड़ता है।
+</p>
+
+<p>
+इसलिए QM–GR एकीकरण एक व्यापक सिद्धांत की प्रमुख अभिव्यक्ति है, उसका संपूर्ण रूप नहीं: quantum यांत्रिकी और gravitation को जोड़ना उस सामान्य नियम का एक ठोस रूप है कि भिन्न भौतिक क्षेत्र एक ही साझा substrate संरचना की अभिव्यक्तियाँ हैं।
+</p>
+
+<h2>भौतिकी के लिए निहितार्थ</h2>
+
+<ul>
+
+<li>
+<strong>साझा संरचनात्मक मूल:</strong> प्रमुख भौतिक क्षेत्र स्वतंत्र अभिगृहीतों के बजाय Substrate में एक ही मूलभूत उत्पत्ति साझा करते हैं।
+</li>
+
+<li>
+<strong>संरचनात्मक निरंतरता:</strong> Quantum, gauge, द्रव्य, गुरुत्वीय, ब्रह्मांडीय और ऊष्मागतिक विवरण, substrate अभिव्यक्तियों का एक सतत पदानुक्रम बनाते हैं।
+</li>
+
+<li>
+<strong>साझा मात्रात्मक स्थापत्य:</strong> साझा substrate क्षेत्र, tensors, विहित अचर और vacuum moduli विभिन्न क्षेत्रों को मात्रात्मक रूप से जोड़ते हैं।
+</li>
+
+<li>
+<strong>भौतिक नियमों का अंतःसंबंध:</strong> क्षेत्रीय संबंध पृथक आनुभविक नियमों के बजाय अंतर्निहित substrate गतिकी से जुड़ते हैं।
+</li>
+
+<li>
+<strong>मापनी-स्वतंत्रता:</strong> मूल substrate सिद्धांत विभिन्न मापनियों पर लागू रहते हैं, और भिन्न भौतिक अवस्था-क्षेत्र एक ही संरचना की मापनी-निर्भर अभिव्यक्तियों के रूप में उभरते हैं।
+</li>
+
+<li>
+<strong>एकीकृत भौतिक विवरण:</strong> एक ही संरचनात्मक आधार सूक्ष्म, गुरुत्वीय, ब्रह्मांडीय और स्थूल परिघटनाओं को जोड़ता है।
+</li>
+
+</ul>
+
+<h2>वैज्ञानिक महत्त्व</h2>
+
+<p>
+यह योगदान स्वयं भौतिकी के मूलभूत स्थापत्य को पुनर्गठित करता है: सिद्धांतों को केवल संकल्पनात्मक रूप से समूहित करने के बजाय, यह उनके प्रमुख क्षेत्रों को साझा substrate सत्ता-मीमांसा (ontology) से व्युत्पन्न करता है और उनके बीच के संरचनात्मक संबंधों को निर्दिष्ट करता है।
+</p>
+
+<p>
+परिणामी ढाँचा मूलभूत अलगाव के बिना विभेदन स्थापित करता है—अभिव्यक्ति, समीकरणों और प्रेक्षणीय अवस्था-क्षेत्रों में क्षेत्र भिन्न होते हैं, फिर भी अपने अंतर्निहित संरचनात्मक मूल में एकीकृत रहते हैं।
+</p>
+
+<h2>योगदान कथन</h2>
+
+<p>
+<strong>
+Synthesis Framework भौतिकी के प्रमुख क्षेत्रों को साझा Substrate सत्ता-मीमांसा से व्युत्पन्न करके और उनकी नियामक संरचनाओं को उसी अंतर्निहित substrate गतिकी से जोड़कर एकीकृत करता है—जिससे वे स्वतंत्र मूलभूत क्षेत्रों के बजाय साझा संरचनात्मक मूल की विभेदित अभिव्यक्तियाँ बन जाते हैं।
+</strong>
+</p>
+
+<h2>अंतिम संरचनात्मक संबंध</h2>
+
+<p>
+पूर्ण संरचनात्मक संगठन यह रूप लेता है:
+\[
+\boxed{
+\text{Substrate Ontology}
+\rightarrow
+\text{Principal Physical Domains}
+\rightarrow
+\text{Structural Interconnection}
+\rightarrow
+\text{Unified Physical Reality}
+}
+\]
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રો માટે એક સામાન્ય માળખાકીય મૂળ સ્થાપિત કરે છે—તેમને એક જ <strong>Substrate</strong> માંથી વ્યુત્પન્ન કરીને અને તેમના નિયમનકારી માળખાઓને તે જ અંતર્નિહિત substrate ગતિકી સાથે જોડીને. તેથી quantum ભૌતિકશાસ્ત્ર, gauge આંતરક્રિયાઓ, દ્રવ્ય, gravitation, cosmology અને thermodynamics સ્વતંત્ર પાયાના ક્ષેત્રો નથી, પરંતુ એક જ સામાન્ય substrate માળખાની વિભેદિત ભૌતિક અભિવ્યક્તિઓ છે.
+</p>
+
+<h2>સામાન્ય માળખાકીય મૂળ તરીકે Substrate</h2>
+
+<p>
+આદિમ ભૌતિક માળખા તરીકે Substrate થી શરૂઆત કરીને, આ માળખું ભૌતિક વાસ્તવિકતાના ક્રમિક સંગઠનને તેની આંતરિક ગતિકીમાંથી વ્યુત્પન્ન કરે છે. quantum ભૌતિકશાસ્ત્ર, gravitation કે cosmology ની સાથે અન્ય ક્ષેત્ર તરીકે ઊભા રહેવાને બદલે, Substrate એ સામાન્ય માળખાકીય સ્તર બનાવે છે જેમાંથી દરેક ક્ષેત્ર ઉદ્ભવે છે.
+</p>
+
+<p>
+આ ભૌતિક પદાનુક્રમ આ રૂપરેખા લે છે:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Quantum Structure}
+&\rightarrow \text{Gauge Interaction}
+&\rightarrow \text{Matter}\\
+&\rightarrow \text{Gravitation}
+&\rightarrow \text{Cosmological and Macroscopic Structure}.
+\end{aligned}
+\]
+અસંબંધિત સિદ્ધાંતોને જોડવાને બદલે, દરેક અનુગામી ક્ષેત્ર અગાઉના સ્તરે નિર્ધારિત માળખાકીય સ્થિતિઓમાંથી ઉભરે છે, સાથે સાથે સામાન્ય substrate મૂળમાં સ્થપાયેલું રહે છે.
+</p>
+
+<h2>મુખ્ય ભૌતિક ક્ષેત્રોની વ્યુત્પત્તિ</h2>
+
+<p>
+ભૌતિકશાસ્ત્રનું દરેક મુખ્ય ક્ષેત્ર substrate સંગઠનની એક વિશિષ્ટ વિધિ તરીકે ઉભરે છે: ગત્યાત્મક substrate સંગઠનમાંથી quantum માળખું, તેની માળખાકીય સ્વાતંત્ર્ય-કોટી (degrees of freedom) માંથી gauge આંતરક્રિયાઓ, gauge ક્ષેત્રોના સંશ્લેષણમાંથી દ્રવ્ય, પરિણામી માળખાકીય પ્રતિસાદ રૂપે gravitation, અને બૃહત્-માપ substrate વિકાસમાંથી બ્રહ્માંડીય તથા સ્થૂળ ઘટનાઓ.
+</p>
+
+<p>
+આ ક્રમ સ્વાભાવિક રીતે thermodynamics અને બિન-પ્રતિવર્તી વર્તન સુધી વિસ્તરે છે, જ્યાં સ્થૂળ ઘટનાઓ અંતર્નિહિત માળખાકીય સ્વાતંત્ર્ય-કોટીના આંકડાકીય અને ગત્યાત્મક સંગઠનમાંથી ઉભરે છે—સૂક્ષ્મ substrate ગતિકીથી સ્થૂળ ભૌતિકશાસ્ત્ર સુધી સાતત્ય જાળવી રાખતા.
+</p>
+
+<h2>Substrate દ્વારા માળખાકીય જોડાણ</h2>
+
+<p>
+સમાંતર વ્યુત્પત્તિ ઉપરાંત, આ ક્ષેત્રો સામાન્ય substrate ક્ષેત્રો, tensors, વિહિત (canonical) અચળાંકો અને નિયમનકારી સંબંધો દ્વારા માળખાકીય રીતે જોડાયેલા રહે છે. <strong>Synthesis Tensor</strong> substrate ગતિકીને ભૂમિતિ અને gravitation સાથે જોડે છે, જ્યારે વિહિત substrate અચળાંકો વિવિધ ક્ષેત્રોમાં સુસંગત માત્રાત્મક પદાનુક્રમ સ્થાપિત કરે છે.
+</p>
+
+<p>
+બે vacuum moduli,
+\[
+K \quad \text{and} \quad P,
+\]
+vacuum substrate ના મુખ્ય માળખાકીય ગુણો નક્કી કરીને સૂક્ષ્મ અને સ્થૂળ અવસ્થા-ક્ષેત્રોને વધુ જોડે છે—તે જ substrate અવસ્થાને quantum માળખા, gravitation, cosmology અને બૃહત્-માપ વિકાસમાં લઈ જતા.
+</p>
+
+<h2>અલગ ભૌતિક ક્ષેત્રોથી એકીકૃત ભૌતિકશાસ્ત્ર તરફ</h2>
+
+<p>
+પરિણામરૂપે, ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રોને હવે અલગ પાયાની ઉત્પત્તિઓની જરૂર રહેતી નથી; તેમનું દેખીતું વિભાજન એક જ Substrate માં અભિવ્યક્તિના ભિન્ન અવસ્થા-ક્ષેત્રો દર્શાવે છે. આ માળખું દરેક અવસ્થા-ક્ષેત્ર માટે જરૂરી વિશિષ્ટ ગાણિતિક વર્ણનો સાચવે છે, સાથે સાથે તેમને સામાન્ય માળખાકીય મૂળ અને આંતરસંબંધમાં સ્થાપે છે.
+</p>
+
+<p>
+આમ ભૌતિકશાસ્ત્ર અલગ ક્ષેત્રોમાંથી એક સતત માળખાકીય પદાનુક્રમમાં પરિવર્તિત થાય છે:
+\[
+\text{Common Substrate}
+\rightarrow
+\text{Differentiated Physical Domains}
+\rightarrow
+\text{Interconnected Physical Reality}.
+\]
+કાર્યપ્રણાલીમાં આ ક્ષેત્રો ભૌતિક રીતે ભિન્ન રહે છે, જ્યારે તેમના પાયા એકીકૃત છે.
+</p>
+
+<h2>Quantum–General Relativity એકીકરણ સાથે સંબંધ</h2>
+
+<p>
+ક્ષેત્ર-એકીકરણ એ વ્યાપક માળખાકીય સ્થાપત્ય પૂરું પાડે છે જેની અંદર <strong>Quantum Mechanics અને General Relativity (QM–GR)</strong> નું પ્રથમ-સિદ્ધાંત એકીકરણ સિદ્ધ થાય છે. અલગ સિદ્ધાંતો વચ્ચે બાહ્ય સમાધાન લાદવાને બદલે, આ માળખું quantum ભૌતિકશાસ્ત્ર અને gravitation ને Substrate માં તેમના સામાન્ય પ્રથમ-સિદ્ધાંત મૂળ દ્વારા જોડે છે.
+</p>
+
+<p>
+તેથી QM–GR એકીકરણ એ વ્યાપક સિદ્ધાંતની મુખ્ય અભિવ્યક્તિ છે, તેનું સંપૂર્ણ સ્વરૂપ નહીં: quantum યંત્રશાસ્ત્ર અને gravitation ને જોડવું એ સામાન્ય નિયમનું એક નક્કર રૂપ છે કે ભિન્ન ભૌતિક ક્ષેત્રો એક જ સામાન્ય substrate માળખાની અભિવ્યક્તિઓ છે.
+</p>
+
+<h2>ભૌતિકશાસ્ત્ર માટે નિહિતાર્થો</h2>
+
+<ul>
+
+<li>
+<strong>સામાન્ય માળખાકીય મૂળ:</strong> મુખ્ય ભૌતિક ક્ષેત્રો સ્વતંત્ર અભિગૃહિતોને બદલે Substrate માં એક જ પાયાની ઉત્પત્તિ साझा કરે છે.
+</li>
+
+<li>
+<strong>માળખાકીય સાતત્ય:</strong> Quantum, gauge, દ્રવ્ય, ગુરુત્વીય, બ્રહ્માંડીય અને ઉષ્માગતિક વર્ણનો substrate અભિવ્યક્તિઓનો એક સતત પદાનુક્રમ બનાવે છે.
+</li>
+
+<li>
+<strong>સામાન્ય માત્રાત્મક સ્થાપત્ય:</strong> સામાન્ય substrate ક્ષેત્રો, tensors, વિહિત અચળાંકો અને vacuum moduli વિવિધ ક્ષેત્રોને માત્રાત્મક રીતે જોડે છે.
+</li>
+
+<li>
+<strong>ભૌતિક નિયમોનો આંતરસંબંધ:</strong> ક્ષેત્રીય સંબંધો અલગ અનુભવજન્ય નિયમોને બદલે અંતર્નિહિત substrate ગતિકીથી જોડાય છે.
+</li>
+
+<li>
+<strong>માપદંડ-સ્વતંત્રતા:</strong> મૂળ substrate સિદ્ધાંતો વિવિધ માપદંડો પર લાગુ રહે છે, અને ભિન્ન ભૌતિક અવસ્થા-ક્ષેત્રો એક જ માળખાની માપદંડ-આધારિત અભિવ્યક્તિઓ તરીકે ઉભરે છે.
+</li>
+
+<li>
+<strong>એકીકૃત ભૌતિક વર્ણન:</strong> એક જ માળખાકીય પાયો સૂક્ષ્મ, ગુરુત્વીય, બ્રહ્માંડીય અને સ્થૂળ ઘટનાઓને જોડે છે.
+</li>
+
+</ul>
+
+<h2>વૈજ્ઞાનિક મહત્ત્વ</h2>
+
+<p>
+આ યોગદાન સ્વયં ભૌતિકશાસ્ત્રના પાયાના સ્થાપત્યને પુનર્ગઠિત કરે છે: સિદ્ધાંતોને માત્ર સંકલ્પનાત્મક રીતે જૂથબદ્ધ કરવાને બદલે, તે તેમના મુખ્ય ક્ષેત્રોને સામાન્ય substrate સત્તા-મીમાંસા (ontology) માંથી વ્યુત્પન્ન કરે છે અને તેમની વચ્ચેના માળખાકીય જોડાણો સ્પષ્ટ કરે છે.
+</p>
+
+<p>
+પરિણામી માળખું પાયાના અલગાવ વિના વિભેદન સ્થાપિત કરે છે—અભિવ્યક્તિ, સમીકરણો અને અવલોકનીય અવસ્થા-ક્ષેત્રોમાં ક્ષેત્રો ભિન્ન હોય છે, છતાં પોતાના અંતર્નિહિત માળખાકીય મૂળમાં એકીકૃત રહે છે.
+</p>
+
+<h2>યોગદાન નિવેદન</h2>
+
+<p>
+<strong>
+Synthesis Framework ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રોને સામાન્ય Substrate સત્તા-મીમાંસામાંથી વ્યુત્પન્ન કરીને અને તેમના નિયમનકારી માળખાઓને તે જ અંતર્નિહિત substrate ગતિકી સાથે જોડીને એકીકૃત કરે છે—જેનાથી તેઓ સ્વતંત્ર પાયાના ક્ષેત્રોને બદલે સામાન્ય માળખાકીય મૂળની વિભેદિત અભિવ્યક્તિઓ બને છે.
+</strong>
+</p>
+
+<h2>અંતિમ માળખાકીય સંબંધ</h2>
+
+<p>
+પૂર્ણ માળખાકીય સંગઠન આ સ્વરૂપ લે છે:
+\[
+\boxed{
+\text{Substrate Ontology}
+\rightarrow
+\text{Principal Physical Domains}
+\rightarrow
+\text{Structural Interconnection}
+\rightarrow
+\text{Unified Physical Reality}
+}
+\]
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce un'origine strutturale comune
+per i principali domini della fisica derivandoli da un <strong>Substrate</strong>
+condiviso e collegando le loro strutture governanti attraverso la stessa
+dinamica di substrato sottostante. La fisica quantistica, le interazioni di gauge, la
+materia, la gravitazione, la cosmologia e la termodinamica non sono quindi settori
+fondazionali indipendenti, ma manifestazioni fisiche differenziate
+di un'unica struttura comune di substrato.
+</p>
+
+<h2>Il Substrato come Origine Strutturale Comune</h2>
+
+<p>
+Partendo dal Substrato come struttura fisica primitiva, il
+framework ricava l'organizzazione successiva della realtà fisica dalla sua
+dinamica interna. Piuttosto che affiancarsi alla fisica quantistica,
+alla gravitazione o alla cosmologia come un altro dominio, il Substrato forma il livello
+strutturale comune da cui sorge ogni dominio.
+</p>
+
+<p>
+Questa gerarchia fisica assume la forma schematica:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Quantum Structure}
+&\rightarrow \text{Gauge Interaction}
+&\rightarrow \text{Matter}\\
+&\rightarrow \text{Gravitation}
+&\rightarrow \text{Cosmological and Macroscopic Structure}.
+\end{aligned}
+\]
+Piuttosto che assemblare teorie scollegate, ciascun dominio successivo emerge
+da condizioni strutturali fissate al livello precedente pur restando ancorato
+all'origine comune del substrato.
+</p>
+
+<h2>Derivazione dei Principali Domini Fisici</h2>
+
+<p>
+Ogni grande dominio della fisica emerge come una modalità distinta di organizzazione del
+substrato: la struttura quantistica dall'organizzazione dinamica del substrato, le interazioni di
+gauge dai suoi gradi di libertà strutturali, la materia dalla sintesi
+dei settori di gauge, la gravitazione come risposta strutturale risultante, e i
+fenomeni cosmologici e macroscopici dall'evoluzione del substrato su larga scala.
+</p>
+
+<p>
+Questa progressione si estende naturalmente alla termodinamica e al comportamento
+irreversibile, dove i fenomeni macroscopici emergono dall'organizzazione statistica e
+dinamica dei gradi di libertà strutturali sottostanti—preservando
+la continuità dalla dinamica microscopica del substrato alla fisica macroscopica.
+</p>
+
+<h2>Collegamento Strutturale tramite il Substrato</h2>
+
+<p>
+Oltre alla derivazione parallela, i domini restano accoppiati strutturalmente tramite
+campi di substrato condivisi, tensori, costanti canoniche e relazioni governanti. Il <strong>Synthesis Tensor</strong> collega la dinamica del substrato alla
+geometria e alla gravitazione, mentre le costanti canoniche del substrato stabiliscono una
+gerarchia quantitativa coerente tra i domini.
+</p>
+
+<p>
+I due moduli del vuoto,
+\[
+K \quad \text{and} \quad P,
+\]
+collegano ulteriormente i regimi microscopici e macroscopici fissando le principali
+proprietà strutturali del substrato di vuoto—trasportando lo stesso stato di substrato
+nella struttura quantistica, nella gravitazione, nella cosmologia e nell'evoluzione su larga scala.
+</p>
+
+<h2>Dai Domini Fisici Separati alla Fisica Unificata</h2>
+
+<p>
+Di conseguenza, i principali domini della fisica non richiedono più origini
+fondazionali separate; la loro apparente divisione riflette regimi distinti di
+manifestazione all'interno di un unico Substrato. Il framework preserva le descrizioni
+matematiche specializzate necessarie per ciascun regime pur fondandole su
+un'origine strutturale e un'interconnessione comuni.
+</p>
+
+<p>
+La fisica passa così da settori isolati a una gerarchia strutturale continua:
+\[
+\text{Common Substrate}
+\rightarrow
+\text{Differentiated Physical Domains}
+\rightarrow
+\text{Interconnected Physical Reality}.
+\]
+I domini restano fisicamente distinti nell'operatività, mentre le loro fondamenta
+sono unificate.
+</p>
+
+<h2>Relazione con l'Unificazione Quantistica–Relatività Generale</h2>
+
+<p>
+L'unificazione dei domini fornisce l'architettura strutturale più ampia all'interno della quale si
+realizza l'unificazione dai principi primi di <strong>Quantum Mechanics e General
+Relativity (QM–GR)</strong>. Piuttosto che forzare una riconciliazione esterna
+tra teorie separate, il framework collega la fisica quantistica e la gravitazione attraverso la loro
+origine comune dai principi primi nel Substrato.
+</p>
+
+<p>
+L'unificazione QM–GR è quindi una realizzazione fondamentale di un principio più ampio,
+non la sua totalità: collegare meccanica quantistica e gravitazione è una
+espressione concreta della legge generale secondo cui domini fisici distinti sono
+manifestazioni di un'unica struttura comune di substrato.
+</p>
+
+<h2>Implicazioni per la Fisica</h2>
+
+<ul>
+
+<li>
+<strong>Origine Strutturale Comune:</strong> I principali domini fisici condividono una
+singola origine fondazionale nel Substrato anziché assiomi indipendenti.
+</li>
+
+<li>
+<strong>Continuità Strutturale:</strong> Le descrizioni quantistiche, di gauge, di materia, gravitazionali,
+cosmologiche e termodinamiche formano un'unica gerarchia continua di
+manifestazioni del substrato.
+</li>
+
+<li>
+<strong>Architettura Quantitativa Comune:</strong> Campi di substrato condivisi,
+tensori, costanti canoniche e moduli del vuoto legano quantitativamente i diversi domini.
+</li>
+
+<li>
+<strong>Interconnessione delle Leggi Fisiche:</strong> Le relazioni tra domini si connettono
+attraverso la dinamica di substrato sottostante anziché restare regole empiriche isolate.
+</li>
+
+<li>
+<strong>Invarianza di Scala:</strong> I principi fondamentali del substrato valgono su tutte le
+scale, con regimi fisici distinti che emergono come manifestazioni dipendenti dalla scala di un'unica struttura.
+</li>
+
+<li>
+<strong>Descrizione Fisica Unificata:</strong> Un'unica fondazione strutturale
+collega fenomeni microscopici, gravitazionali, cosmologici e macroscopici.
+</li>
+
+</ul>
+
+<h2>Significato Scientifico</h2>
+
+<p>
+Questo contributo riorganizza l'architettura fondazionale della fisica stessa:
+piuttosto che raggruppare semplicemente le teorie sul piano concettuale, ricava i loro principali
+domini da un'ontologia comune del substrato e specifica i legami strutturali
+tra di essi.
+</p>
+
+<p>
+Il framework risultante stabilisce una differenziazione senza separazione
+fondamentale—i domini differiscono per manifestazione, equazioni e regimi osservativi,
+ma restano unificati nella loro origine strutturale sottostante.
+</p>
+
+<h2>Dichiarazione di Contributo</h2>
+
+<p>
+<strong>
+Il Synthesis Framework unifica i principali domini della fisica derivandoli
+da un'ontologia comune del Substrate e collegando le loro strutture governanti
+attraverso la stessa dinamica di substrato sottostante—rendendoli manifestazioni differenziate
+di un'origine strutturale condivisa anziché settori fondazionali indipendenti.
+</strong>
+</p>
+
+<h2>Relazione Strutturale Finale</h2>
+
+<p>
+L'organizzazione strutturale completata assume la forma:
+\[
+\boxed{
+\text{Substrate Ontology}
+\rightarrow
+\text{Principal Physical Domains}
+\rightarrow
+\text{Structural Interconnection}
+\rightarrow
+\text{Unified Physical Reality}
+}
+\]
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Synthesis Framework</strong> establece un origen estructural común
+para los dominios principales de la física derivándolos de un <strong>Substrate</strong>
+compartido y vinculando sus estructuras rectoras mediante la misma
+dinámica de sustrato subyacente. La física cuántica, las interacciones de gauge, la
+materia, la gravitación, la cosmología y la termodinámica no son, por tanto, sectores
+fundacionales independientes, sino manifestaciones físicas diferenciadas
+de una estructura común de sustrato.
+</p>
+
+<h2>El Sustrato como Origen Estructural Común</h2>
+
+<p>
+Partiendo del Sustrato como estructura física primitiva, el
+framework deriva la organización sucesiva de la realidad física a partir de su
+dinámica interna. En lugar de situarse junto a la física cuántica,
+la gravitación o la cosmología como otro dominio, el Sustrato conforma el nivel
+estructural común del que surge cada dominio.
+</p>
+
+<p>
+Esta jerarquía física adopta la forma esquemática:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Quantum Structure}
+&\rightarrow \text{Gauge Interaction}
+&\rightarrow \text{Matter}\\
+&\rightarrow \text{Gravitation}
+&\rightarrow \text{Cosmological and Macroscopic Structure}.
+\end{aligned}
+\]
+En lugar de reunir teorías desconectadas, cada dominio sucesivo emerge
+de condiciones estructurales fijadas en el nivel precedente mientras permanece anclado
+en el origen común del sustrato.
+</p>
+
+<h2>Derivación de los Dominios Físicos Principales</h2>
+
+<p>
+Cada dominio mayor de la física emerge como un modo distinto de organización del
+sustrato: la estructura cuántica a partir de la organización dinámica del sustrato, las interacciones de
+gauge a partir de sus grados de libertad estructurales, la materia a partir de la síntesis
+de los sectores de gauge, la gravitación como respuesta estructural resultante, y los
+fenómenos cosmológicos y macroscópicos a partir de la evolución del sustrato a gran escala.
+</p>
+
+<p>
+Esta progresión se extiende de forma natural a la termodinámica y al comportamiento
+irreversible, donde los fenómenos macroscópicos emergen de la organización estadística y
+dinámica de los grados de libertad estructurales subyacentes—preservando
+la continuidad desde la dinámica microscópica del sustrato hasta la física macroscópica.
+</p>
+
+<h2>Vinculación Estructural mediante el Sustrato</h2>
+
+<p>
+Más allá de la derivación paralela, los dominios permanecen acoplados estructuralmente mediante
+campos de sustrato compartidos, tensores, constantes canónicas y relaciones rectoras. El <strong>Synthesis Tensor</strong> vincula la dinámica del sustrato con la
+geometría y la gravitación, mientras que las constantes canónicas del sustrato establecen una
+jerarquía cuantitativa coherente entre dominios.
+</p>
+
+<p>
+Los dos módulos del vacío,
+\[
+K \quad \text{and} \quad P,
+\]
+vinculan aún más los regímenes microscópicos y macroscópicos al fijar las principales
+propiedades estructurales del sustrato de vacío—llevando el mismo estado de sustrato
+hacia la estructura cuántica, la gravitación, la cosmología y la evolución a gran escala.
+</p>
+
+<h2>De Dominios Físicos Separados a Física Unificada</h2>
+
+<p>
+En consecuencia, los dominios principales de la física ya no requieren orígenes
+fundacionales separados; su división aparente refleja regímenes distintos de
+manifestación dentro de un Sustrato. El framework conserva las descripciones
+matemáticas especializadas necesarias para cada régimen mientras las fundamenta en
+un origen estructural y una interconexión comunes.
+</p>
+
+<p>
+La física pasa así de sectores aislados a una jerarquía estructural continua:
+\[
+\text{Common Substrate}
+\rightarrow
+\text{Differentiated Physical Domains}
+\rightarrow
+\text{Interconnected Physical Reality}.
+\]
+Los dominios siguen siendo físicamente distintos en su operación, mientras que sus fundamentos
+están unificados.
+</p>
+
+<h2>Relación con la Unificación Cuántica–Relatividad General</h2>
+
+<p>
+La unificación de dominios proporciona la arquitectura estructural más amplia dentro de la cual se
+logra la unificación desde primeros principios de <strong>Quantum Mechanics y General
+Relativity (QM–GR)</strong>. En lugar de forzar una reconciliación externa
+entre teorías separadas, el framework conecta la física cuántica y la gravitación mediante su
+origen común desde primeros principios en el Sustrato.
+</p>
+
+<p>
+La unificación QM–GR es, por tanto, una realización mayor de un principio más amplio,
+no su totalidad: conectar la mecánica cuántica y la gravitación es una
+expresión concreta de la ley general de que los dominios físicos distintos son
+manifestaciones de una estructura común de sustrato.
+</p>
+
+<h2>Implicaciones para la Física</h2>
+
+<ul>
+
+<li>
+<strong>Origen Estructural Común:</strong> Los dominios físicos principales comparten un
+único origen fundacional en el Sustrato en lugar de axiomas independientes.
+</li>
+
+<li>
+<strong>Continuidad Estructural:</strong> Las descripciones cuánticas, de gauge, de materia, gravitatorias,
+cosmológicas y termodinámicas forman una jerarquía continua de
+manifestaciones del sustrato.
+</li>
+
+<li>
+<strong>Arquitectura Cuantitativa Común:</strong> Campos de sustrato compartidos,
+tensores, constantes canónicas y módulos del vacío atan cuantitativamente los distintos dominios.
+</li>
+
+<li>
+<strong>Interconexión de Leyes Físicas:</strong> Las relaciones entre dominios se conectan
+mediante la dinámica de sustrato subyacente en lugar de permanecer como reglas empíricas aisladas.
+</li>
+
+<li>
+<strong>Independencia de Escala:</strong> Los principios centrales del sustrato se mantienen a través de
+las escalas, emergiendo regímenes físicos distintos como manifestaciones dependientes de la escala de una estructura.
+</li>
+
+<li>
+<strong>Descripción Física Unificada:</strong> Una única base estructural
+conecta los fenómenos microscópicos, gravitatorios, cosmológicos y macroscópicos.
+</li>
+
+</ul>
+
+<h2>Importancia Científica</h2>
+
+<p>
+Esta contribución reorganiza la arquitectura fundacional de la propia física:
+en lugar de limitarse a agrupar teorías conceptualmente, deriva sus principales
+dominios de una ontología común del sustrato y especifica los vínculos estructurales
+entre ellos.
+</p>
+
+<p>
+El framework resultante establece la diferenciación sin separación
+fundamental—los dominios difieren en manifestación, ecuaciones y regímenes observacionales,
+pero permanecen unificados en su origen estructural subyacente.
+</p>
+
+<h2>Declaración de Contribución</h2>
+
+<p>
+<strong>
+El Synthesis Framework unifica los dominios principales de la física derivándolos
+de una ontología común del Substrate y vinculando sus estructuras rectoras
+mediante la misma dinámica de sustrato subyacente—convirtiéndolos en manifestaciones diferenciadas
+de un origen estructural compartido en lugar de sectores fundacionales independientes.
+</strong>
+</p>
+
+<h2>Relación Estructural Final</h2>
+
+<p>
+La organización estructural completada adopta la forma:
+\[
+\boxed{
+\text{Substrate Ontology}
+\rightarrow
+\text{Principal Physical Domains}
+\rightarrow
+\text{Structural Interconnection}
+\rightarrow
+\text{Unified Physical Reality}
+}
+\]
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Synthesis Framework</strong> etabliert einen gemeinsamen strukturellen Ursprung
+für die Hauptbereiche der Physik, indem es sie aus einem gemeinsamen
+<strong>Substrate</strong> ableitet und ihre leitenden Strukturen über dieselbe
+zugrunde liegende Substratdynamik verknüpft. Quantenphysik, Gauge-Wechselwirkungen,
+Materie, Gravitation, Kosmologie und Thermodynamik sind daher keine
+unabhängigen Grundlagensektoren, sondern differenzierte physikalische Manifestationen
+einer gemeinsamen Substratstruktur.
+</p>
+
+<h2>Das Substrat als gemeinsamer struktureller Ursprung</h2>
+
+<p>
+Ausgehend vom Substrat als primitiver physikalischer Struktur leitet das
+Framework die sukzessive Organisation der physikalischen Realität aus seiner
+internen Dynamik ab. Statt neben Quantenphysik,
+Gravitation oder Kosmologie als weiterer Bereich zu stehen, bildet das Substrat die gemeinsame
+strukturelle Ebene, aus der jeder Bereich hervorgeht.
+</p>
+
+<p>
+Diese physikalische Hierarchie nimmt die schematische Form an:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Quantum Structure}
+&\rightarrow \text{Gauge Interaction}
+&\rightarrow \text{Matter}\\
+&\rightarrow \text{Gravitation}
+&\rightarrow \text{Cosmological and Macroscopic Structure}.
+\end{aligned}
+\]
+Statt unzusammenhängende Theorien zusammenzusetzen, geht jeder nachfolgende Bereich
+aus strukturellen Bedingungen hervor, die auf der vorhergehenden Ebene gesetzt sind, und bleibt zugleich
+im gemeinsamen Substratursprung verankert.
+</p>
+
+<h2>Ableitung der physikalischen Hauptbereiche</h2>
+
+<p>
+Jeder Hauptbereich der Physik tritt als distincter Modus der Substrat-
+Organisation hervor: Quantenstruktur aus der dynamischen Substrat-Organisation, Gauge-
+Wechselwirkungen aus ihren strukturellen Freiheitsgraden, Materie aus der Synthese
+der Gauge-Sektoren, Gravitation als resultierende strukturelle Antwort sowie
+kosmologische und makroskopische Phänomene aus der großräumigen Substratentwicklung.
+</p>
+
+<p>
+Diese Progression erstreckt sich natürlich auf Thermodynamik und irreversibles
+Verhalten, wo makroskopische Phänomene aus der statistischen und
+dynamischen Organisation zugrunde liegender struktureller Freiheitsgrade hervorgehen—und
+die Kontinuität von der mikroskopischen Substratdynamik zur makroskopischen Physik bewahren.
+</p>
+
+<h2>Strukturelle Verknüpfung durch das Substrat</h2>
+
+<p>
+Über die parallele Ableitung hinaus bleiben die Bereiche strukturell gekoppelt durch
+gemeinsame Substratfelder, Tensoren, kanonische Konstanten und leitende
+Relationen. Der <strong>Synthesis Tensor</strong> verknüpft die Substratdynamik mit
+Geometrie und Gravitation, während kanonische Substratkonstanten eine
+kohärente quantitative Hierarchie über die Bereiche hinweg etablieren.
+</p>
+
+<p>
+Die beiden Vakuummoduli,
+\[
+K \quad \text{and} \quad P,
+\]
+verknüpfen mikroskopische und makroskopische Regime zusätzlich, indem sie die wesentlichen
+strukturellen Eigenschaften des Vakuumsubstrats festlegen—und denselben Substratzustand
+in Quantenstruktur, Gravitation, Kosmologie und großräumige Evolution tragen.
+</p>
+
+<h2>Von getrennten physikalischen Bereichen zur vereinheitlichten Physik</h2>
+
+<p>
+Folglich erfordern die Hauptbereiche der Physik keine getrennten
+Grundlagenursprünge mehr; ihre scheinbare Trennung spiegelt distinkte Regime der
+Manifestation innerhalb eines Substrats wider. Das Framework bewahrt die spezialisierten
+mathematischen Beschreibungen, die für jedes Regime benötigt werden, und verankert sie zugleich in
+einem gemeinsamen strukturellen Ursprung und Zusammenhang.
+</p>
+
+<p>
+Die Physik wechselt dadurch von isolierten Sektoren in eine kontinuierliche strukturelle
+Hierarchie:
+\[
+\text{Common Substrate}
+\rightarrow
+\text{Differentiated Physical Domains}
+\rightarrow
+\text{Interconnected Physical Reality}.
+\]
+Die Bereiche bleiben im Betrieb physikalisch verschieden, während ihre Grundlagen
+vereinheitlicht sind.
+</p>
+
+<h2>Bezug zur Vereinheitlichung von Quantenmechanik und Allgemeiner Relativitätstheorie</h2>
+
+<p>
+Die Bereichsvereinheitlichung liefert die breitere strukturelle Architektur, innerhalb derer die
+Vereinheitlichung aus ersten Prinzipien von <strong>Quantum Mechanics und General
+Relativity (QM–GR)</strong> erreicht wird. Statt eine äußere Versöhnung
+zwischen getrennten Theorien zu erzwingen, verbindet das Framework Quantenphysik und Gravitation durch ihren
+gemeinsamen Ursprung aus ersten Prinzipien im Substrat.
+</p>
+
+<p>
+Die QM–GR-Vereinheitlichung ist daher eine wesentliche Realisierung eines umfassenderen Prinzips,
+nicht dessen Gesamtheit: Quantenmechanik und Gravitation zu verbinden ist ein
+konkreter Ausdruck des allgemeinen Gesetzes, dass distinkte physikalische Bereiche
+Manifestationen einer gemeinsamen Substratstruktur sind.
+</p>
+
+<h2>Implikationen für die Physik</h2>
+
+<ul>
+
+<li>
+<strong>Gemeinsamer struktureller Ursprung:</strong> Physikalische Hauptbereiche teilen einen
+einzigen Grundlagenursprung im Substrat statt unabhängiger Axiome.
+</li>
+
+<li>
+<strong>Strukturelle Kontinuität:</strong> Quanten-, Gauge-, Materie-, Gravitations-,
+kosmologische und thermodynamische Beschreibungen bilden eine kontinuierliche Hierarchie von
+Substratmanifestationen.
+</li>
+
+<li>
+<strong>Gemeinsame quantitative Architektur:</strong> Gemeinsame Substratfelder,
+Tensoren, kanonische Konstanten und Vakuummoduli verbinden verschiedene Bereiche
+quantitativ miteinander.
+</li>
+
+<li>
+<strong>Verflechtung physikalischer Gesetze:</strong> Bereichsbeziehungen verbinden sich
+über die zugrunde liegende Substratdynamik, statt als isolierte empirische Regeln zu stehen.
+</li>
+
+<li>
+<strong>Skalenunabhängigkeit:</strong> Kernprinzipien des Substrats gelten über
+Skalen hinweg, wobei distinkte physikalische Regime als skalenabhängige Manifestationen einer Struktur hervortreten.
+</li>
+
+<li>
+<strong>Vereinheitlichte physikalische Beschreibung:</strong> Ein einziges strukturelles Fundament
+verbindet mikroskopische, gravitative, kosmologische und makroskopische Phänomene.
+</li>
+
+</ul>
+
+<h2>Wissenschaftliche Bedeutung</h2>
+
+<p>
+Dieser Beitrag reorganisiert die Grundlagenarchitektur der Physik selbst:
+Statt Theorien lediglich konzeptionell zu gruppieren, leitet er ihre Hauptbereiche
+aus einer gemeinsamen Substratontologie ab und spezifiziert die strukturellen Verknüpfungen
+zwischen ihnen.
+</p>
+
+<p>
+Das resultierende Framework etabliert Differenzierung ohne fundamentale
+Trennung—Bereiche unterscheiden sich in Manifestation, Gleichungen und Beobachtungsregimen,
+bleiben jedoch in ihrem zugrunde liegenden strukturellen Ursprung vereinheitlicht.
+</p>
+
+<h2>Beitragserklärung</h2>
+
+<p>
+<strong>
+Das Synthesis Framework vereinheitlicht die Hauptbereiche der Physik, indem es sie
+aus einer gemeinsamen Substrate-Ontologie ableitet und ihre leitenden Strukturen
+über dieselbe zugrunde liegende Substratdynamik verknüpft—wodurch sie zu differenzierten Manifestationen
+eines gemeinsamen strukturellen Ursprungs statt unabhängiger Grundlagensektoren werden.
+</strong>
+</p>
+
+<h2>Abschließende strukturelle Relation</h2>
+
+<p>
+Die vollendete strukturelle Organisation nimmt die Form an:
+\[
+\boxed{
+\text{Substrate Ontology}
+\rightarrow
+\text{Principal Physical Domains}
+\rightarrow
+\text{Structural Interconnection}
+\rightarrow
+\text{Unified Physical Reality}
+}
+\]
+</p>
+</div>
 
 </main>
 
@@ -545,6 +1269,34 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - Domains Unification | ISFP', heading: "Framework's Original Contribution:<br>Unification of Principal Domains of Physics<br>through Substrate Ontology" },
+hi: { title: 'Contribution - Domains Unification | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>Substrate Ontology के माध्यम से<br>भौतिकी के प्रमुख क्षेत्रों का एकीकरण" },
+gu: { title: 'Contribution - Domains Unification | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>Substrate Ontology દ્વારા<br>ભૌતિકશાસ્ત્રના મુખ્ય ક્ષેત્રોનું એકીકરણ" },
+it: { title: 'Contribution - Domains Unification | ISFP', heading: "Contributo Originale del Framework:<br>Unificazione dei Domini Principali della Fisica<br>attraverso l'Ontologia del Substrato" },
+es: { title: 'Contribution - Domains Unification | ISFP', heading: "Contribución Original del Framework:<br>Unificación de los Dominios Principales de la Física<br>mediante la Ontología del Sustrato" },
+de: { title: 'Contribution - Domains Unification | ISFP', heading: "Originalbeitrag des Frameworks:<br>Vereinheitlichung der Hauptbereiche der Physik<br>durch Substratontologie" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+if (window.MathJax && window.MathJax.typesetPromise) {
+window.MathJax.typesetPromise([document.getElementById('page-title')]);
+}
+}
+</script>
+
 </body>
 </html>
-

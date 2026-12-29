@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution :<br>The Synthesis Tensor as the Structural Source of Geometry</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution :<br>The Synthesis Tensor as the Structural Source of Geometry</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>The Synthesis Framework establishes the Synthesis Tensor as the fundamental mathematical structure through which the physical substrate generates geometry. Geometry is therefore not treated as an independently existing structure imposed upon the physical system. It emerges from the equilibrium organization of the substrate represented by the Synthesis Tensor.</p>
 
@@ -344,6 +189,192 @@ Ground-State Inertial Density</a>
 <h2>Original Contribution</h2>
 
 <p>The identification of the Synthesis Tensor as the structural source of geometry is an original contribution of the Synthesis Framework. It establishes a direct mathematical relation between the physical substrate and emergent geometry, placing geometric structure within the generative dynamics of the substrate itself.</p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>Synthesis Framework (सिंथेसिस फ्रेमवर्क), Synthesis Tensor को वह मूलभूत गणितीय संरचना स्थापित करता है जिसके माध्यम से भौतिक substrate ज्यामिति उत्पन्न करता है। इसलिए ज्यामिति को भौतिक तंत्र पर आरोपित एक स्वतंत्र रूप से विद्यमान संरचना नहीं माना जाता। यह Synthesis Tensor द्वारा निरूपित substrate के संतुलन संगठन से उभरती है।</p>
+
+<h2>Synthesis Tensor</h2>
+
+<p>Synthesis Tensor, \(\Sigma_{\mu\nu}\), गणितीय रूप से substrate के संरचनात्मक संतुलन का प्रतिनिधित्व करता है। इसमें substrate की संगठित भौतिक अनुक्रिया सम्मिलित होती है और यह ज्यामितीय संरचना के उद्भव को नियंत्रित करने वाला मूलभूत समीकरण प्रदान करता है।</p>
+
+<p>\[
+\Sigma_{\mu\nu}=0.
+\]</p>
+
+<h2>ज्यामिति की संरचनात्मक उत्पत्ति</h2>
+
+<p>Synthesis Framework के अनुसार, भौतिक आकाश की मीट्रिक ज्यामिति उस संतुलन संरचना की अभिव्यक्ति है जिसका प्रतिनिधित्व Synthesis Tensor करता है। अतः ज्यामिति एक पृथक आदिम भौतिक सत्ता के रूप में विद्यमान रहने के बजाय substrate संगठन से उत्पन्न होती है।</p>
+
+<p>\[
+\text{Substrate Equilibrium}
+\rightarrow
+\Sigma_{\mu\nu}
+\rightarrow
+\text{Geometric Structure}.
+\]</p>
+
+<h2>ज्यामिति और गुरुत्वाकर्षण</h2>
+
+<p>क्योंकि गुरुत्वीय परिघटनाएँ दिक्-काल ज्यामिति के माध्यम से व्यक्त होती हैं, Synthesis Tensor गुरुत्व का भी संरचनात्मक आधार प्रदान करता है। substrate की ज्यामितीय अनुक्रिया उस गुरुत्वीय क्षेत्र को जन्म देती है जिसका स्थूल रूप से दिक्-काल वक्रता द्वारा प्रतिनिधित्व होता है।</p>
+
+<h2>संरचनात्मक एकीकरण</h2>
+
+<p>परिणामतः Synthesis Tensor, substrate गतिकी, ज्यामिति और गुरुत्वाकर्षण के लिए एक साझा गणितीय स्रोत प्रदान करता है। यह ज्यामिति को एक स्वतंत्र पृष्ठभूमि संरचना के बजाय substrate संतुलन के भौतिक परिणाम के रूप में स्थापित करता है।</p>
+
+<h2>मौलिक योगदान</h2>
+
+<p>Synthesis Tensor को ज्यामिति के संरचनात्मक स्रोत के रूप में पहचानना Synthesis Framework का एक मौलिक योगदान है। यह भौतिक substrate और उभरती ज्यामिति के बीच एक प्रत्यक्ष गणितीय संबंध स्थापित करता है, और ज्यामितीय संरचना को स्वयं substrate की जनन-गतिकी के भीतर रखता है।</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક), Synthesis Tensor ને એ મૂળભૂત ગાણિતિક માળખા તરીકે સ્થાપિત કરે છે જેના દ્વારા ભૌતિક substrate ભૂમિતિ ઉત્પન્ન કરે છે. તેથી ભૂમિતિને ભૌતિક તંત્ર પર લાદવામાં આવેલ સ્વતંત્ર રીતે અસ્તિત્વ ધરાવતું માળખું માનવામાં આવતી નથી. તે Synthesis Tensor દ્વારા રજૂ થતા substrate ના સંતુલન સંગઠનમાંથી ઉભરે છે.</p>
+
+<h2>Synthesis Tensor</h2>
+
+<p>Synthesis Tensor, \(\Sigma_{\mu\nu}\), ગાણિતિક રીતે substrate ના માળખાકીય સંતુલનનું પ્રતિનિધિત્વ કરે છે. તેમાં substrate નો સંગઠિત ભૌતિક પ્રતિસાદ સમાવિષ્ટ થાય છે અને તે ભૌમિતિક માળખાના ઉદ્ભવનું નિયમન કરતું મૂળભૂત સમીકરણ આપે છે.</p>
+
+<p>\[
+\Sigma_{\mu\nu}=0.
+\]</p>
+
+<h2>ભૂમિતિની માળખાકીય ઉત્પત્તિ</h2>
+
+<p>Synthesis Framework મુજબ, ભૌતિક અવકાશની મેટ્રિક ભૂમિતિ એ સંતુલન માળખાની અભિવ્યક્તિ છે જેનું પ્રતિનિધિત્વ Synthesis Tensor કરે છે. તેથી ભૂમિતિ અલગ આદિમ ભૌતિક અસ્તિત્વ તરીકે રહેવાને બદલે substrate સંગઠનમાંથી ઉદ્ભવે છે.</p>
+
+<p>\[
+\text{Substrate Equilibrium}
+\rightarrow
+\Sigma_{\mu\nu}
+\rightarrow
+\text{Geometric Structure}.
+\]</p>
+
+<h2>ભૂમિતિ અને ગુરુત્વાકર્ષણ</h2>
+
+<p>કારણ કે ગુરુત્વીય ઘટનાઓ અવકાશ-કાળ ભૂમિતિ દ્વારા વ્યક્ત થાય છે, Synthesis Tensor ગુરુત્વાકર્ષણનો પણ માળખાકીય પાયો આપે છે. substrate નો ભૌમિતિક પ્રતિસાદ એ ગુરુત્વીય ક્ષેત્રને જન્મ આપે છે જેનું સ્થૂળ રીતે અવકાશ-કાળ વક્રતા દ્વારા પ્રતિનિધિત્વ થાય છે.</p>
+
+<h2>માળખાકીય એકીકરણ</h2>
+
+<p>પરિણામે Synthesis Tensor, substrate ગતિકી, ભૂમિતિ અને ગુરુત્વાકર્ષણ માટે સામાન્ય ગાણિતિક સ્ત્રોત આપે છે. તે ભૂમિતિને સ્વતંત્ર પૃષ્ઠભૂમિ માળખાને બદલે substrate સંતુલનના ભૌતિક પરિણામ તરીકે સ્થાપિત કરે છે.</p>
+
+<h2>મૌલિક યોગદાન</h2>
+
+<p>Synthesis Tensor ને ભૂમિતિના માળખાકીય સ્ત્રોત તરીકે ઓળખવું એ Synthesis Framework નું મૌલિક યોગદાન છે. તે ભૌતિક substrate અને ઉભરતી ભૂમિતિ વચ્ચે સીધો ગાણિતિક સંબંધ સ્થાપિત કરે છે, અને ભૌમિતિક માળખાને પોતે substrate ની જનન-ગતિકીની અંદર મૂકે છે.</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>Il Synthesis Framework stabilisce il Synthesis Tensor come la struttura matematica fondamentale attraverso cui il substrato fisico genera la geometria. La geometria non è quindi trattata come una struttura esistente in modo indipendente e imposta sul sistema fisico. Essa emerge dall'organizzazione di equilibrio del substrato rappresentata dal Synthesis Tensor.</p>
+
+<h2>Il Synthesis Tensor</h2>
+
+<p>Il Synthesis Tensor, \(\Sigma_{\mu\nu}\), rappresenta matematicamente l'equilibrio strutturale del substrato. Incorpora la risposta fisica organizzata del substrato e fornisce l'equazione fondamentale che governa l'emergenza della struttura geometrica.</p>
+
+<p>\[
+\Sigma_{\mu\nu}=0.
+\]</p>
+
+<h2>Generazione strutturale della geometria</h2>
+
+<p>Secondo il Synthesis Framework, la geometria metrica dello spazio fisico è una manifestazione della struttura di equilibrio rappresentata dal Synthesis Tensor. La geometria nasce quindi dall'organizzazione del substrato piuttosto che esistere come entità fisica primitiva separata.</p>
+
+<p>\[
+\text{Substrate Equilibrium}
+\rightarrow
+\Sigma_{\mu\nu}
+\rightarrow
+\text{Geometric Structure}.
+\]</p>
+
+<h2>Geometria e gravitazione</h2>
+
+<p>Poiché i fenomeni gravitazionali sono espressi attraverso la geometria dello spaziotempo, il Synthesis Tensor fornisce anche il fondamento strutturale della gravità. La risposta geometrica del substrato dà origine al campo gravitazionale rappresentato macroscopicamente dalla curvatura dello spaziotempo.</p>
+
+<h2>Unificazione strutturale</h2>
+
+<p>Il Synthesis Tensor fornisce di conseguenza una fonte matematica comune per dinamica del substrato, geometria e gravitazione. Stabilisce la geometria come conseguenza fisica dell'equilibrio del substrato piuttosto che come struttura di sfondo indipendente.</p>
+
+<h2>Contributo originale</h2>
+
+<p>L'identificazione del Synthesis Tensor come fonte strutturale della geometria è un contributo originale del Synthesis Framework. Stabilisce una relazione matematica diretta tra il substrato fisico e la geometria emergente, collocando la struttura geometrica all'interno della dinamica generativa del substrato stesso.</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>El Synthesis Framework establece el Synthesis Tensor como la estructura matemática fundamental a través de la cual el sustrato físico genera la geometría. Por lo tanto, la geometría no se trata como una estructura que existe de forma independiente e impuesta sobre el sistema físico. Emerge de la organización de equilibrio del sustrato representada por el Synthesis Tensor.</p>
+
+<h2>El Synthesis Tensor</h2>
+
+<p>El Synthesis Tensor, \(\Sigma_{\mu\nu}\), representa matemáticamente el equilibrio estructural del sustrato. Incorpora la respuesta física organizada del sustrato y proporciona la ecuación fundamental que rige la emergencia de la estructura geométrica.</p>
+
+<p>\[
+\Sigma_{\mu\nu}=0.
+\]</p>
+
+<h2>Generación estructural de la geometría</h2>
+
+<p>Según el Synthesis Framework, la geometría métrica del espacio físico es una manifestación de la estructura de equilibrio representada por el Synthesis Tensor. Por ello, la geometría surge de la organización del sustrato en lugar de existir como una entidad física primitiva separada.</p>
+
+<p>\[
+\text{Substrate Equilibrium}
+\rightarrow
+\Sigma_{\mu\nu}
+\rightarrow
+\text{Geometric Structure}.
+\]</p>
+
+<h2>Geometría y gravitación</h2>
+
+<p>Dado que los fenómenos gravitatorios se expresan mediante la geometría del espaciotiempo, el Synthesis Tensor proporciona también el fundamento estructural de la gravedad. La respuesta geométrica del sustrato da lugar al campo gravitatorio representado macroscópicamente por la curvatura del espaciotiempo.</p>
+
+<h2>Unificación estructural</h2>
+
+<p>En consecuencia, el Synthesis Tensor proporciona una fuente matemática común para la dinámica del sustrato, la geometría y la gravitación. Establece la geometría como una consecuencia física del equilibrio del sustrato en lugar de una estructura de fondo independiente.</p>
+
+<h2>Contribución original</h2>
+
+<p>La identificación del Synthesis Tensor como fuente estructural de la geometría es una contribución original del Synthesis Framework. Establece una relación matemática directa entre el sustrato físico y la geometría emergente, situando la estructura geométrica dentro de la dinámica generativa del propio sustrato.</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>Das Synthesis Framework etabliert den Synthesis Tensor als die fundamentale mathematische Struktur, durch welche das physikalische Substrat Geometrie erzeugt. Geometrie wird daher nicht als unabhängig existierende Struktur behandelt, die dem physikalischen System auferlegt wird. Sie geht aus der Gleichgewichtsorganisation des Substrats hervor, die durch den Synthesis Tensor repräsentiert wird.</p>
+
+<h2>Der Synthesis Tensor</h2>
+
+<p>Der Synthesis Tensor, \(\Sigma_{\mu\nu}\), repräsentiert mathematisch das strukturelle Gleichgewicht des Substrats. Er umfasst die organisierte physikalische Antwort des Substrats und liefert die fundamentale Gleichung, welche die Emergenz geometrischer Struktur steuert.</p>
+
+<p>\[
+\Sigma_{\mu\nu}=0.
+\]</p>
+
+<h2>Strukturelle Erzeugung von Geometrie</h2>
+
+<p>Dem Synthesis Framework zufolge ist die metrische Geometrie des physikalischen Raums eine Manifestation der Gleichgewichtsstruktur, die durch den Synthesis Tensor repräsentiert wird. Geometrie entsteht daher aus der Substratorganisation, statt als separate primitive physikalische Entität zu existieren.</p>
+
+<p>\[
+\text{Substrate Equilibrium}
+\rightarrow
+\Sigma_{\mu\nu}
+\rightarrow
+\text{Geometric Structure}.
+\]</p>
+
+<h2>Geometrie und Gravitation</h2>
+
+<p>Da gravitative Phänomene durch die Raumzeitgeometrie ausgedrückt werden, liefert der Synthesis Tensor auch das strukturelle Fundament der Gravitation. Die geometrische Antwort des Substrats lässt das Gravitationsfeld entstehen, das makroskopisch durch die Raumzeitkrümmung repräsentiert wird.</p>
+
+<h2>Strukturelle Vereinheitlichung</h2>
+
+<p>Der Synthesis Tensor liefert folglich eine gemeinsame mathematische Quelle für Substratdynamik, Geometrie und Gravitation. Er etabliert Geometrie als physikalische Konsequenz des Substratgleichgewichts statt als unabhängige Hintergrundstruktur.</p>
+
+<h2>Originalbeitrag</h2>
+
+<p>Die Identifikation des Synthesis Tensor als strukturelle Quelle der Geometrie ist ein Originalbeitrag des Synthesis Framework. Sie etabliert eine direkte mathematische Beziehung zwischen dem physikalischen Substrat und der emergenten Geometrie und verortet die geometrische Struktur innerhalb der generativen Dynamik des Substrats selbst.</p>
+</div>
 
 </main>
 
@@ -354,6 +385,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "Framework's Original Contribution :<br>The Synthesis Tensor as the Structural Source of Geometry" },
+hi: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान :<br>ज्यामिति के संरचनात्मक स्रोत के रूप में Synthesis Tensor" },
+gu: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન :<br>ભૂમિતિના માળખાકીય સ્ત્રોત તરીકે Synthesis Tensor" },
+it: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "Contributo Originale del Framework :<br>Il Synthesis Tensor come Fonte Strutturale della Geometria" },
+es: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "Contribución Original del Framework :<br>El Synthesis Tensor como Fuente Estructural de la Geometría" },
+de: { title: 'Contribution - The Synthesis Tensor as the Structural Source of Geometry | ISFP', heading: "Originalbeitrag des Frameworks :<br>Der Synthesis Tensor als strukturelle Quelle der Geometrie" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-

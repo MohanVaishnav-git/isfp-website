@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - SOMT | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -15,7 +16,7 @@ displayMath: [['\\[', '\\]']]
 };
 </script>
 
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
 <script src="../nav.js?v=20261216" defer></script>
 
 <style>
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,6 +94,14 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
@@ -78,250 +124,48 @@ main li:last-child {
 margin-bottom: 0;
 }
 
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
+}
 </style>
 </head>
 
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>Substrate Ontology Mathematical Theory of Physics</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>Substrate Ontology Mathematical Theory of Physics</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Substrate Ontology Mathematical Theory of Physics</strong>
@@ -489,7 +333,742 @@ dynamics, matter, interaction, geometry, gravitation, and cosmology as
 differentiated manifestations of one unified structure.
 </strong>
 </p>
+</div>
 
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Substrate Ontology Mathematical Theory of Physics</strong>, Substrate को—वह अंतर्निहित जनन-माध्यम जिससे भौतिक परिघटनाएँ उभरती हैं—<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> के आदिम गणितीय और भौतिक यथार्थ के रूप में स्थापित करता है। कणों, बलों, दिक्-काल या पृथक क्षेत्र-नियमों के लिए स्वतंत्र अभिगृहीतों से प्रारंभ करने के बजाय, यह भौतिक संरचनाओं को एक ही गणितीय substrate की संगठित, विभेदित अभिव्यक्तियों के रूप में व्युत्पन्न करता है।
+</p>
+
+<p>
+इस साझा मूल से, quantum संरचना, प्रायिकता, operator गतिकी, gauge सममिति, symmetry breaking, द्रव्यमान, ज्यामिति, gravitation, quantum–geometric एकीकरण और बृहत्-माप ब्रह्मांडविज्ञान असंयुक्त सैद्धांतिक खंडों के बजाय एक ही अंतर्निहित गणित की सुसंगत अभिव्यक्तियों के रूप में उभरते हैं।
+</p>
+
+<h2>1. Substrate-प्रथम यथार्थ</h2>
+
+<p>
+पारंपरिक भौतिकी सामान्यतः विविक्त वस्तुओं—कणों, क्षेत्रों या पृष्ठभूमि ज्यामिति—से प्रारंभ करती है और उन पर शासन करने के लिए नियम नियत करती है। Substrate-प्रथम सूत्रीकरण उस क्रम को उलट देता है: आदिम यथार्थ स्वयं संरचित, गत्यात्मक Substrate है, जबकि कण, बल और ज्यामितीय लक्षण उसके भीतर द्वितीयक, स्थायी संगठन हैं।
+</p>
+
+<p>
+इसके स्थिरीकरण, संरक्षण और प्रेरक सिद्धांत वे संरचनात्मक परिस्थितियाँ निर्धारित करते हैं जिनसे स्थिर भौतिक विन्यास टिके रहते हैं और विकसित होते हैं।
+</p>
+
+<h2>2. गणितीय Ontology और संरचनात्मक क्रम</h2>
+
+<p>
+इस ontology के भीतर, मानक गणितीय रचनाएँ—क्षेत्र, अवस्थाएँ, operators, tensors, सममितियाँ, couplings और ज्यामितीय संबंध—ad-hoc औपचारिकताओं के बजाय substrate संगठन के क्रमिक चरणों के रूप में भौतिक अर्थ प्राप्त करते हैं।
+</p>
+
+<p>
+इसलिए यह ontology एक सतत गणितीय क्रम स्थापित करती है:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Fields}
+\rightarrow \text{States}
+\rightarrow \text{Interactions}\\
+&\rightarrow \text{Matter}
+\rightarrow \text{Geometry}
+\rightarrow \text{Gravitation}
+\rightarrow \text{Observable Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>3. भौतिक क्षेत्रों की व्युत्पत्ति</h2>
+
+<p>
+क्षेत्र-नियमों को स्वतंत्र रूप से आयात करने के बजाय, यह सिद्धांत प्रमुख भौतिक संरचनाओं को substrate संगठन और गतिकी से व्युत्पन्न करता है:
+</p>
+
+<ul>
+
+<li>
+<strong>Quantum एवं द्रव्य अवस्थाएँ:</strong> Quantum गतिकी, प्रायिकता, अवस्थाएँ, operators और observables, substrate विन्यासों के संगठन और संबंधों से उत्पन्न होते हैं; कण-अवस्थाएँ स्थायी substrate संरचनाओं के अनुरूप होती हैं।
+</li>
+
+<li>
+<strong>अंतःक्रियाएँ, द्रव्यमान एवं ज्यामिति:</strong> Gauge सममितियाँ, symmetry breaking, couplings, द्रव्यमान और उभरती ज्यामिति उसी गणितीय संगठन से अनुसरण करते हैं।
+</li>
+
+<li>
+<strong>Gravitation एवं एकीकरण:</strong> क्योंकि quantum संरचना और ज्यामिति/gravitation दोनों एक ही substrate आधार से जुड़े हैं, quantum–geometric एकीकरण अलग-अलग सिद्धांतों को जोड़ने के बजाय संरचनात्मक रूप से उत्पन्न होता है।
+</li>
+
+</ul>
+
+<h2>4. भौतिकी का जैविक समग्र</h2>
+
+<p>
+पूर्ण विस्तार में, यह ढाँचा भौतिकी को एक जैविक समग्र (organic whole) के रूप में मानता है: quantum तंत्र, द्रव्य, gauge अंतःक्रियाएँ, ज्यामिति, gravitation और ब्रह्मांडविज्ञान एक ही सतत गणितीय संरचना की विभेदित अभिव्यक्तियाँ हैं—पृथक मूलभूत यथार्थ नहीं।
+</p>
+
+<p>
+परिणामी संरचना को इस रूप में व्यक्त किया जा सकता है:
+\[
+\begin{aligned}
+\text{Substrate Ontology}
+&\rightarrow \text{Physical Structures}
+\rightarrow \text{Physical Domains}\\
+&\rightarrow \text{Interconnected Physics}
+\rightarrow \text{Organic Whole of Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>5. मूल निहितार्थ और महत्त्व</h2>
+
+<ul>
+
+<li>
+<strong>आदिम आधार:</strong> स्वतंत्र वस्तु- या नियम-प्रथम अभिगृहीतों को एक एकल जनन-substrate से प्रतिस्थापित करता है।
+</li>
+
+<li>
+<strong>Ontological एकता:</strong> कणों, अंतःक्रियाओं, ज्यामिति और भौतिक नियमों को एक साझा मूल में प्रतिष्ठित करता है।
+</li>
+
+<li>
+<strong>गणितीय सातत्य:</strong> क्षेत्रों, अवस्थाओं, operators, tensors और सममितियों को एक एकीकृत गणितीय क्रम से जोड़ता है।
+</li>
+
+<li>
+<strong>Quantum–Gravitational एवं क्षेत्र एकता:</strong> पृथक क्षेत्र-अभिगृहीतों के बजाय साझा substrate गतिकी के माध्यम से quantum यांत्रिकी, gravitation और ब्रह्मांडविज्ञान को जोड़ता है।
+</li>
+
+<li>
+<strong>माप सातत्य:</strong> विभिन्न अवस्था-क्षेत्रों में वही substrate गणित लागू करता है, जहाँ माप और संगठन के अनुसार विशिष्ट भौतिक व्यवहार उभरते हैं।
+</li>
+
+</ul>
+
+<p>
+इसका प्राथमिक वैज्ञानिक महत्त्व क्षेत्र-विशिष्ट समीकरणों से उन क्षेत्रों के साझा गणितीय मूल की ओर बढ़ने में निहित है—भौतिकी के विभाजनों को ontological पृथक्करण के बजाय अभिव्यक्ति के विभेदन के रूप में देखते हुए।
+</p>
+
+<h2>मौलिक योगदान सारांश</h2>
+
+<p>
+<strong>
+Substrate Ontology Mathematical Theory of Physics, Synthesis Framework को एक ही गणितीय-भौतिक Substrate में प्रतिष्ठित करता है, और quantum गतिकी, द्रव्य, अंतःक्रिया, ज्यामिति, gravitation और ब्रह्मांडविज्ञान को एक एकीकृत संरचना की विभेदित अभिव्यक्तियों के रूप में व्युत्पन्न करता है।
+</strong>
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Substrate Ontology Mathematical Theory of Physics</strong>, Substrate ને—જે અંતર્નિહિત જનન-માધ્યમમાંથી ભૌતિક ઘટનાઓ ઉભરે છે—<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> ના આદિમ ગાણિતિક અને ભૌતિક વાસ્તવિકતા તરીકે સ્થાપિત કરે છે. કણો, બળો, અવકાશ-કાળ કે અલગ ક્ષેત્ર-નિયમો માટે સ્વતંત્ર અભિગૃહિતોથી શરૂ કરવાને બદલે, તે ભૌતિક માળખાઓને એક જ ગાણિતિક substrate ની સંગઠિત, વિભેદિત અભિવ્યક્તિઓ તરીકે વ્યુત્પન્ન કરે છે.
+</p>
+
+<p>
+આ સામાન્ય મૂળમાંથી, quantum માળખું, સંભાવના, operator ગતિકી, gauge સંમિતિઓ, symmetry breaking, દળ, ભૂમિતિ, gravitation, quantum–geometric એકીકરણ અને બૃહત્-માપ બ્રહ્માંડવિજ્ઞાન અસંબદ્ધ સૈદ્ધાંતિક ખંડોને બદલે એક જ અંતર્નિહિત ગણિતની સુસંગત અભિવ્યક્તિઓ તરીકે ઉભરે છે.
+</p>
+
+<h2>1. Substrate-પ્રથમ વાસ્તવિકતા</h2>
+
+<p>
+પરંપરાગત ભૌતિકશાસ્ત્ર સામાન્ય રીતે વિવિક્ત પદાર્થો—કણો, ક્ષેત્રો કે પૃષ્ઠભૂમિ ભૂમિતિ—થી શરૂ કરે છે અને તેમના નિયમન માટે નિયમો નક્કી કરે છે. Substrate-પ્રથમ સૂત્રીકરણ તે ક્રમને ઉલટાવે છે: આદિમ વાસ્તવિકતા પોતે સંરચિત, ગત્યાત્મક Substrate છે, જ્યારે કણો, બળો અને ભૌમિતિક લક્ષણો તેની અંદર ગૌણ, સ્થાયી સંગઠનો છે.
+</p>
+
+<p>
+તેના સ્થિરીકરણ, સંરક્ષણ અને પ્રેરક સિદ્ધાંતો એ માળખાકીય પરિસ્થિતિઓ નક્કી કરે છે જેનાથી સ્થિર ભૌતિક વિન્યાસો ટકી રહે છે અને વિકસે છે.
+</p>
+
+<h2>2. ગાણિતિક Ontology અને માળખાકીય ક્રમ</h2>
+
+<p>
+આ ontology ની અંદર, પ્રમાણભૂત ગાણિતિક રચનાઓ—ક્ષેત્રો, અવસ્થાઓ, operators, tensors, સંમિતિઓ, couplings અને ભૌમિતિક સંબંધો—ad-hoc ઔપચારિકતાઓને બદલે substrate સંગઠનના ક્રમિક તબક્કાઓ તરીકે ભૌતિક અર્થ પ્રાપ્ત કરે છે.
+</p>
+
+<p>
+તેથી આ ontology સતત ગાણિતિક ક્રમ સ્થાપિત કરે છે:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Fields}
+\rightarrow \text{States}
+\rightarrow \text{Interactions}\\
+&\rightarrow \text{Matter}
+\rightarrow \text{Geometry}
+\rightarrow \text{Gravitation}
+\rightarrow \text{Observable Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>3. ભૌતિક ક્ષેત્રોની વ્યુત્પત્તિ</h2>
+
+<p>
+ક્ષેત્ર-નિયમોને સ્વતંત્ર રીતે આયાત કરવાને બદલે, આ સિદ્ધાંત મુખ્ય ભૌતિક માળખાઓને substrate સંગઠન અને ગતિકીમાંથી વ્યુત્પન્ન કરે છે:
+</p>
+
+<ul>
+
+<li>
+<strong>Quantum અને દ્રવ્ય અવસ્થાઓ:</strong> Quantum ગતિકી, સંભાવના, અવસ્થાઓ, operators અને observables, substrate વિન્યાસોના સંગઠન અને સંબંધોમાંથી ઉદ્ભવે છે; કણ-અવસ્થાઓ સ્થાયી substrate માળખાઓને અનુરૂપ હોય છે.
+</li>
+
+<li>
+<strong>આંતરક્રિયાઓ, દળ અને ભૂમિતિ:</strong> Gauge સંમિતિઓ, symmetry breaking, couplings, દળ અને ઉભરતી ભૂમિતિ તે જ ગાણિતિક સંગઠનમાંથી અનુસરે છે.
+</li>
+
+<li>
+<strong>Gravitation અને એકીકરણ:</strong> કારણ કે quantum માળખું અને ભૂમિતિ/gravitation બંને એક જ substrate પાયા સાથે જોડાયેલા છે, quantum–geometric એકીકરણ અલગ સિદ્ધાંતોને જોડવાને બદલે માળખાકીય રીતે ઉદ્ભવે છે.
+</li>
+
+</ul>
+
+<h2>4. ભૌતિકશાસ્ત્રનો જૈવિક સમગ્ર</h2>
+
+<p>
+સંપૂર્ણ વિસ્તારમાં, આ માળખું ભૌતિકશાસ્ત્રને જૈવિક સમગ્ર (organic whole) તરીકે માને છે: quantum તંત્રો, દ્રવ્ય, gauge આંતરક્રિયાઓ, ભૂમિતિ, gravitation અને બ્રહ્માંડવિજ્ઞાન એક જ સતત ગાણિતિક માળખાની વિભેદિત અભિવ્યક્તિઓ છે—અલગ મૂળભૂત વાસ્તવિકતાઓ નહીં.
+</p>
+
+<p>
+પરિણામી માળખાને આ રીતે વ્યક્ત કરી શકાય છે:
+\[
+\begin{aligned}
+\text{Substrate Ontology}
+&\rightarrow \text{Physical Structures}
+\rightarrow \text{Physical Domains}\\
+&\rightarrow \text{Interconnected Physics}
+\rightarrow \text{Organic Whole of Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>5. મૂળ નિહિતાર્થો અને મહત્ત્વ</h2>
+
+<ul>
+
+<li>
+<strong>આદિમ પાયો:</strong> સ્વતંત્ર પદાર્થ- કે નિયમ-પ્રથમ અભિગૃહિતોને એક જ જનન-substrate થી બદલે છે.
+</li>
+
+<li>
+<strong>Ontological એકતા:</strong> કણો, આંતરક્રિયાઓ, ભૂમિતિ અને ભૌતિક નિયમોને એક સામાન્ય મૂળમાં સ્થાપિત કરે છે.
+</li>
+
+<li>
+<strong>ગાણિતિક સાતત્ય:</strong> ક્ષેત્રો, અવસ્થાઓ, operators, tensors અને સંમિતિઓને એક એકીકૃત ગાણિતિક ક્રમ દ્વારા જોડે છે.
+</li>
+
+<li>
+<strong>Quantum–Gravitational અને ક્ષેત્ર એકતા:</strong> અલગ ક્ષેત્ર-અભિગૃહિતોને બદલે સામાન્ય substrate ગતિકી દ્વારા quantum યંત્રશાસ્ત્ર, gravitation અને બ્રહ્માંડવિજ્ઞાનને જોડે છે.
+</li>
+
+<li>
+<strong>માપ સાતત્ય:</strong> વિવિધ અવસ્થા-ક્ષેત્રોમાં તે જ substrate ગણિત લાગુ કરે છે, જ્યાં માપ અને સંગઠન મુજબ વિશિષ્ટ ભૌતિક વર્તન ઉભરે છે.
+</li>
+
+</ul>
+
+<p>
+તેનું પ્રાથમિક વૈજ્ઞાનિક મહત્ત્વ ક્ષેત્ર-વિશિષ્ટ સમીકરણોમાંથી તે ક્ષેત્રોના સામાન્ય ગાણિતિક મૂળ તરફ જવામાં રહેલું છે—ભૌતિકશાસ્ત્રના વિભાજનોને ontological અલગતાને બદલે અભિવ્યક્તિના વિભેદન તરીકે જોતાં.
+</p>
+
+<h2>મૌલિક યોગદાન સારાંશ</h2>
+
+<p>
+<strong>
+Substrate Ontology Mathematical Theory of Physics, Synthesis Framework ને એક જ ગાણિતિક-ભૌતિક Substrate માં સ્થાપિત કરે છે, અને quantum ગતિકી, દ્રવ્ય, આંતરક્રિયા, ભૂમિતિ, gravitation અને બ્રહ્માંડવિજ્ઞાનને એકીકૃત માળખાની વિભેદિત અભિવ્યક્તિઓ તરીકે વ્યુત્પન્ન કરે છે.
+</strong>
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+La <strong>Substrate Ontology Mathematical Theory of Physics</strong>
+stabilisce il Substrato—il mezzo generativo sottostante da cui emergono i
+fenomeni fisici—come la realtà matematica e fisica primitiva del
+<strong>Synthesis Framework</strong>. Anziché partire da postulati indipendenti
+per particelle, forze, spaziotempo o leggi separate di dominio, deriva le
+strutture fisiche come manifestazioni organizzate e differenziate di un
+unico substrato matematico.
+</p>
+
+<p>
+Da questa origine comune, struttura quantistica, probabilità, dinamica degli operatori,
+simmetrie di gauge, rottura di simmetria, massa, geometria, gravitazione,
+unificazione quantistico–geometrica e cosmologia su larga scala emergono come espressioni
+coerenti di un'unica matematica sottostante piuttosto che come blocchi teorici
+scollegati.
+</p>
+
+<h2>1. Realtà centrata sul substrato</h2>
+
+<p>
+La fisica convenzionale inizia in genere con oggetti discreti—particelle, campi
+o geometria di sfondo—e assegna leggi per governarli. Una formulazione
+centrata sul substrato inverte quell'ordine: la realtà primitiva è lo stesso
+Substrato strutturato e dinamico, mentre particelle, forze e tratti geometrici
+sono organizzazioni secondarie e persistenti al suo interno.
+</p>
+
+<p>
+I suoi principi stabilizzanti, conservativi e motori fissano le condizioni strutturali
+da cui configurazioni fisiche stabili persistono ed evolvono.
+</p>
+
+<h2>2. Ontologia matematica e progressione strutturale</h2>
+
+<p>
+All'interno di questa ontologia, i costrutti matematici standard—campi, stati,
+operatori, tensori, simmetrie, accoppiamenti e relazioni geometriche—acquisiscono
+significato fisico come stadi successivi dell'organizzazione del substrato piuttosto che
+come formalismi ad hoc.
+</p>
+
+<p>
+L'ontologia stabilisce pertanto una progressione matematica continua:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Fields}
+\rightarrow \text{States}
+\rightarrow \text{Interactions}\\
+&\rightarrow \text{Matter}
+\rightarrow \text{Geometry}
+\rightarrow \text{Gravitation}
+\rightarrow \text{Observable Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>3. Derivazione dei domini fisici</h2>
+
+<p>
+Anziché importare le regole di dominio in modo indipendente, la teoria deriva le
+principali strutture fisiche dall'organizzazione e dalla dinamica del substrato:
+</p>
+
+<ul>
+
+<li>
+<strong>Stati quantistici e di materia:</strong> Dinamica quantistica, probabilità,
+stati, operatori e osservabili nascono dall'organizzazione e dalle relazioni
+delle configurazioni del substrato; gli stati delle particelle corrispondono a strutture
+persistenti del substrato.
+</li>
+
+<li>
+<strong>Interazioni, massa e geometria:</strong> Simmetrie di gauge, rottura di
+simmetria, accoppiamenti, massa e geometria emergente seguono dalla stessa
+organizzazione matematica.
+</li>
+
+<li>
+<strong>Gravitazione e unificazione:</strong> Poiché sia la struttura quantistica
+sia la geometria/gravitazione risalgono a un'unica fondazione di substrato,
+l'unificazione quantistico–geometrica nasce strutturalmente anziché accorpando
+teorie separate.
+</li>
+
+</ul>
+
+<h2>4. L'intero organico della fisica</h2>
+
+<p>
+A pieno raggio, il framework tratta la fisica come un intero organico: sistemi
+quantistici, materia, interazioni di gauge, geometria, gravitazione e cosmologia sono
+manifestazioni differenziate di un'unica struttura matematica continua—non
+realtà fondamentali separate.
+</p>
+
+<p>
+La struttura risultante può essere espressa come:
+\[
+\begin{aligned}
+\text{Substrate Ontology}
+&\rightarrow \text{Physical Structures}
+\rightarrow \text{Physical Domains}\\
+&\rightarrow \text{Interconnected Physics}
+\rightarrow \text{Organic Whole of Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>5. Implicazioni fondamentali e significato</h2>
+
+<ul>
+
+<li>
+<strong>Fondazione primitiva:</strong> Sostituisce postulati indipendenti centrati sull'oggetto
+o sulla legge con un unico substrato generativo.
+</li>
+
+<li>
+<strong>Unità ontologica:</strong> Fonda particelle, interazioni, geometria e
+leggi fisiche in un'unica origine condivisa.
+</li>
+
+<li>
+<strong>Continuità matematica:</strong> Collega campi, stati, operatori,
+tensori e simmetrie attraverso un'unica progressione matematica unificata.
+</li>
+
+<li>
+<strong>Unità quantistico–gravitazionale e di dominio:</strong> Collega meccanica
+quantistica, gravitazione e cosmologia mediante una dinamica comune del substrato
+piuttosto che assiomi isolati di dominio.
+</li>
+
+<li>
+<strong>Continuità di scala:</strong> Applica la stessa matematica del substrato su tutti i
+regimi, con comportamenti fisici distinti che emergono per scala e organizzazione.
+</li>
+
+</ul>
+
+<p>
+Il suo significato scientifico primario risiede nel passare da equazioni specifiche
+di dominio all'origine matematica comune di quei domini—trattando le
+divisioni nella fisica come differenziazione di manifestazione piuttosto che
+separazione ontologica.
+</p>
+
+<h2>Sintesi del contributo originale</h2>
+
+<p>
+<strong>
+La Substrate Ontology Mathematical Theory of Physics fonda il Synthesis
+Framework in un unico Substrato matematico-fisico, derivando dinamica quantistica,
+materia, interazione, geometria, gravitazione e cosmologia come
+manifestazioni differenziate di un'unica struttura unificata.
+</strong>
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+La <strong>Substrate Ontology Mathematical Theory of Physics</strong>
+establece el Sustrato—el medio generativo subyacente del que emergen los
+fenómenos físicos—como la realidad matemática y física primitiva del
+<strong>Synthesis Framework</strong>. En lugar de partir de postulados independientes
+para partículas, fuerzas, espaciotiempo o leyes separadas de dominio, deriva las
+estructuras físicas como manifestaciones organizadas y diferenciadas de un
+único sustrato matemático.
+</p>
+
+<p>
+Desde este origen común, la estructura cuántica, la probabilidad, la dinámica de operadores,
+las simetrías de gauge, la ruptura de simetría, la masa, la geometría, la gravitación,
+la unificación cuántico–geométrica y la cosmología a gran escala emergen como expresiones
+coherentes de una matemática subyacente en lugar de bloques teóricos
+desconectados.
+</p>
+
+<h2>1. Realidad centrada en el sustrato</h2>
+
+<p>
+La física convencional suele comenzar con objetos discretos—partículas, campos
+o geometría de fondo—y asigna leyes para gobernarlos. Una formulación
+centrada en el sustrato invierte ese orden: la realidad primitiva es el propio
+Sustrato estructurado y dinámico, mientras que las partículas, las fuerzas y los rasgos geométricos
+son organizaciones secundarias y persistentes dentro de él.
+</p>
+
+<p>
+Sus principios estabilizadores, conservativos y motores fijan las condiciones estructurales
+a partir de las cuales configuraciones físicas estables persisten y evolucionan.
+</p>
+
+<h2>2. Ontología matemática y progresión estructural</h2>
+
+<p>
+Dentro de esta ontología, las construcciones matemáticas estándar—campos, estados,
+operadores, tensores, simetrías, acoplamientos y relaciones geométricas—adquieren
+sentido físico como etapas sucesivas de la organización del sustrato en lugar de
+formalismos ad hoc.
+</p>
+
+<p>
+La ontología establece por tanto una progresión matemática continua:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Fields}
+\rightarrow \text{States}
+\rightarrow \text{Interactions}\\
+&\rightarrow \text{Matter}
+\rightarrow \text{Geometry}
+\rightarrow \text{Gravitation}
+\rightarrow \text{Observable Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>3. Derivación de los dominios físicos</h2>
+
+<p>
+En lugar de importar las reglas de dominio de forma independiente, la teoría deriva las
+principales estructuras físicas a partir de la organización y la dinámica del sustrato:
+</p>
+
+<ul>
+
+<li>
+<strong>Estados cuánticos y de materia:</strong> La dinámica cuántica, la probabilidad,
+los estados, los operadores y los observables surgen de la organización y las relaciones
+de las configuraciones del sustrato; los estados de las partículas corresponden a estructuras
+persistentes del sustrato.
+</li>
+
+<li>
+<strong>Interacciones, masa y geometría:</strong> Las simetrías de gauge, la ruptura de
+simetría, los acoplamientos, la masa y la geometría emergente se siguen de la misma
+organización matemática.
+</li>
+
+<li>
+<strong>Gravitación y unificación:</strong> Debido a que tanto la estructura cuántica
+como la geometría/gravitación se remontan a una base de sustrato,
+la unificación cuántico–geométrica surge estructuralmente en lugar de remendar
+teorías separadas.
+</li>
+
+</ul>
+
+<h2>4. El todo orgánico de la física</h2>
+
+<p>
+En todo su alcance, el framework trata la física como un todo orgánico: los sistemas
+cuánticos, la materia, las interacciones de gauge, la geometría, la gravitación y la cosmología son
+manifestaciones diferenciadas de una estructura matemática continua—no
+realidades fundamentales separadas.
+</p>
+
+<p>
+La estructura resultante puede expresarse como:
+\[
+\begin{aligned}
+\text{Substrate Ontology}
+&\rightarrow \text{Physical Structures}
+\rightarrow \text{Physical Domains}\\
+&\rightarrow \text{Interconnected Physics}
+\rightarrow \text{Organic Whole of Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>5. Implicaciones centrales y relevancia</h2>
+
+<ul>
+
+<li>
+<strong>Base primitiva:</strong> Sustituye los postulados independientes centrados en el objeto
+o en la ley por un sustrato generativo.
+</li>
+
+<li>
+<strong>Unidad ontológica:</strong> Fundamenta partículas, interacciones, geometría y
+leyes físicas en un origen compartido.
+</li>
+
+<li>
+<strong>Continuidad matemática:</strong> Vincula campos, estados, operadores,
+tensores y simetrías mediante una progresión matemática unificada.
+</li>
+
+<li>
+<strong>Unidad cuántico–gravitatoria y de dominio:</strong> Conecta la mecánica
+cuántica, la gravitación y la cosmología a través de una dinámica común del sustrato
+en lugar de axiomas aislados de dominio.
+</li>
+
+<li>
+<strong>Continuidad de escala:</strong> Aplica la misma matemática del sustrato a través de los
+regímenes, con comportamientos físicos distintos que emergen según la escala y la organización.
+</li>
+
+</ul>
+
+<p>
+Su relevancia científica principal radica en pasar de ecuaciones específicas
+de dominio al origen matemático común de esos dominios—tratando las
+divisiones en la física como diferenciación de manifestación en lugar de
+separación ontológica.
+</p>
+
+<h2>Resumen de la contribución original</h2>
+
+<p>
+<strong>
+La Substrate Ontology Mathematical Theory of Physics fundamenta el Synthesis
+Framework en un Sustrato matemático-físico, derivando la dinámica cuántica,
+la materia, la interacción, la geometría, la gravitación y la cosmología como
+manifestaciones diferenciadas de una estructura unificada.
+</strong>
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Die <strong>Substrate Ontology Mathematical Theory of Physics</strong>
+etabliert das Substrat—das zugrunde liegende generative Medium, aus dem physikalische
+Phänomene hervorgehen—als die primitive mathematische und physikalische Realität des
+<strong>Synthesis Framework</strong>. Statt von unabhängigen Postulaten für
+Teilchen, Kräfte, Raumzeit oder getrennte Bereichsgesetze auszugehen, leitet sie
+physikalische Strukturen als organisierte, differenzierte Manifestationen eines
+einzigen mathematischen Substrats ab.
+</p>
+
+<p>
+Aus diesem gemeinsamen Ursprung gehen Quantenstruktur, Wahrscheinlichkeit, Operatordynamik,
+Eichsymmetrien, Symmetriebruch, Masse, Geometrie, Gravitation,
+Quanten–Geometrie-Vereinheitlichung und Kosmologie auf großer Skala als kohärente
+Ausdrücke einer zugrunde liegenden Mathematik hervor statt als unverbundene theoretische
+Bausteine.
+</p>
+
+<h2>1. Substrat-zuerst-Realität</h2>
+
+<p>
+Die konventionelle Physik beginnt typischerweise mit diskreten Objekten—Teilchen, Feldern
+oder Hintergrundgeometrie—und weist ihnen Gesetze zu, die sie steuern. Eine Substrat-zuerst-Formulierung
+kehrt diese Reihenfolge um: Die primitive Realität ist das strukturierte,
+dynamische Substrat selbst, während Teilchen, Kräfte und geometrische Merkmale
+sekundäre, persistente Organisationen darin sind.
+</p>
+
+<p>
+Seine stabilisierenden, erhaltenden und bewegenden Prinzipien legen die strukturellen
+Bedingungen fest, aus denen stabile physikalische Konfigurationen fortbestehen und sich entwickeln.
+</p>
+
+<h2>2. Mathematische Ontologie und strukturelle Progression</h2>
+
+<p>
+Innerhalb dieser Ontologie gewinnen mathematische Standardkonstrukte—Felder, Zustände,
+Operatoren, Tensoren, Symmetrien, Kopplungen und geometrische Beziehungen—physikalische
+Bedeutung als aufeinanderfolgende Stufen der Substratorganisation statt als
+Ad-hoc-Formalismen.
+</p>
+
+<p>
+Die Ontologie etabliert daher eine kontinuierliche mathematische Progression:
+\[
+\begin{aligned}
+\text{Substrate}
+&\rightarrow \text{Fields}
+\rightarrow \text{States}
+\rightarrow \text{Interactions}\\
+&\rightarrow \text{Matter}
+\rightarrow \text{Geometry}
+\rightarrow \text{Gravitation}
+\rightarrow \text{Observable Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>3. Ableitung physikalischer Bereiche</h2>
+
+<p>
+Statt Bereichsregeln unabhängig zu importieren, leitet die Theorie zentrale
+physikalische Strukturen aus Substratorganisation und -dynamik ab:
+</p>
+
+<ul>
+
+<li>
+<strong>Quanten- und Materiezustände:</strong> Quantendynamik, Wahrscheinlichkeit,
+Zustände, Operatoren und Observable entstehen aus der Organisation und den Beziehungen
+der Substratkonfigurationen; Teilchenzustände entsprechen persistenten Substratstrukturen.
+</li>
+
+<li>
+<strong>Wechselwirkungen, Masse und Geometrie:</strong> Eichsymmetrien, Symmetriebruch,
+Kopplungen, Masse und emergente Geometrie folgen aus derselben
+mathematischen Organisation.
+</li>
+
+<li>
+<strong>Gravitation und Vereinheitlichung:</strong> Da sowohl Quantenstruktur
+als auch Geometrie/Gravitation auf ein Substratfundament zurückgehen,
+entsteht die Quanten–Geometrie-Vereinheitlichung strukturell statt durch das Zusammenflicken
+getrennter Theorien.
+</li>
+
+</ul>
+
+<h2>4. Das organische Ganze der Physik</h2>
+
+<p>
+In vollem Umfang behandelt das Framework die Physik als organisches Ganzes: Quantensysteme,
+Materie, Eichwechselwirkungen, Geometrie, Gravitation und Kosmologie sind
+differenzierte Manifestationen einer kontinuierlichen mathematischen Struktur—keine
+getrennten fundamentalen Realitäten.
+</p>
+
+<p>
+Die resultierende Struktur lässt sich ausdrücken als:
+\[
+\begin{aligned}
+\text{Substrate Ontology}
+&\rightarrow \text{Physical Structures}
+\rightarrow \text{Physical Domains}\\
+&\rightarrow \text{Interconnected Physics}
+\rightarrow \text{Organic Whole of Physics}.
+\end{aligned}
+\]
+</p>
+
+<h2>5. Zentrale Implikationen und Bedeutung</h2>
+
+<ul>
+
+<li>
+<strong>Primitives Fundament:</strong> Ersetzt unabhängige objekt- oder gesetzesorientierte
+Postulate durch ein generatives Substrat.
+</li>
+
+<li>
+<strong>Ontologische Einheit:</strong> Verankert Teilchen, Wechselwirkungen, Geometrie und
+physikalische Gesetze in einem gemeinsamen Ursprung.
+</li>
+
+<li>
+<strong>Mathematische Kontinuität:</strong> Verknüpft Felder, Zustände, Operatoren,
+Tensoren und Symmetrien durch eine vereinheitlichte mathematische Progression.
+</li>
+
+<li>
+<strong>Quanten–Gravitations- und Bereichseinheit:</strong> Verbindet Quantenmechanik,
+Gravitation und Kosmologie durch gemeinsame Substratdynamik
+statt durch isolierte Bereichsaxiome.
+</li>
+
+<li>
+<strong>Skalenkontinuität:</strong> Wendet dieselbe Substratmathematik über
+Regime hinweg an, wobei distinkte physikalische Verhaltensweisen nach Skala und Organisation hervortreten.
+</li>
+
+</ul>
+
+<p>
+Ihre primäre wissenschaftliche Bedeutung liegt darin, von bereichsspezifischen
+Gleichungen zum gemeinsamen mathematischen Ursprung dieser Bereiche überzugehen—und
+Trennungen in der Physik als Differenzierung der Manifestation statt als
+ontologische Trennung zu behandeln.
+</p>
+
+<h2>Zusammenfassung des Originalbeitrags</h2>
+
+<p>
+<strong>
+Die Substrate Ontology Mathematical Theory of Physics verankert das Synthesis
+Framework in einem mathematisch-physikalischen Substrat und leitet Quantendynamik,
+Materie, Wechselwirkung, Geometrie, Gravitation und Kosmologie als
+differenzierte Manifestationen einer vereinheitlichten Struktur ab.
+</strong>
+</p>
+</div>
 
 </main>
 
@@ -500,6 +1079,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - SOMT | ISFP', heading: "Framework's Original Contribution:<br>Substrate Ontology Mathematical Theory of Physics" },
+hi: { title: 'Contribution - SOMT | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>Substrate Ontology Mathematical Theory of Physics" },
+gu: { title: 'Contribution - SOMT | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>Substrate Ontology Mathematical Theory of Physics" },
+it: { title: 'Contribution - SOMT | ISFP', heading: "Contributo Originale del Framework:<br>Substrate Ontology Mathematical Theory of Physics" },
+es: { title: 'Contribution - SOMT | ISFP', heading: "Contribución Original del Framework:<br>Substrate Ontology Mathematical Theory of Physics" },
+de: { title: 'Contribution - SOMT | ISFP', heading: "Originalbeitrag des Frameworks:<br>Substrate Ontology Mathematical Theory of Physics" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contribution - Replacement of Black Hole | ISFP</title>
+<meta name="google" content="notranslate">
+<title>Contribution - Replacement of Zero-Volume Singularity | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
 <script>
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>Replacement of Zero-Volume Singularity<br>with Finite Synthesis Anchor Core</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>Replacement of Zero-Volume Singularity<br>with Finite Synthesis Anchor</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Synthesis Framework</strong> establishes that gravitational
@@ -476,6 +321,754 @@ universe-scale systems without invoking a physical singularity.
 \end{aligned}
 \]
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> यह स्थापित करता है कि गुरुत्वीय collapse किसी भौतिक singularity में समाप्त नहीं होता। Black-hole की गुरुत्वीय-collapse प्रक्रिया स्वयं बनी रहती है, जबकि उसकी अंतिम अवस्था को एक परिमित <strong>Synthesis Anchor</strong> से प्रतिस्थापित किया जाता है—जो substrate की एक गत्यात्मक रूप से निर्धारित अवस्था है जिसमें recursive saturation गैर-शून्य त्रिज्या पर आगे के संपीड़न को रोक देता है, और singular अंतिम ontology को भौतिक रूप से परिभाषित संरचना से बदल देता है।
+</p>
+
+<h2>गुरुत्वीय Collapse और Singular अंतिम बिंदु का प्रतिस्थापन</h2>
+
+<p>
+गुरुत्वीय collapse को किसी अन्य प्रक्रिया से बदलने के बजाय, यह ढाँचा गुरुत्वीय आकर्षण, संपीड़न और relativistic collapse को बनाए रखता है, केवल उनके अंतिम बिंदु को बदलता है: अनंत घनत्व, अपसारी वक्रता या शून्य त्रिज्या की ओर बढ़ने के बजाय, संकुचित होता तंत्र एक परिमित substrate संतुलन तक पहुँचता है।
+</p>
+
+<p>
+Collapse-से-anchor का क्रम इस प्रकार है:
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Increasing Compression}\\
+&\rightarrow \text{Recursive Substrate Response}\\
+&\rightarrow \text{Saturation}\\
+&\rightarrow \text{Collapse Arrest}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+जहाँ पारंपरिक विवरण प्रबल collapse को आंतरिक singularity से जोड़ते हैं, वहाँ <strong>Synthesis Framework</strong> बाह्य और प्रबल-क्षेत्र collapse गतिकी को बनाए रखता है, जबकि संपीड़न के शून्य स्थानिक माप तक पहुँचने से पहले ही निर्मित एक परिमित <strong>Synthesis Anchor</strong> से आंतरिक singular अंतिम बिंदु को प्रतिस्थापित करता है।
+</p>
+
+<h2>परिमित Synthesis Anchor और Substrate Moduli</h2>
+
+<p>
+<strong>Synthesis Anchor</strong> वह परिमित अंतिम विन्यास है जो तब बनता है जब recursive substrate गतिकी collapse को रोकती है, जिसकी गैर-शून्य क्रोड त्रिज्या संकुचित होते द्रव्यमान \(M\) और substrate vacuum moduli द्वारा नियंत्रित होती है:
+\[
+r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}.
+\]
+</p>
+
+<p>
+परिमित द्रव्यमान \(M\) तथा धनात्मक <strong>Vacuum Stiffness</strong> (\(K\)) और <strong>Synthesis Pressure</strong> (\(P\)) के लिए, \(r_A\) परिमित और गैर-शून्य रहता है—जो collapse को \(r = 0\) के बजाय एक निश्चित भौतिक माप पर समाप्त करता है।
+</p>
+
+<p>
+<strong>Vacuum Stiffness</strong> (\(K\)) संपीड़न के विरुद्ध संरचनात्मक प्रतिरोध प्रदान करता है, जबकि <strong>Synthesis Pressure</strong> (\(P\)) प्रत्यानयन (restoring) substrate अनुक्रिया प्रदान करता है, जिससे बिना किसी बाह्य cutoff के collapse रुकता है:
+\[
+\begin{aligned}
+K > 0,\qquad P > 0\\
+&\Rightarrow \frac{P}{K} > 0\\
+&\Rightarrow \text{finite gravitational endpoint}.
+\end{aligned}
+\]
+</p>
+
+<h2>Recursive Saturation और Singularity का निराकरण</h2>
+
+<p>
+जैसे-जैसे संपीड़न तीव्र होता है, recursive substrate स्व-अंतःक्रिया saturation तक पहुँच जाती है ताकि अतिरिक्त संपीड़न आगे अनियंत्रित संकुचन को नहीं चलाता, और आंतरिक substrate गतिकी के माध्यम से collapse रुक जाता है:
+\[
+\Sigma_{\mu\nu} = 0
+\rightarrow
+\text{strong-field response}
+\rightarrow
+\text{recursive saturation}
+\rightarrow
+\text{collapse arrest}
+\rightarrow
+\text{Synthesis Anchor}.
+\]
+</p>
+
+<p>
+इससे singularity एक भौतिक अवस्था या यथार्थ के मूलभूत घटक के रूप में समाप्त हो जाती है, और अनंत घनत्व व वक्रता के स्थान पर तंत्र के द्रव्यमान तथा substrate प्राचलों द्वारा निर्धारित एक परिमित संतुलन विन्यास आ जाता है।
+</p>
+
+<h2>माप-स्वतंत्रता और गुरुत्वीय सातत्य</h2>
+
+<p>
+क्योंकि वही substrate क्रियाविधि विभिन्न मापनियों पर अंतिम बिंदुओं को नियंत्रित करती है—जहाँ Anchor त्रिज्या द्रव्यमान के साथ मापित होती है जबकि निराकरण क्रियाविधि समान रहती है—collapse का रुकना खगोलभौतिकीय और ब्रह्मांडीय पदानुक्रमों तक विस्तृत होता है:
+\[
+\begin{aligned}
+\text{Stellar Anchor}
+&\rightarrow \text{Galactic Anchor}\\
+&\rightarrow \text{Universe-Scale Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+दुर्बल-क्षेत्र गुरुत्व, relativistic गतिकी और प्रबल-क्षेत्र collapse एक ही गुरुत्वीय प्रक्रिया के सतत चरण बने रहते हैं जो substrate saturation में प्रवेश करते हैं:
+\[
+\begin{aligned}
+\text{Weak-Field Gravity}
+&\rightarrow \text{Relativistic Gravity}\\
+&\rightarrow \text{Strong-Field Collapse}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<h2>निहितार्थ और मौलिक योगदान</h2>
+
+<p>
+Singular अंतिम अवस्था को एक परिमित <strong>Synthesis Anchor</strong> से प्रतिस्थापित करने का अर्थ है कि संकुचित पिंडों का अंत अनंत रूप से संकुचित अवस्था में होना आवश्यक नहीं है—यह गुरुत्वीय collapse प्रक्रिया को ही बनाए रखते हुए एक भौतिक रूप से परिबद्ध अंतिम बिंदु स्थापित करता है।
+</p>
+
+<p>
+<strong>
+मौलिक योगदान: Singular collapse अंतिम बिंदु को एक परिमित Synthesis Anchor—जिसकी क्रोड त्रिज्या \(r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}\) है—से प्रतिस्थापित करना, ताराकीय, आकाशगंगीय और ब्रह्मांड-माप तंत्रों में बिना किसी भौतिक singularity का सहारा लिए substrate गतिकी से एक परिबद्ध अंतिम अवस्था व्युत्पन्न करता है।
+</strong>
+</p>
+
+<h2>संरचनात्मक संबंध</h2>
+
+<p>
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Black-Hole Regime}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}\\
+&\rightarrow \text{No Physical Singularity}.
+\end{aligned}
+\]
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> સ્થાપિત કરે છે કે ગુરુત્વીય collapse કોઈ ભૌતિક singularity માં સમાપ્ત થતો નથી. Black-hole ની ગુરુત્વીય-collapse પ્રક્રિયા પોતે જળવાઈ રહે છે, જ્યારે તેની અંતિમ અવસ્થાને પરિમિત <strong>Synthesis Anchor</strong> દ્વારા બદલવામાં આવે છે—જે substrate ની એવી ગત્યાત્મક રીતે નિર્ધારિત અવસ્થા છે જેમાં recursive saturation શૂન્યેતર ત્રિજ્યા પર વધુ સંકોચનને અટકાવે છે, અને singular અંતિમ ontology ને ભૌતિક રીતે વ્યાખ્યાયિત માળખાથી બદલે છે.
+</p>
+
+<h2>ગુરુત્વીય Collapse અને Singular અંતિમ બિંદુનું પ્રતિસ્થાપન</h2>
+
+<p>
+ગુરુત્વીય collapse ને અન્ય પ્રક્રિયાથી બદલવાને બદલે, આ માળખું ગુરુત્વીય આકર્ષણ, સંકોચન અને relativistic collapse ને જાળવી રાખે છે, માત્ર તેમનો અંતિમ બિંદુ બદલે છે: અનંત ઘનતા, અપસારી વક્રતા કે શૂન્ય ત્રિજ્યા તરફ આગળ વધવાને બદલે, સંકોચાતું તંત્ર પરિમિત substrate સંતુલન સુધી પહોંચે છે.
+</p>
+
+<p>
+Collapse-થી-anchor નો ક્રમ આ મુજબ છે:
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Increasing Compression}\\
+&\rightarrow \text{Recursive Substrate Response}\\
+&\rightarrow \text{Saturation}\\
+&\rightarrow \text{Collapse Arrest}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+જ્યાં પરંપરાગત વર્ણનો પ્રબળ collapse ને આંતરિક singularity સાથે જોડે છે, ત્યાં <strong>Synthesis Framework</strong> બાહ્ય અને પ્રબળ-ક્ષેત્ર collapse ગતિકી જાળવી રાખે છે, જ્યારે સંકોચન શૂન્ય અવકાશીય માપ સુધી પહોંચે તે પહેલાં રચાયેલા પરિમિત <strong>Synthesis Anchor</strong> દ્વારા આંતરિક singular અંતિમ બિંદુને બદલે છે.
+</p>
+
+<h2>પરિમિત Synthesis Anchor અને Substrate Moduli</h2>
+
+<p>
+<strong>Synthesis Anchor</strong> એ પરિમિત અંતિમ વિન્યાસ છે જે ત્યારે રચાય છે જ્યારે recursive substrate ગતિકી collapse ને અટકાવે છે, જેની શૂન્યેતર કોર ત્રિજ્યા સંકોચાતા દળ \(M\) અને substrate vacuum moduli દ્વારા નિયંત્રિત થાય છે:
+\[
+r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}.
+\]
+</p>
+
+<p>
+પરિમિત દળ \(M\) તથા ધનાત્મક <strong>Vacuum Stiffness</strong> (\(K\)) અને <strong>Synthesis Pressure</strong> (\(P\)) માટે, \(r_A\) પરિમિત અને શૂન્યેતર રહે છે—જે collapse ને \(r = 0\) ને બદલે નિશ્ચિત ભૌતિક માપ પર સમાપ્ત કરે છે.
+</p>
+
+<p>
+<strong>Vacuum Stiffness</strong> (\(K\)) સંકોચન સામે માળખાકીય પ્રતિકાર આપે છે, જ્યારે <strong>Synthesis Pressure</strong> (\(P\)) પુનઃસ્થાપક substrate પ્રતિસાદ આપે છે, જેનાથી કોઈ બાહ્ય cutoff વિના collapse અટકે છે:
+\[
+\begin{aligned}
+K > 0,\qquad P > 0\\
+&\Rightarrow \frac{P}{K} > 0\\
+&\Rightarrow \text{finite gravitational endpoint}.
+\end{aligned}
+\]
+</p>
+
+<h2>Recursive Saturation અને Singularity નું નિરાકરણ</h2>
+
+<p>
+જેમ જેમ સંકોચન તીવ્ર બને છે, recursive substrate સ્વ-આંતરક્રિયા saturation સુધી પહોંચે છે જેથી વધારાનું સંકોચન અનિયંત્રિત સંકોચનને ચલાવતું નથી, અને આંતરિક substrate ગતિકી દ્વારા collapse અટકે છે:
+\[
+\Sigma_{\mu\nu} = 0
+\rightarrow
+\text{strong-field response}
+\rightarrow
+\text{recursive saturation}
+\rightarrow
+\text{collapse arrest}
+\rightarrow
+\text{Synthesis Anchor}.
+\]
+</p>
+
+<p>
+આનાથી singularity ભૌતિક અવસ્થા કે વાસ્તવિકતાના મૂળભૂત ઘટક તરીકે દૂર થાય છે, અને અનંત ઘનતા તથા વક્રતાને બદલે તંત્રના દળ અને substrate પ્રાચલો દ્વારા નક્કી થતો પરિમિત સંતુલન વિન્યાસ આવે છે.
+</p>
+
+<h2>માપ-સ્વતંત્રતા અને ગુરુત્વીય સાતત્ય</h2>
+
+<p>
+કારણ કે તે જ substrate ક્રિયાવિધિ વિવિધ માપદંડો પર અંતિમ બિંદુઓનું નિયમન કરે છે—જ્યાં Anchor ત્રિજ્યા દળ સાથે માપિત થાય છે જ્યારે નિરાકરણ ક્રિયાવિધિ સમાન રહે છે—collapse નું અટકવું ખગોળભૌતિકીય અને બ્રહ્માંડીય શ્રેણીઓમાં વિસ્તરે છે:
+\[
+\begin{aligned}
+\text{Stellar Anchor}
+&\rightarrow \text{Galactic Anchor}\\
+&\rightarrow \text{Universe-Scale Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+દુર્બળ-ક્ષેત્ર ગુરુત્વાકર્ષણ, relativistic ગતિકી અને પ્રબળ-ક્ષેત્ર collapse એક જ ગુરુત્વીય પ્રક્રિયાના સતત તબક્કા રહે છે જે substrate saturation માં પ્રવેશે છે:
+\[
+\begin{aligned}
+\text{Weak-Field Gravity}
+&\rightarrow \text{Relativistic Gravity}\\
+&\rightarrow \text{Strong-Field Collapse}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<h2>નિહિતાર્થ અને મૌલિક યોગદાન</h2>
+
+<p>
+Singular અંતિમ અવસ્થાને પરિમિત <strong>Synthesis Anchor</strong> થી બદલવાનો અર્થ એ છે કે સંકોચાયેલા પદાર્થોનો અંત અનંત રીતે સંકોચાયેલી અવસ્થામાં થવો જરૂરી નથી—તે ગુરુત્વીય collapse પ્રક્રિયાને જ જાળવી રાખીને ભૌતિક રીતે મર્યાદિત અંતિમ બિંદુ સ્થાપિત કરે છે.
+</p>
+
+<p>
+<strong>
+મૌલિક યોગદાન: Singular collapse અંતિમ બિંદુને પરિમિત Synthesis Anchor—જેની કોર ત્રિજ્યા \(r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}\) છે—થી બદલવું, તારાકીય, આકાશગંગીય અને બ્રહ્માંડ-માપ તંત્રોમાં કોઈ ભૌતિક singularity નો આશરો લીધા વિના substrate ગતિકીમાંથી મર્યાદિત અંતિમ અવસ્થા વ્યુત્પન્ન કરે છે.
+</strong>
+</p>
+
+<h2>માળખાકીય સંબંધ</h2>
+
+<p>
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Black-Hole Regime}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}\\
+&\rightarrow \text{No Physical Singularity}.
+\end{aligned}
+\]
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce che il collasso gravitazionale
+non termina in una singolarità fisica. Lo stesso processo di collasso gravitazionale
+del buco nero viene preservato, mentre il suo stato terminale è sostituito da un
+<strong>Synthesis Anchor</strong> finito—uno stato del substrato determinato dinamicamente
+in cui la saturazione ricorsiva arresta l'ulteriore compressione a un raggio non nullo,
+sostituendo l'ontologia terminale singolare con una struttura definita fisicamente.
+</p>
+
+<h2>Collasso Gravitazionale e Sostituzione dell'Estremo Singolare</h2>
+
+<p>
+Piuttosto che sostituire il collasso gravitazionale con un altro processo, il
+framework preserva l'attrazione gravitazionale, la compressione e il collasso relativistico
+pur cambiandone l'estremo terminale: invece di continuare verso densità infinita,
+curvatura divergente o raggio nullo, il sistema in collasso raggiunge un equilibrio
+finito del substrato.
+</p>
+
+<p>
+La progressione dal collasso all'ancora segue:
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Increasing Compression}\\
+&\rightarrow \text{Recursive Substrate Response}\\
+&\rightarrow \text{Saturation}\\
+&\rightarrow \text{Collapse Arrest}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+Dove le descrizioni convenzionali associano il collasso forte a una singolarità
+interna, il <strong>Synthesis Framework</strong> conserva la dinamica di collasso esterna
+e di campo forte pur sostituendo l'estremo singolare interno con un <strong>Synthesis Anchor</strong>
+finito formato prima che la compressione raggiunga scala spaziale nulla.
+</p>
+
+<h2>Synthesis Anchor Finito e Moduli del Substrato</h2>
+
+<p>
+Il <strong>Synthesis Anchor</strong> è la configurazione terminale finita
+prodotta quando la dinamica ricorsiva del substrato arresta il collasso, con un
+raggio di nocciolo non nullo governato dalla massa in collasso \(M\) e dai moduli di vuoto
+del substrato:
+\[
+r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}.
+\]
+</p>
+
+<p>
+Per massa finita \(M\) e <strong>Vacuum Stiffness</strong> (\(K\)) e
+<strong>Synthesis Pressure</strong> (\(P\)) positive, \(r_A\) resta
+finito e non nullo—terminando il collasso a una scala fisica definita
+piuttosto che a \(r = 0\).
+</p>
+
+<p>
+La <strong>Vacuum Stiffness</strong> (\(K\)) fornisce resistenza strutturale alla
+compressione mentre la <strong>Synthesis Pressure</strong> (\(P\)) fornisce la
+risposta restauratrice del substrato, imponendo l'arresto del collasso senza un
+taglio esterno:
+\[
+\begin{aligned}
+K > 0,\qquad P > 0\\
+&\Rightarrow \frac{P}{K} > 0\\
+&\Rightarrow \text{finite gravitational endpoint}.
+\end{aligned}
+\]
+</p>
+
+<h2>Saturazione Ricorsiva e Rimozione della Singolarità</h2>
+
+<p>
+Man mano che la compressione si intensifica, l'auto-interazione ricorsiva del substrato raggiunge
+la saturazione così che un'ulteriore compressione non guida più una contrazione
+irrestretta, arrestando il collasso tramite la dinamica intrinseca del substrato:
+\[
+\Sigma_{\mu\nu} = 0
+\rightarrow
+\text{strong-field response}
+\rightarrow
+\text{recursive saturation}
+\rightarrow
+\text{collapse arrest}
+\rightarrow
+\text{Synthesis Anchor}.
+\]
+</p>
+
+<p>
+Ciò rimuove la singolarità come stato fisico o costituente fondamentale della
+realtà, sostituendo densità e curvatura infinite con una configurazione di equilibrio
+finita fissata dalla massa del sistema e dai parametri del substrato.
+</p>
+
+<h2>Indipendenza dalla Scala e Continuità Gravitazionale</h2>
+
+<p>
+Poiché lo stesso meccanismo del substrato governa gli estremi su tutte le scale—con il
+raggio dell'Anchor che scala con la massa mentre il meccanismo di risoluzione resta
+identico—l'arresto del collasso si estende attraverso le gerarchie astrofisiche e cosmologiche:
+\[
+\begin{aligned}
+\text{Stellar Anchor}
+&\rightarrow \text{Galactic Anchor}\\
+&\rightarrow \text{Universe-Scale Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+Gravità di campo debole, dinamica relativistica e collasso di campo forte
+restano stadi continui di un unico processo gravitazionale che conduce alla
+saturazione del substrato:
+\[
+\begin{aligned}
+\text{Weak-Field Gravity}
+&\rightarrow \text{Relativistic Gravity}\\
+&\rightarrow \text{Strong-Field Collapse}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<h2>Implicazione e Contributo Originale</h2>
+
+<p>
+Sostituire lo stato terminale singolare con un <strong>Synthesis
+Anchor</strong> finito significa che gli oggetti collassati non devono terminare in uno
+stato infinitamente compresso, stabilendo un estremo fisicamente limitato pur
+preservando lo stesso processo di collasso gravitazionale.
+</p>
+
+<p>
+<strong>
+Contributo Originale: Sostituire l'estremo singolare di collasso con un
+Synthesis Anchor finito—di raggio di nocciolo
+\(r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}\)—ricava uno stato terminale
+limitato dalla dinamica del substrato attraverso sistemi stellari, galattici e su
+scala universale senza invocare una singolarità fisica.
+</strong>
+</p>
+
+<h2>Relazione Strutturale</h2>
+
+<p>
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Black-Hole Regime}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}\\
+&\rightarrow \text{No Physical Singularity}.
+\end{aligned}
+\]
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Synthesis Framework</strong> establece que el colapso gravitatorio
+no termina en una singularidad física. El propio proceso de colapso gravitatorio
+del agujero negro se conserva, mientras que su estado terminal es sustituido por un
+<strong>Synthesis Anchor</strong> finito—un estado del sustrato determinado dinámicamente
+en el que la saturación recursiva detiene una mayor compresión en un radio no nulo,
+sustituyendo la ontología terminal singular por una estructura definida físicamente.
+</p>
+
+<h2>Colapso Gravitatorio y Sustitución del Extremo Singular</h2>
+
+<p>
+En lugar de sustituir el colapso gravitatorio por otro proceso, el
+framework preserva la atracción gravitatoria, la compresión y el colapso relativista
+cambiando su extremo terminal: en vez de continuar hacia densidad infinita,
+curvatura divergente o radio nulo, el sistema en colapso alcanza un equilibrio
+finito del sustrato.
+</p>
+
+<p>
+La progresión del colapso al ancla sigue:
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Increasing Compression}\\
+&\rightarrow \text{Recursive Substrate Response}\\
+&\rightarrow \text{Saturation}\\
+&\rightarrow \text{Collapse Arrest}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+Donde las descripciones convencionales asocian el colapso fuerte con una singularidad
+interior, el <strong>Synthesis Framework</strong> conserva la dinámica de colapso exterior
+y de campo fuerte mientras sustituye el extremo singular interior por un <strong>Synthesis Anchor</strong>
+finito formado antes de que la compresión alcance escala espacial nula.
+</p>
+
+<h2>Synthesis Anchor Finito y Módulos del Sustrato</h2>
+
+<p>
+El <strong>Synthesis Anchor</strong> es la configuración terminal finita
+producida cuando la dinámica recursiva del sustrato detiene el colapso, con un
+radio de núcleo no nulo gobernado por la masa en colapso \(M\) y los módulos de vacío
+del sustrato:
+\[
+r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}.
+\]
+</p>
+
+<p>
+Para masa finita \(M\) y <strong>Vacuum Stiffness</strong> (\(K\)) y
+<strong>Synthesis Pressure</strong> (\(P\)) positivas, \(r_A\) permanece
+finito y no nulo—terminando el colapso en una escala física definida
+en lugar de en \(r = 0\).
+</p>
+
+<p>
+La <strong>Vacuum Stiffness</strong> (\(K\)) aporta resistencia estructural a la
+compresión mientras que la <strong>Synthesis Pressure</strong> (\(P\)) aporta la
+respuesta restauradora del sustrato, imponiendo la detención del colapso sin un
+corte externo:
+\[
+\begin{aligned}
+K > 0,\qquad P > 0\\
+&\Rightarrow \frac{P}{K} > 0\\
+&\Rightarrow \text{finite gravitational endpoint}.
+\end{aligned}
+\]
+</p>
+
+<h2>Saturación Recursiva y Eliminación de la Singularidad</h2>
+
+<p>
+A medida que la compresión se intensifica, la autointeracción recursiva del sustrato alcanza
+la saturación de modo que la compresión adicional ya no impulsa una contracción
+irrestricta, deteniendo el colapso mediante la dinámica intrínseca del sustrato:
+\[
+\Sigma_{\mu\nu} = 0
+\rightarrow
+\text{strong-field response}
+\rightarrow
+\text{recursive saturation}
+\rightarrow
+\text{collapse arrest}
+\rightarrow
+\text{Synthesis Anchor}.
+\]
+</p>
+
+<p>
+Esto elimina la singularidad como estado físico o constituyente fundamental de la
+realidad, sustituyendo la densidad y curvatura infinitas por una configuración de equilibrio
+finita fijada por la masa del sistema y los parámetros del sustrato.
+</p>
+
+<h2>Independencia de Escala y Continuidad Gravitatoria</h2>
+
+<p>
+Debido a que el mismo mecanismo del sustrato gobierna los extremos en todas las escalas—con el
+radio del Anchor escalando con la masa mientras el mecanismo de resolución sigue siendo
+idéntico—, la detención del colapso se extiende por las jerarquías astrofísicas y cosmológicas:
+\[
+\begin{aligned}
+\text{Stellar Anchor}
+&\rightarrow \text{Galactic Anchor}\\
+&\rightarrow \text{Universe-Scale Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+La gravedad de campo débil, la dinámica relativista y el colapso de campo fuerte
+permanecen como etapas continuas de un proceso gravitatorio que conduce a la
+saturación del sustrato:
+\[
+\begin{aligned}
+\text{Weak-Field Gravity}
+&\rightarrow \text{Relativistic Gravity}\\
+&\rightarrow \text{Strong-Field Collapse}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<h2>Implicación y Contribución Original</h2>
+
+<p>
+Sustituir el estado terminal singular por un <strong>Synthesis
+Anchor</strong> finito significa que los objetos colapsados no tienen que terminar en un
+estado infinitamente comprimido, estableciendo un extremo físicamente acotado mientras
+se conserva el propio proceso de colapso gravitatorio.
+</p>
+
+<p>
+<strong>
+Contribución Original: Sustituir el extremo singular de colapso por un
+Synthesis Anchor finito—de radio de núcleo
+\(r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}\)—deriva un estado terminal
+acotado a partir de la dinámica del sustrato en sistemas estelares, galácticos y a
+escala del universo sin invocar una singularidad física.
+</strong>
+</p>
+
+<h2>Relación Estructural</h2>
+
+<p>
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Black-Hole Regime}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}\\
+&\rightarrow \text{No Physical Singularity}.
+\end{aligned}
+\]
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Synthesis Framework</strong> stellt fest, dass der Gravitationskollaps
+nicht in einer physikalischen Singularität endet. Der Gravitationskollaps-Prozess
+des Schwarzen Lochs selbst bleibt erhalten, während sein Endzustand durch einen
+endlichen <strong>Synthesis Anchor</strong> ersetzt wird—einen dynamisch bestimmten
+Zustand des Substrats, in dem rekursive Sättigung die weitere Kompression bei einem
+Radius ungleich null stoppt und die singuläre Endontologie durch eine physikalisch
+definierte Struktur ersetzt.
+</p>
+
+<h2>Gravitationskollaps und Ersetzung des singulären Endpunkts</h2>
+
+<p>
+Statt den Gravitationskollaps durch einen anderen Prozess zu ersetzen, bewahrt das
+Framework gravitative Anziehung, Kompression und relativistischen Kollaps und verändert
+lediglich ihren Endpunkt: Anstatt weiter auf unendliche Dichte, divergierende Krümmung
+oder den Radius null zuzusteuern, erreicht das kollabierende System ein endliches
+Substratgleichgewicht.
+</p>
+
+<p>
+Die Progression vom Kollaps zum Anker folgt:
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Increasing Compression}\\
+&\rightarrow \text{Recursive Substrate Response}\\
+&\rightarrow \text{Saturation}\\
+&\rightarrow \text{Collapse Arrest}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+Wo konventionelle Beschreibungen starken Kollaps mit einer inneren Singularität
+verbinden, behält das <strong>Synthesis Framework</strong> die äußere und Starkfeld-Kollapsdynamik
+bei und ersetzt den inneren singulären Endpunkt durch einen endlichen <strong>Synthesis Anchor</strong>,
+der gebildet wird, bevor die Kompression die räumliche Skala null erreicht.
+</p>
+
+<h2>Endlicher Synthesis Anchor und Substrat-Moduli</h2>
+
+<p>
+Der <strong>Synthesis Anchor</strong> ist die endliche Endkonfiguration,
+die entsteht, wenn die rekursive Substratdynamik den Kollaps stoppt, mit einem
+Kernradius ungleich null, der durch die kollabierende Masse \(M\) und die Vakuum-Moduli
+des Substrats gesteuert wird:
+\[
+r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}.
+\]
+</p>
+
+<p>
+Für endliche Masse \(M\) und positive <strong>Vacuum Stiffness</strong> (\(K\))
+sowie <strong>Synthesis Pressure</strong> (\(P\)) bleibt \(r_A\) endlich und
+ungleich null—und beendet den Kollaps auf einer bestimmten physikalischen Skala
+statt bei \(r = 0\).
+</p>
+
+<p>
+<strong>Vacuum Stiffness</strong> (\(K\)) liefert strukturellen Widerstand gegen
+Kompression, während <strong>Synthesis Pressure</strong> (\(P\)) die rückstellende
+Substratantwort liefert und den Kollapsstopp ohne externen Cutoff erzwingt:
+\[
+\begin{aligned}
+K > 0,\qquad P > 0\\
+&\Rightarrow \frac{P}{K} > 0\\
+&\Rightarrow \text{finite gravitational endpoint}.
+\end{aligned}
+\]
+</p>
+
+<h2>Rekursive Sättigung und Singularitätsbeseitigung</h2>
+
+<p>
+Mit zunehmender Kompression erreicht die rekursive Substrat-Selbstwechselwirkung die
+Sättigung, sodass zusätzliche Kompression keine unbeschränkte Kontraktion mehr antreibt
+und den Kollaps durch intrinsische Substratdynamik stoppt:
+\[
+\Sigma_{\mu\nu} = 0
+\rightarrow
+\text{strong-field response}
+\rightarrow
+\text{recursive saturation}
+\rightarrow
+\text{collapse arrest}
+\rightarrow
+\text{Synthesis Anchor}.
+\]
+</p>
+
+<p>
+Dies beseitigt die Singularität als physikalischen Zustand oder fundamentalen
+Bestandteil der Realität und ersetzt unendliche Dichte und Krümmung durch eine
+endliche Gleichgewichtskonfiguration, die durch Systemmasse und Substratparameter festgelegt ist.
+</p>
+
+<h2>Skalenunabhängigkeit und gravitative Kontinuität</h2>
+
+<p>
+Weil derselbe Substratmechanismus Endpunkte über Skalen hinweg steuert—wobei der
+Anker-Radius mit der Masse skaliert, während der Auflösungsmechanismus identisch bleibt—erstreckt
+sich der Kollapsstopp über astrophysikalische und kosmologische Hierarchien:
+\[
+\begin{aligned}
+\text{Stellar Anchor}
+&\rightarrow \text{Galactic Anchor}\\
+&\rightarrow \text{Universe-Scale Anchor}.
+\end{aligned}
+\]
+</p>
+
+<p>
+Schwache Gravitation, relativistische Dynamik und Starkfeld-Kollaps
+bleiben kontinuierliche Stadien eines gravitativen Prozesses, der in die
+Substratsättigung mündet:
+\[
+\begin{aligned}
+\text{Weak-Field Gravity}
+&\rightarrow \text{Relativistic Gravity}\\
+&\rightarrow \text{Strong-Field Collapse}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}.
+\end{aligned}
+\]
+</p>
+
+<h2>Implikation und Originalbeitrag</h2>
+
+<p>
+Den singulären Endzustand durch einen endlichen <strong>Synthesis Anchor</strong>
+zu ersetzen bedeutet, dass kollabierte Objekte nicht in einem unendlich komprimierten
+Zustand enden müssen—es etabliert einen physikalisch begrenzten Endpunkt und bewahrt
+zugleich den Gravitationskollaps-Prozess selbst.
+</p>
+
+<p>
+<strong>
+Originalbeitrag: Den singulären Kollaps-Endpunkt durch einen endlichen
+Synthesis Anchor—mit dem Kernradius \(r_A = \left(\frac{8\pi G^2 M}{KP}\right)^{1/3}\)—zu
+ersetzen, leitet einen begrenzten Endzustand aus der Substratdynamik über stellare,
+galaktische und universumsskalige Systeme ab, ohne eine physikalische Singularität anzunehmen.
+</strong>
+</p>
+
+<h2>Strukturelle Relation</h2>
+
+<p>
+\[
+\begin{aligned}
+\text{Gravitational Collapse}
+&\rightarrow \text{Black-Hole Regime}\\
+&\rightarrow \text{Recursive Saturation}\\
+&\rightarrow \text{Finite Synthesis Anchor}\\
+&\rightarrow \text{No Physical Singularity}.
+\end{aligned}
+\]
+</p>
+</div>
 
 </main>
 
@@ -486,6 +1079,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "Framework's Original Contribution:<br>Replacement of Zero-Volume Singularity<br>with Finite Synthesis Anchor" },
+hi: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>शून्य-आयतन Singularity का <br>Finite (परिमित) Synthesis Anchor से प्रतिस्थापन" },
+gu: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>શૂન્ય-કદ Singularity નું <br>Finite (પરિમિત) Synthesis Anchor દ્વારા પ્રતિસ્થાપન" },
+it: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "Contributo Originale del Framework:<br>Sostituzione della Singolarità a Volume Nullo<br>con un Nucleo Synthesis Anchor Finito" },
+es: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "Contribución Original del Framework:<br>Sustitución de la Singularidad de Volumen Cero<br>por un Núcleo Synthesis Anchor Finito" },
+de: { title: 'Contribution - Replacement of Black Hole | ISFP', heading: "Originalbeitrag des Frameworks:<br>Ersetzung der Nullvolumen-Singularität<br>durch einen endlichen Synthesis-Anchor-Kern" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-

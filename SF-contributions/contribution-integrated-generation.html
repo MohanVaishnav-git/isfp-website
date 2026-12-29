@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - Integrated Generation | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -15,7 +16,7 @@ displayMath: [['\\[', '\\]']]
 };
 </script>
 
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
 <script src="../nav.js?v=20261216" defer></script>
 
 <style>
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>From Isolated Forces to Integrated Mass-Energy Generation</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>From Isolated Forces to Integrated Mass-Energy Generation</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Synthesis Framework</strong> establishes that fundamental
@@ -436,6 +281,578 @@ primitive, with gravity arising subsequently as the resultant geometric
 response.
 </strong>
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> यह स्थापित करता है कि मूलभूत भौतिक अंतःक्रियाएँ अंततः पृथक बल नहीं हैं, बल्कि <strong>Substrate</strong> की एक एकीकृत जनन-संरचना की विभेदित अभिव्यक्तियाँ हैं। प्रबल (Strong), दुर्बल (Weak) और विद्युत-चुंबकीय (Electromagnetic) अंतःक्रियाएँ संगठित त्रिआयामी substrate गतिकी से उत्पन्न होकर द्रव्य का निर्माण करती हैं—जबकि gravity एकीकृत भौतिक संरचना की परिणामी ज्यामितीय अनुक्रिया के रूप में उभरती है।
+</p>
+
+<h2>एकीकृत जनन (Integrated Generation)</h2>
+
+<p>
+जहाँ पारंपरिक विवरण मूलभूत अंतःक्रियाओं को पृथक बलों के रूप में देखते हैं, वहीं यह ढाँचा उनके साझा जनन-मूल को substrate से व्युत्पन्न करता है और उनकी भिन्न प्रेक्षणीय भूमिकाओं को बनाए रखता है।
+</p>
+
+<p>
+स्थिरीकरण (Stabilizing), संरक्षण (Conserving) और प्रेरक (Motive) substrate सिद्धांत इस जनन-संरचना को आधार देते हैं:
+\[
+\text{Stabilizing}
++
+\text{Conserving}
++
+\text{Motive}
+\rightarrow
+\text{Integrated Physical Generation}.
+\]
+</p>
+
+<p>
+स्थापित भौतिकी ने जो स्पष्ट रूप से सूत्रबद्ध नहीं किया है, वह इन भिन्न भूमिकाओं का एक जनन-संरचना में संश्लेषण है।
+</p>
+
+<p>
+वर्तमान विवेचन तीनों अंतःक्रियाओं का अध्ययन मुख्यतः पृथक क्षेत्रों के रूप में करते हैं—द्रव्य में उनके सह-अस्तित्व और व्यक्तिगत योगदान भली-भाँति ज्ञात हैं, फिर भी वे यह स्पष्ट संरचनात्मक कथन छोड़ देते हैं कि पूर्ण, स्थिर द्रव्य–ऊर्जा उत्पन्न करने में तीनों कार्य अविभाज्य हैं: केवल बंधन पूर्ण भौतिक अस्तित्व नहीं दे सकता, केवल रूपांतरण स्थायित्व नहीं बना सकता, और केवल विद्युत-चुंबकीय संगठन उन विशाल संरचनाओं को उत्पन्न नहीं कर सकता जिन्हें वह संगठित करता है।
+</p>
+
+<p>
+इस संयुक्त संरचना को स्पष्ट करते हुए, यह ढाँचा प्रबल, दुर्बल और विद्युत-चुंबकीय अंतःक्रियाओं को केवल सह-अस्तित्व वाले बलों के रूप में नहीं, बल्कि पूरक जनन-कार्यों के रूप में पहचानता है जिनका संश्लेषण स्थिर द्रव्य–ऊर्जा देता है:
+\[
+C
+\;\otimes\;
+O
+\;\otimes\;
+N
+\;\longrightarrow\;
+E.
+\]
+</p>
+
+<p>
+यहाँ \(C\), \(O\) और \(N\) बंधन, रूपांतरण और संगठन के पूरक कार्यों को दर्शाते हैं, तथा \(E\) परिणामी द्रव्य–ऊर्जा संरचना को दर्शाता है; इसलिए संश्लेषण गुणनफल \(\otimes\) अनिवार्य है, जो स्वतंत्र पदों के साधारण योग के बजाय अविभाज्य जनन-संश्लेषण को इंगित करता है।
+</p>
+
+<p>
+स्थापित अंतःक्रिया विवरणों को त्यागने के बजाय, यह उन्हें एक ऐसी जनन-स्थापत्य में एकीकृत करता है जिसका संयुक्त निर्गम द्रव्य–ऊर्जा है।
+</p>
+
+<p>
+अवधारणात्मक परिवर्तन स्पष्ट रूप से सामने आता है:
+\[
+\text{Established physics:}\qquad
+C,\;O,\;N
+\quad\text{with separately characterized roles}
+\]
+</p>
+
+<p>
+\[
+\text{Synthesis Framework:}\qquad
+C\otimes O\otimes N
+\quad\longrightarrow\quad
+E.
+\]
+</p>
+
+<p>
+पहला व्यक्तिगत क्रियाओं को अलग-अलग अभिलक्षणित करता है; दूसरा द्रव्य–ऊर्जा में उनके संरचनात्मक संश्लेषण को बताता है—यही वह चरण है जो तीन पृथक अंतःक्रियाओं को एक जनन-स्थापत्य में बदलता है।
+</p>
+
+<h2>Gravity के श्रेणी-भ्रम (Category Error) का कारण</h2>
+
+<p>
+यह अनुपस्थित संश्लेषण यह भी स्पष्ट करता है कि gravity के चारों ओर श्रेणी-भ्रम कैसे बना रहा: जब तीनों quantum अंतःक्रियाओं को एक जनन-स्थापत्य के घटकों के बजाय मुख्यतः पृथक बलों के रूप में देखा जाता है, तो द्रव्य एक अव्याख्यात प्रारंभिक बिंदु बना रहता है, जिससे gravity को पूर्व-विद्यमान द्रव्य पर कार्य करने वाली चौथी मूलभूत अंतःक्रिया के रूप में उनके साथ रखा जा सकता है। एक बार \(C\otimes O\otimes N\rightarrow E\) स्पष्ट हो जाने पर वह क्रम टूट जाता है—द्रव्य अब अव्याख्यात आदि-तत्त्व नहीं रहता, और gravity को उसे उत्पन्न करने वाली अंतःक्रियाओं के साथ एक अन्य जनक के रूप में वर्गीकृत नहीं किया जा सकता।
+</p>
+
+<h2>मौलिक योगदान</h2>
+
+<p>
+<strong>
+Synthesis Framework प्रबल, दुर्बल और विद्युत-चुंबकीय अंतःक्रियाओं को तीन पूरक जनन-कार्यों के रूप में पहचानता है जिनका अविभाज्य संश्लेषण, \(C\otimes O\otimes N\rightarrow E\), स्थिर द्रव्य–ऊर्जा उत्पन्न करता है—उन्हें एक साझा जनन-स्थापत्य में रखते हुए जो द्रव्य–ऊर्जा को अव्याख्यात आदि-तत्त्व के बजाय संश्लेषित परिणाम के रूप में देता है, और gravity तत्पश्चात् परिणामी ज्यामितीय अनुक्रिया के रूप में उत्पन्न होती है।
+</strong>
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> સ્થાપિત કરે છે કે મૂળભૂત ભૌતિક આંતરક્રિયાઓ અંતે અલગ બળો નથી, પરંતુ <strong>Substrate</strong> ની એકીકૃત જનન-માળખાની વિભેદિત અભિવ્યક્તિઓ છે. પ્રબળ (Strong), દુર્બળ (Weak) અને વિદ્યુત-ચુંબકીય (Electromagnetic) આંતરક્રિયાઓ સંગઠિત ત્રિઆયામી substrate ગતિકીમાંથી ઉદ્ભવીને દ્રવ્ય સર્જે છે—જ્યારે gravity એકીકૃત ભૌતિક માળખાના પરિણામી ભૌમિતિક પ્રતિસાદ રૂપે ઉભરે છે.
+</p>
+
+<h2>એકીકૃત જનન (Integrated Generation)</h2>
+
+<p>
+જ્યાં પરંપરાગત વર્ણનો મૂળભૂત આંતરક્રિયાઓને અલગ બળો તરીકે માને છે, ત્યાં આ માળખું તેમનું સામાન્ય જનન-મૂળ substrate માંથી વ્યુત્પન્ન કરે છે અને તેમની ભિન્ન અવલોકનીય ભૂમિકાઓ જાળવી રાખે છે.
+</p>
+
+<p>
+સ્થિરીકરણ (Stabilizing), સંરક્ષણ (Conserving) અને પ્રેરક (Motive) substrate સિદ્ધાંતો આ જનન-માળખાને આધાર આપે છે:
+\[
+\text{Stabilizing}
++
+\text{Conserving}
++
+\text{Motive}
+\rightarrow
+\text{Integrated Physical Generation}.
+\]
+</p>
+
+<p>
+સ્થાપિત ભૌતિકશાસ્ત્રે જે સ્પષ્ટ રીતે સૂત્રબદ્ધ કર્યું નથી, તે આ ભિન્ન ભૂમિકાઓનું એક જનન-માળખામાં સંશ્લેષણ છે.
+</p>
+
+<p>
+હાલના વિવેચનો ત્રણેય આંતરક્રિયાઓનો અભ્યાસ મુખ્યત્વે અલગ ક્ષેત્રો તરીકે કરે છે—દ્રવ્યમાં તેમનું સહ-અસ્તિત્વ અને વ્યક્તિગત યોગદાન સુવિદિત છે, છતાં તેઓ એ સ્પષ્ટ માળખાકીય નિવેદન છોડી દે છે કે સંપૂર્ણ, સ્થિર દ્રવ્ય–ઊર્જા સર્જવામાં ત્રણેય કાર્યો અવિભાજ્ય છે: માત્ર બંધન સંપૂર્ણ ભૌતિક અસ્તિત્વ આપી શકતું નથી, માત્ર રૂપાંતરણ સ્થાયિત્વ લાવી શકતું નથી, અને માત્ર વિદ્યુત-ચુંબકીય સંગઠન તે વિશાળ માળખાં સર્જી શકતું નથી જેને તે સંગઠિત કરે છે.
+</p>
+
+<p>
+આ સંયુક્ત માળખાને સ્પષ્ટ કરતાં, આ માળખું પ્રબળ, દુર્બળ અને વિદ્યુત-ચુંબકીય આંતરક્રિયાઓને માત્ર સહ-અસ્તિત્વ ધરાવતા બળો તરીકે નહીં, પરંતુ પૂરક જનન-કાર્યો તરીકે ઓળખે છે જેમનું સંશ્લેષણ સ્થિર દ્રવ્ય–ઊર્જા આપે છે:
+\[
+C
+\;\otimes\;
+O
+\;\otimes\;
+N
+\;\longrightarrow\;
+E.
+\]
+</p>
+
+<p>
+અહીં \(C\), \(O\) અને \(N\) બંધન, રૂપાંતરણ અને સંગઠનના પૂરક કાર્યો દર્શાવે છે, તથા \(E\) પરિણામી દ્રવ્ય–ઊર્જા માળખું દર્શાવે છે; તેથી સંશ્લેષણ ગુણાકાર \(\otimes\) અનિવાર્ય છે, જે સ્વતંત્ર પદોના સાદા સરવાળાને બદલે અવિભાજ્ય જનન-સંશ્લેષણ સૂચવે છે.
+</p>
+
+<p>
+સ્થાપિત આંતરક્રિયા વર્ણનોને ત્યજી દેવાને બદલે, આ તેમને એવી જનન-સ્થાપત્યમાં એકીકૃત કરે છે જેનું સંયુક્ત પરિણામ દ્રવ્ય–ઊર્જા છે.
+</p>
+
+<p>
+સંકલ્પનાત્મક પરિવર્તન સ્પષ્ટપણે ઊપસી આવે છે:
+\[
+\text{Established physics:}\qquad
+C,\;O,\;N
+\quad\text{with separately characterized roles}
+\]
+</p>
+
+<p>
+\[
+\text{Synthesis Framework:}\qquad
+C\otimes O\otimes N
+\quad\longrightarrow\quad
+E.
+\]
+</p>
+
+<p>
+પ્રથમ વ્યક્તિગત ક્રિયાઓને અલગ-અલગ અભિલક્ષણિત કરે છે; બીજું દ્રવ્ય–ઊર્જામાં તેમના માળખાકીય સંશ્લેષણને દર્શાવે છે—આ જ પગલું ત્રણ અલગ આંતરક્રિયાઓને એક જનન-સ્થાપત્યમાં ફેરવે છે.
+</p>
+
+<h2>Gravity ની શ્રેણી-ભૂલ (Category Error) નું કારણ</h2>
+
+<p>
+આ ખૂટતું સંશ્લેષણ એ પણ સમજાવે છે કે gravity આસપાસની શ્રેણી-ભૂલ કેવી રીતે ટકી રહી: જ્યારે ત્રણેય quantum આંતરક્રિયાઓને એક જનન-સ્થાપત્યના ઘટકોને બદલે મુખ્યત્વે અલગ બળો તરીકે માનવામાં આવે છે, ત્યારે દ્રવ્ય એક અવ્યાખ્યાત પ્રારંભિક બિંદુ રહે છે, જેનાથી gravity ને પૂર્વ-અસ્તિત્વ ધરાવતા દ્રવ્ય પર કાર્ય કરતી ચોથી મૂળભૂત આંતરક્રિયા તરીકે તેમની સાથે મૂકી શકાય છે. એકવાર \(C\otimes O\otimes N\rightarrow E\) સ્પષ્ટ થાય ત્યારે તે ક્રમ ભાંગી પડે છે—દ્રવ્ય હવે અવ્યાખ્યાત આદિ-તત્ત્વ રહેતું નથી, અને gravity ને તેને ઉત્પન્ન કરતી આંતરક્રિયાઓની સાથે અન્ય જનક તરીકે વર્ગીકૃત કરી શકાતી નથી.
+</p>
+
+<h2>મૌલિક યોગદાન</h2>
+
+<p>
+<strong>
+Synthesis Framework પ્રબળ, દુર્બળ અને વિદ્યુત-ચુંબકીય આંતરક્રિયાઓને ત્રણ પૂરક જનન-કાર્યો તરીકે ઓળખે છે જેમનું અવિભાજ્ય સંશ્લેષણ, \(C\otimes O\otimes N\rightarrow E\), સ્થિર દ્રવ્ય–ઊર્જા ઉત્પન્ન કરે છે—તેમને એક સામાન્ય જનન-સ્થાપત્યમાં મૂકીને જે દ્રવ્ય–ઊર્જાને અવ્યાખ્યાત આદિ-તત્ત્વને બદલે સંશ્લેષિત પરિણામ રૂપે આપે છે, અને gravity ત્યારબાદ પરિણામી ભૌમિતિક પ્રતિસાદ રૂપે ઉભરે છે.
+</strong>
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce che le interazioni fisiche
+fondamentali non sono in ultima analisi forze isolate, ma
+manifestazioni differenziate di una struttura generativa integrata del
+<strong>Substrate</strong>. Le interazioni forte, debole ed elettromagnetica
+sorgono attraverso una dinamica triadica organizzata del substrato, generando materia—mentre
+la gravità emerge come la risposta geometrica risultante della struttura
+fisica integrata.
+</p>
+
+<h2>Generazione Integrata</h2>
+
+<p>
+Dove le descrizioni convenzionali trattano le interazioni fondamentali come forze
+separate, il framework ricava la loro origine generativa comune dal
+substrato pur mantenendo i loro distinti ruoli osservabili.
+</p>
+
+<p>
+Principi di substrato stabilizzanti, conservativi e motori ancorano questa
+struttura generativa:
+\[
+\text{Stabilizing}
++
+\text{Conserving}
++
+\text{Motive}
+\rightarrow
+\text{Integrated Physical Generation}.
+\]
+</p>
+
+<p>
+Ciò che la fisica consolidata non ha formulato esplicitamente è la sintesi di
+questi ruoli distinti in un'unica struttura generativa.
+</p>
+
+<p>
+Le trattazioni esistenti studiano le tre interazioni principalmente come settori separati—la loro
+coesistenza e i contributi individuali alla materia sono ben noti, eppure omettono
+un'affermazione strutturale esplicita che le tre funzioni sono
+inseparabili nel generare materia–energia completa e stabile: il solo legame non
+può produrre un'esistenza fisica completa, la sola trasformazione non può
+produrre persistenza e la sola organizzazione elettromagnetica non può generare le
+strutture massicce che organizza.
+</p>
+
+<p>
+Rendendo esplicita questa struttura combinata, il framework identifica le
+interazioni forte, debole ed elettromagnetica non semplicemente come forze coesistenti,
+ma come funzioni generative complementari la cui sintesi produce
+materia–energia stabile:
+\[
+C
+\;\otimes\;
+O
+\;\otimes\;
+N
+\;\longrightarrow\;
+E.
+\]
+</p>
+
+<p>
+Qui \(C\), \(O\) e \(N\) denotano le funzioni complementari di
+legame, trasformazione e organizzazione, ed \(E\) denota la struttura risultante
+di massa–energia; il prodotto di sintesi \(\otimes\) è quindi
+essenziale, significando una sintesi generativa inseparabile piuttosto che una semplice
+somma di termini indipendenti.
+</p>
+
+<p>
+Piuttosto che scartare le descrizioni consolidate delle interazioni, ciò le integra
+in un'unica architettura generativa il cui risultato combinato è
+materia–energia.
+</p>
+
+<p>
+Il cambiamento concettuale spicca nettamente:
+\[
+\text{Established physics:}\qquad
+C,\;O,\;N
+\quad\text{with separately characterized roles}
+\]
+</p>
+
+<p>
+\[
+\text{Synthesis Framework:}\qquad
+C\otimes O\otimes N
+\quad\longrightarrow\quad
+E.
+\]
+</p>
+
+<p>
+La prima caratterizza le singole azioni separatamente; la seconda enuncia
+la loro sintesi strutturale in materia–energia—il passo che trasforma tre
+interazioni isolate in un'unica architettura generativa.
+</p>
+
+<h2>Causa dell'Errore Categoriale della Gravità</h2>
+
+<p>
+Questa sintesi mancante spiega anche come l'errore categoriale attorno alla gravità
+sia persistito: quando le tre interazioni quantistiche sono trattate principalmente come
+forze separate anziché come componenti di un'unica architettura generativa, la materia
+resta un punto di partenza inspiegato, consentendo di porre la gravità accanto
+ad esse come quarta interazione fondamentale che agisce su materia preesistente. Una volta che
+\(C\otimes O\otimes N\rightarrow E\) è resa esplicita, quell'ordinamento cade—la materia
+non è più un primitivo inspiegato e la gravità non può essere classificata come
+un altro generatore accanto alle interazioni che la producono.
+</p>
+
+<h2>Contributo Originale</h2>
+
+<p>
+<strong>
+Il Synthesis Framework identifica le interazioni forte, debole ed elettromagnetica
+come tre funzioni generative complementari la cui sintesi inseparabile,
+\(C\otimes O\otimes N\rightarrow E\), produce materia–energia stabile—collocandole
+in un'architettura generativa comune che produce materia–energia come risultato
+sintetizzato anziché come primitivo inspiegato, con la gravità che sorge successivamente come risposta geometrica risultante.
+</strong>
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Synthesis Framework</strong> establece que las interacciones físicas
+fundamentales no son, en última instancia, fuerzas aisladas, sino
+manifestaciones diferenciadas de una estructura generativa integrada del
+<strong>Substrate</strong>. Las interacciones fuerte, débil y electromagnética
+surgen mediante una dinámica triádica organizada del sustrato, generando materia—mientras que
+la gravedad emerge como la respuesta geométrica resultante de la estructura
+física integrada.
+</p>
+
+<h2>Generación Integrada</h2>
+
+<p>
+Donde las descripciones convencionales tratan las interacciones fundamentales como fuerzas
+separadas, el framework deriva su origen generativo común a partir del
+sustrato conservando sus distintos roles observables.
+</p>
+
+<p>
+Los principios de sustrato estabilizadores, conservativos y motores anclan esta
+estructura generativa:
+\[
+\text{Stabilizing}
++
+\text{Conserving}
++
+\text{Motive}
+\rightarrow
+\text{Integrated Physical Generation}.
+\]
+</p>
+
+<p>
+Lo que la física establecida no ha formulado explícitamente es la síntesis de
+estos roles distintos en una estructura generativa.
+</p>
+
+<p>
+Los tratamientos existentes estudian las tres interacciones principalmente como sectores separados—su
+coexistencia y contribuciones individuales a la materia son bien conocidas, pero omiten
+una afirmación estructural explícita de que las tres funciones son
+inseparables para generar materia–energía completa y estable: la cohesión por sí sola no
+puede producir existencia física completa, la transformación por sí sola no puede
+producir persistencia y la organización electromagnética por sí sola no puede generar las
+estructuras masivas que organiza.
+</p>
+
+<p>
+Al hacer explícita esta estructura combinada, el framework identifica las
+interacciones fuerte, débil y electromagnética no solo como fuerzas coexistentes,
+sino como funciones generativas complementarias cuya síntesis produce
+materia–energía estable:
+\[
+C
+\;\otimes\;
+O
+\;\otimes\;
+N
+\;\longrightarrow\;
+E.
+\]
+</p>
+
+<p>
+Aquí \(C\), \(O\) y \(N\) denotan las funciones complementarias de
+cohesión, transformación y organización, y \(E\) denota la estructura resultante
+de masa–energía; el producto de síntesis \(\otimes\) es, por tanto,
+esencial, significando una síntesis generativa inseparable en lugar de una mera
+suma de términos independientes.
+</p>
+
+<p>
+En lugar de descartar las descripciones establecidas de las interacciones, esto las integra
+en una arquitectura generativa cuya salida combinada es
+materia–energía.
+</p>
+
+<p>
+El cambio conceptual destaca con nitidez:
+\[
+\text{Established physics:}\qquad
+C,\;O,\;N
+\quad\text{with separately characterized roles}
+\]
+</p>
+
+<p>
+\[
+\text{Synthesis Framework:}\qquad
+C\otimes O\otimes N
+\quad\longrightarrow\quad
+E.
+\]
+</p>
+
+<p>
+La primera caracteriza las acciones individuales por separado; la segunda enuncia
+su síntesis estructural en materia–energía—el paso que convierte tres
+interacciones aisladas en una arquitectura generativa.
+</p>
+
+<h2>Causa del Error Categorial de la Gravedad</h2>
+
+<p>
+Esta síntesis ausente explica también cómo persistió el error categorial en torno a la gravedad:
+cuando las tres interacciones cuánticas se tratan principalmente como
+fuerzas separadas en vez de componentes de una arquitectura generativa, la materia
+sigue siendo un punto de partida inexplicado, permitiendo situar la gravedad junto
+a ellas como una cuarta interacción fundamental que actúa sobre materia preexistente. Una vez que
+\(C\otimes O\otimes N\rightarrow E\) se hace explícita, ese ordenamiento falla—la materia
+ya no es un primitivo inexplicado y la gravedad no puede clasificarse como
+otro generador junto a las interacciones que la producen.
+</p>
+
+<h2>Contribución Original</h2>
+
+<p>
+<strong>
+El Synthesis Framework identifica las interacciones fuerte, débil y electromagnética
+como tres funciones generativas complementarias cuya síntesis inseparable,
+\(C\otimes O\otimes N\rightarrow E\), produce materia–energía estable—situándolas
+en una arquitectura generativa común que produce materia–energía como resultado
+sintetizado en lugar de un primitivo inexplicado, con la gravedad surgiendo posteriormente como respuesta geométrica resultante.
+</strong>
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Synthesis Framework</strong> stellt fest, dass fundamentale
+physikalische Wechselwirkungen letztlich keine isolierten Kräfte sind, sondern
+differenzierte Manifestationen einer integrierten generativen Struktur des
+<strong>Substrate</strong>. Starke, schwache und elektromagnetische Wechselwirkungen
+entstehen durch eine organisierte triadische Substratdynamik und erzeugen Materie—während
+Gravitation als resultierende geometrische Antwort der integrierten
+physikalischen Struktur hervortritt.
+</p>
+
+<h2>Integrierte Erzeugung</h2>
+
+<p>
+Wo konventionelle Beschreibungen fundamentale Wechselwirkungen als getrennte
+Kräfte behandeln, leitet das Framework ihren gemeinsamen generativen Ursprung aus dem
+Substrat ab und bewahrt zugleich ihre unterschiedlichen beobachtbaren Rollen.
+</p>
+
+<p>
+Stabilisierende, erhaltende und bewegende Substratprinzipien verankern diese
+generative Struktur:
+\[
+\text{Stabilizing}
++
+\text{Conserving}
++
+\text{Motive}
+\rightarrow
+\text{Integrated Physical Generation}.
+\]
+</p>
+
+<p>
+Was die etablierte Physik nicht explizit formuliert hat, ist die Synthese
+dieser unterschiedlichen Rollen zu einer generativen Struktur.
+</p>
+
+<p>
+Bestehende Behandlungen untersuchen die drei Wechselwirkungen hauptsächlich als getrennte Sektoren—ihre
+Koexistenz und individuellen Beiträge zur Materie sind wohlbekannt, doch sie lassen
+eine explizite strukturelle Aussage aus, dass die drei Funktionen
+untrennbar sind bei der Erzeugung vollständiger, stabiler Masse–Energie: Bindung allein
+kann keine vollständige physische Existenz hervorbringen, Transformation allein kann
+keine Persistenz erzeugen und elektromagnetische Organisation allein kann nicht die
+massiven Strukturen erzeugen, die sie organisiert.
+</p>
+
+<p>
+Indem es diese kombinierte Struktur explizit macht, identifiziert das Framework die
+starke, schwache und elektromagnetische Wechselwirkung nicht bloß als koexistierende
+Kräfte, sondern als komplementäre generative Funktionen, deren Synthese
+stabile Masse–Energie ergibt:
+\[
+C
+\;\otimes\;
+O
+\;\otimes\;
+N
+\;\longrightarrow\;
+E.
+\]
+</p>
+
+<p>
+Hier bezeichnen \(C\), \(O\) und \(N\) die komplementären Funktionen von
+Bindung, Transformation und Organisation, und \(E\) bezeichnet die resultierende
+Masse–Energie-Struktur; das Syntheseprodukt \(\otimes\) ist daher
+wesentlich und bedeutet untrennbare generative Synthese statt einer bloßen
+Summe unabhängiger Terme.
+</p>
+
+<p>
+Statt etablierte Wechselwirkungsbeschreibungen zu verwerfen, integriert dies
+sie in eine generative Architektur, deren kombinierter Output
+Masse–Energie ist.
+</p>
+
+<p>
+Der konzeptionelle Wandel tritt scharf hervor:
+\[
+\text{Established physics:}\qquad
+C,\;O,\;N
+\quad\text{with separately characterized roles}
+\]
+</p>
+
+<p>
+\[
+\text{Synthesis Framework:}\qquad
+C\otimes O\otimes N
+\quad\longrightarrow\quad
+E.
+\]
+</p>
+
+<p>
+Die erste charakterisiert einzelne Handlungen getrennt; die zweite formuliert
+ihre strukturelle Synthese zu Masse–Energie—den Schritt, der drei
+isolierte Wechselwirkungen in eine generative Architektur verwandelt.
+</p>
+
+<h2>Ursache des Kategorienfehlers der Gravitation</h2>
+
+<p>
+Diese fehlende Synthese erklärt auch, wie der Kategorienfehler rund um die Gravitation
+fortbestand: Wenn die drei Quantenwechselwirkungen primär als
+getrennte Kräfte statt als Komponenten einer generativen Architektur behandelt werden, bleibt Materie
+ein unerklärter Ausgangspunkt, sodass Gravitation neben
+sie als vierte fundamentale Wechselwirkung gestellt werden kann, die auf vorbestehende Materie wirkt. Sobald
+\(C\otimes O\otimes N\rightarrow E\) explizit gemacht wird, versagt diese Ordnung—Materie
+ist kein unerklärtes Primitivum mehr, und Gravitation kann nicht als
+weiterer Erzeuger neben den Wechselwirkungen eingeordnet werden, die sie hervorbringen.
+</p>
+
+<h2>Originalbeitrag</h2>
+
+<p>
+<strong>
+Das Synthesis Framework identifiziert die starke, schwache und elektromagnetische
+Wechselwirkung als drei komplementäre generative Funktionen, deren untrennbare
+Synthese, \(C\otimes O\otimes N\rightarrow E\), stabile
+Masse–Energie erzeugt—und stellt sie in eine gemeinsame generative Architektur, die
+Masse–Energie als synthetisiertes Ergebnis statt als unerklärtes
+Primitivum liefert, wobei Gravitation anschließend als resultierende geometrische Antwort entsteht.
+</strong>
+</p>
+</div>
+
 </main>
 
 <footer>
@@ -445,6 +862,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - Integrated Generation | ISFP', heading: "Framework's Original Contribution:<br>From Isolated Forces to Integrated Mass-Energy Generation" },
+hi: { title: 'Contribution - Integrated Generation | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>पृथक बलों से एकीकृत द्रव्य-ऊर्जा जनन की ओर" },
+gu: { title: 'Contribution - Integrated Generation | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>અલગ બળોથી એકીકૃત દ્રવ્ય-ઊર્જા જનન તરફ" },
+it: { title: 'Contribution - Integrated Generation | ISFP', heading: "Contributo Originale del Framework:<br>Dalle Forze Isolate alla Generazione Integrata di Massa-Energia" },
+es: { title: 'Contribution - Integrated Generation | ISFP', heading: "Contribución Original del Framework:<br>De Fuerzas Aisladas a la Generación Integrada de Masa-Energía" },
+de: { title: 'Contribution - Integrated Generation | ISFP', heading: "Originalbeitrag des Frameworks:<br>Von isolierten Kräften zur integrierten Masse-Energie-Erzeugung" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>Recursive Core–Periphery Structure of Cosmic Reality</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>Recursive Core–Periphery Structure of Cosmic Reality</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Synthesis Framework</strong> establishes a recursive
@@ -695,7 +540,1752 @@ recursive hierarchy to the cosmic level and grounds the successive
 organization of Electroweak cores, differentiated matter, and peripheral
 systems.
 </p>
+</div>
 
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> एक आवर्ती (recursive) core–periphery संरचना स्थापित करता है, जिसमें प्रत्येक भौतिक तंत्र अपने आंतरिक घटकों के सापेक्ष एक समग्र (whole) और उच्च-क्रम संरचना के सापेक्ष एक अंग (part) होता है—सौरमंडल में पृथ्वी, आकाशगंगा में सौरमंडल और ब्रह्मांड में आकाशगंगा से लेकर इस भौतिक सिद्धांत तक कि उच्च-क्रम कोर निम्न-क्रम तंत्रों को संगठित और संधारित करते हैं; Volume XVI में Galactic और Cosmic Cores तथा उनके Electroweak और Master-Symmetry substrate अवस्था-क्षेत्रों की आवर्ती संरचना दी गई है।
+</p>
+
+<h2>Core–Periphery सिद्धांत</h2>
+
+<p>
+केवल स्थानिक समावेशन के बजाय, उच्च-क्रम कोर और निम्न-क्रम तंत्र के बीच का संबंध एक आवर्ती संरचनात्मक नियम बनाता है:
+\[
+\text{Higher-Order Core}
+\rightarrow
+\text{Lower-Order System}
+\rightarrow
+\text{Lower-Order Core}
+\rightarrow
+\text{Next Lower-Order System},
+\]
+</p>
+
+<p>
+जिससे यह स्तरित पदानुक्रम बनता है:
+\[
+\text{Cosmic Core}
+\rightarrow
+\text{Galactic Core}
+\rightarrow
+\text{Stellar Core}
+\rightarrow
+\text{Planetary System}
+\rightarrow
+\text{Life}.
+\]
+</p>
+
+<p>
+प्रत्येक स्तर एक संगठक समग्र और एक अंतर्निहित अंग—दोनों रूपों में कार्य करता है, जिससे Core–Periphery नियम स्थापित होता है:
+</p>
+
+<p>
+<strong>
+प्रत्येक भौतिक तंत्र उसे समाहित करने वाले बड़े संरचनात्मक स्तर से गत्यात्मक रूप से संबद्ध है, और उसका पूर्ण भौतिक विवरण इस संधारक संबंध को सम्मिलित करता है।
+</strong>
+</p>
+
+<h2>अत्यधिक विशाल Black Hole के स्थान पर Galactic Core को ऊर्जावान Substrate संकेंद्रण के रूप में प्रस्तुत करना</h2>
+
+<p>
+आकाशगंगा के केंद्र की supermassive black hole धारणा के स्थान पर, यह ढाँचा <strong>Galactic Core</strong> को एक अत्यंत ऊर्जावान substrate संकेंद्रण के रूप में पहचानता है—एक उच्च-\(P/K\), प्रबल रूप से अरेखीय (nonlinear) Electroweak substrate अवस्था, जिसकी संकेंद्रित ऊर्जा तीव्र gravity उत्पन्न करती है और आसपास की आकाशगंगा को संगठित करती है।
+</p>
+
+<p>
+यह अवस्था-क्षेत्र क्रांतिक substrate अनुपात से परिभाषित है:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6,
+}
+\]
+</p>
+
+<p>
+जहाँ substrate उच्च-सममिति Electroweak अवस्था में प्रवेश करता है और निष्क्रिय द्रव्य-कुंड के बजाय एक सक्रिय ऊर्जावान कोर बनाता है:
+\[
+\text{High }P/K
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Extreme Nonlinearity}
+\rightarrow
+\text{Energetic Galactic Core}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+इसके अनुसार, तीव्र gravity संकेंद्रित substrate ऊर्जा को दर्शाती है, जबकि विकिरण, बहिर्वाह, relativistic jets और आकाशगंगीय संगठन इसी सक्रिय अरेखीय ऊर्जावान अवस्था से उत्पन्न होते हैं।
+</p>
+
+<p>
+इससे तीव्र gravity के दो भिन्न मार्ग अलग दिखाई देते हैं:
+\[
+\text{High }P/K
+\rightarrow
+\text{Energy Concentration}
+\rightarrow
+\text{Extreme Gravity},
+\]
+</p>
+
+<p>
+और
+\[
+\text{Low }P/K
+\rightarrow
+\text{Mass Concentration}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+ध्वस्त गुरुत्वीय विलक्षणता या निष्क्रिय द्रव्य-कुंड के बजाय, उच्च-\(P/K\) ऊर्जावान substrate संकेंद्रण के रूप में Galactic Core आकाशगंगा का सक्रिय संधारक केंद्र बनता है।
+</p>
+
+<h2>Master-Symmetry कोर के रूप में Cosmic Core</h2>
+
+<p>
+आवर्ती Core–Periphery सिद्धांत को सर्वोच्च ब्रह्मांडीय स्तर तक बढ़ाते हुए, यह ढाँचा <strong>Cosmic Core</strong> को एक स्थायी उच्च-क्रम सममिति क्षेत्र के रूप में पहचानता है, जहाँ Master-Symmetry और महा-एकीकरण (Grand-Unification) संरचनाएँ केवल किसी आरंभिक युग तक सीमित न रहकर अपनी-अपनी गहराइयों में स्थायी रूप से उपस्थित रहती हैं।
+</p>
+
+<p>
+इन दो उच्च-क्रम अवस्था-क्षेत्रों के मात्रात्मक मान हैं:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14}
+}
+\]
+</p>
+
+<p>
+और
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18},
+}
+\]
+</p>
+
+<p>
+जो संरचना को इस क्रम में व्यवस्थित करते हैं:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Structure}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Peripheral Structure}.
+\]
+</p>
+
+<p>
+इस प्रकार Cosmic Core उच्च-क्रम संधारक कोर के रूप में कार्य करता है और Galactic Electroweak Cores उसकी निम्न-क्रम अभिव्यक्तियाँ हैं—गहरे कोर में उच्च सममितियाँ बनी रहती हैं, जबकि विभेदित अवस्थाएँ बाहर परिधि की ओर स्थिर होती हैं।
+</p>
+
+<p>
+संपूर्ण आवर्ती पदानुक्रम यह रूप लेता है:
+\[
+\boxed{
+\begin{aligned}
+&\text{Cosmic Master Symmetry Core}\\
+&\rightarrow\text{Cosmic GUT Structure}\\
+&\rightarrow\text{Galactic Electroweak Cores}\\
+&\rightarrow\text{Stellar Energetic Cores}\\
+&\rightarrow\text{Planetary Systems}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+यह सममिति-भंग की विशुद्ध कालानुक्रमिक छवि के स्थान पर एक आवर्ती संरचनात्मक छवि रखता है, जिसमें गहरे कोर उच्च-क्रम सममिति को सुरक्षित रखते हैं और बाहरी परिधियाँ क्रमशः विभेदित होती हैं।
+</p>
+
+<h2>आवर्ती संरचना का गणितीय रूप</h2>
+
+<p>
+संरचनात्मक अवस्था \(\mathcal S_n\) वाले पदानुक्रमिक स्तर \(n\) के लिए, आवर्ती संबंध प्रत्येक स्तर को उसके समाहित करने वाले और भीतर स्थित स्तरों से जोड़ता है:
+\[
+\boxed{
+\mathcal S_n
+=
+F_n
+\left(
+\mathcal S_{n+1},
+\mathcal S_n,
+\mathcal S_{n-1}
+\right),
+}
+\]
+</p>
+
+<p>
+जहाँ निकटवर्ती स्तरों के बीच मापनी-से-मापनी रूपांतरण (transduction) इस प्रकार दिया जाता है:
+\[
+\mathcal S_{n-1}
+=
+\mathcal T_{n\leftarrow n-1}
+\left(
+\mathcal S_n
+\right),
+\]
+</p>
+
+<p>
+जहाँ \(\mathcal T\) substrate रूपांतरण को दर्शाता है और मूल substrate चर \(K\) तथा \(P\) इस संबंध से जुड़े रहते हैं:
+\[
+\boxed{
+R=\frac{P}{K},
+}
+\]
+</p>
+
+<p>
+जिससे खगोलभौतिकीय पदानुक्रम किसी तदर्थ (ad-hoc) परिघटनात्मक मॉडल के बजाय सीधे substrate गतिकी में प्रतिष्ठित होता है।
+</p>
+
+<h2>Core–Periphery संरचना के विषय में Synthesis Framework की भविष्यवाणियाँ</h2>
+
+<p>
+यह सूत्रीकरण पदानुक्रमिक स्तरों पर चार स्पष्ट प्रेक्षणीय भविष्यवाणियाँ देता है:
+</p>
+
+<p>
+<strong>Prediction (भविष्यवाणी) I — आंतरिक Galactic-Core घूर्णन:</strong> Galactic Core में एक आंतरिक अक्षीय  rotation (घूर्णन) होता है।
+</p>
+
+<p>
+<strong>Prediction (भविष्यवाणी) II — Core–Periphery कोणीय-संवेग युग्मन:</strong> Galactic-Core का घूर्णन आसपास के तारकीय तंत्रों के कोणीय-संवेग वितरण को संगठित करने में सहायक होता है।
+</p>
+
+<p>
+<strong>Prediction (भविष्यवाणी) III — Galactic Electroweak कोर:</strong> Galactic Core क्रांतिक Electroweak substrate अवस्था-क्षेत्र में स्थित है:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6.
+\]
+</p>
+
+<p>
+<strong>Prediction (भविष्यवाणी) IV — Cosmic Master-Symmetry कोर:</strong> Cosmic Core में पदानुक्रमिक Master-Symmetry और GUT अवस्थाएँ स्थित हैं:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14},
+\qquad
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18}.
+\]
+</p>
+
+<p>
+ये मिलकर Galactic Core के घूर्णन और तारकीय परिधि से लेकर Cosmic Core तक आवर्ती सिद्धांत का परीक्षण करते हैं।
+</p>
+
+<h2>Galactic Core भविष्यवाणी का गणितीय संवरण</h2>
+
+<p>
+Galactic Core को Electroweak ऊर्जावान substrate संकेंद्रण के रूप में पहचानना एकीकृत सहपरिवर्ती substrate क्षेत्र सिद्धांत के भीतर सीधे संवृत होता है: अनुपात \(R=P/K\) स्थानीय अवस्था-क्षेत्र तय करता है—जहाँ \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) उच्च-सममिति अरेखीय Electroweak कोर को चिह्नित करता है—जबकि Synthesis Tensor \(\Sigma_{\mu\nu}\), \(\Sigma_{\mu\nu}=G_{\mu\nu}\) के माध्यम से दिक्-काल ज्यामिति पर संवृत होता है। अतः वही क्षेत्र \(K\) और \(P\), आकाशगंगीय परिधि में अल्प-त्वरण दृढ़ता अनुक्रिया \(a_K=\sqrt{a_Na_0}\) तथा \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) पर सक्रिय ऊर्जावान कोर—दोनों को नियंत्रित करते हैं, जिससे कोर और परिधि एक ही क्षेत्र-सैद्धांतिक संवरण में जुड़ते हैं।
+</p>
+
+<h2>Galactic Core की भविष्यवाणी द्वारा प्रेक्षणीय विसंगतियों का समाधान</h2>
+
+<p>
+<strong>Galactic Core — Electroweak Symmetry:</strong> \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) पर क्रांतिक Electroweak substrate कोर की भविष्यवाणी; प्रबल केंद्रीय gravity, relativistic plasma गतिविधि, ऊर्जावान बहिर्वाह और jet निर्माण की सह-उपस्थिति को निष्क्रिय supermassive black hole कुंड में गिरते द्रव्य के बजाय उच्च-ऊर्जा, अरेखीय Electroweak क्षेत्र-संधि के सहज कार्यों के रूप में हल करती है।
+</p>
+
+<p>
+इस प्रकार Galactic Core (1) आकाशगंगा को संगठित करने वाले तीव्र गुरुत्वीय क्षेत्र और (2) सतत ऊर्जा उत्पादन, plasma त्वरण, बहिर्वाह तथा jets के लिए एकल भौतिक स्रोत का कार्य करता है—जिससे निष्क्रिय supermassive black hole कुंड और पृथक dark-matter प्रभामंडल दोनों का स्थान एक ही संरचना लेती है।
+</p>
+
+<h2>Cosmic Core की भविष्यवाणी द्वारा प्रेक्षणीय विसंगतियों का समाधान</h2>
+
+<p>
+<strong>Cosmic Core — Master Symmetry:</strong> एक स्थायी Master-Symmetry Cosmic Core, विशाल और सुसंगठित आकाशगंगाओं के अप्रत्याशित आरंभिक प्राकट्य को इस क्रम में स्थायी उच्च-सममिति स्रोत देकर हल करता है:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Organized Peripheral Structure},
+\]
+</p>
+
+<p>
+जिससे अधोमुखी (bottom-up) संयोजन के साथ शीर्षमुखी (top-down) संरचनात्मक संगठन संभव होता है और Cosmic Core की स्थायी उच्च-क्रम सममिति से आरंभिक परिपक्वता स्वाभाविक रूप से स्पष्ट होती है।
+</p>
+
+<h2>Synthesis Framework के मौलिक योगदान का सारांश</h2>
+
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> आवर्ती Core–Periphery सिद्धांत को खगोलभौतिकीय संरचना के भौतिक नियम के रूप में स्थापित करता है, जहाँ उच्च-क्रम कोर निम्न-क्रम तंत्रों को संगठित और संधारित करते हैं और निम्न-क्रम तंत्र अपने कोर विकसित करते हैं।
+</p>
+
+<p>
+यह चार परीक्षणीय भविष्यवाणियाँ देता है—आंतरिक Galactic-Core घूर्णन, आसपास के तारों के साथ core–periphery कोणीय-संवेग युग्मन, \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) पर Galactic Electroweak कोर, तथा \(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) और \(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) पर GUT व Master-Symmetry अवस्थाओं वाला Cosmic Master-Symmetry कोर।
+</p>
+
+<p>
+Supermassive black hole के स्थान पर \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) पर सक्रिय, प्रबल रूप से अरेखीय Electroweak Galactic Core रखने से तीव्र gravity, ऊर्जावान गतिविधि, relativistic plasma बहिर्वाह और jets की व्याख्या होती है तथा आकाशगंगीय संरचना संगठित होती है।
+</p>
+
+<p>
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) और \(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) पर GUT व Master-Symmetry अवस्था-क्षेत्रों के साथ Cosmic Core को स्थायी Master-Symmetry संरचना के रूप में स्थापित करना आवर्ती पदानुक्रम को ब्रह्मांडीय स्तर तक विस्तारित करता है और Electroweak कोर, विभेदित द्रव्य तथा परिधीय तंत्रों के क्रमिक संगठन को आधार देता है।
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> એક આવર્તી (recursive) core–periphery માળખું સ્થાપિત કરે છે, જેમાં દરેક ભૌતિક તંત્ર પોતાના આંતરિક ઘટકોની સાપેક્ષે એક સમગ્ર (whole) અને ઉચ્ચ-ક્રમ માળખાની સાપેક્ષે એક અંગ (part) હોય છે—સૂર્યમંડળમાં પૃથ્વી, આકાશગંગામાં સૂર્યમંડળ અને બ્રહ્માંડમાં આકાશગંગાથી લઈને આ ભૌતિક સિદ્ધાંત સુધી કે ઉચ્ચ-ક્રમ કોર નિમ્ન-ક્રમ તંત્રોને સંગઠિત અને સંધારિત કરે છે; Volume XVI માં Galactic અને Cosmic Cores તથા તેમના Electroweak અને Master-Symmetry substrate અવસ્થા-ક્ષેત્રોનું આવર્તી માળખું આપેલું છે.
+</p>
+
+<h2>Core–Periphery સિદ્ધાંત</h2>
+
+<p>
+માત્ર અવકાશીય સમાવેશને બદલે, ઉચ્ચ-ક્રમ કોર અને નિમ્ન-ક્રમ તંત્ર વચ્ચેનો સંબંધ એક આવર્તી માળખાકીય નિયમ બનાવે છે:
+\[
+\text{Higher-Order Core}
+\rightarrow
+\text{Lower-Order System}
+\rightarrow
+\text{Lower-Order Core}
+\rightarrow
+\text{Next Lower-Order System},
+\]
+</p>
+
+<p>
+જે આ સ્તરબદ્ધ પદાનુક્રમ સર્જે છે:
+\[
+\text{Cosmic Core}
+\rightarrow
+\text{Galactic Core}
+\rightarrow
+\text{Stellar Core}
+\rightarrow
+\text{Planetary System}
+\rightarrow
+\text{Life}.
+\]
+</p>
+
+<p>
+દરેક સ્તર એક સંગઠક સમગ્ર અને એક અંતર્નિહિત અંગ—બંને રૂપે કાર્ય કરે છે, જે Core–Periphery નિયમ સ્થાપિત કરે છે:
+</p>
+
+<p>
+<strong>
+દરેક ભૌતિક તંત્ર તેને સમાવતા મોટા માળખાકીય સ્તર સાથે ગત્યાત્મક રીતે સંકળાયેલ છે, અને તેનું સંપૂર્ણ ભૌતિક વર્ણન આ સંધારક સંબંધને સમાવે છે.
+</strong>
+</p>
+
+<h2>અતિવિશાળ Black Hole ના સ્થાને Galactic Core ને ઊર્જાવાન Substrate સંકેન્દ્રણ તરીકે રજૂ કરવું</h2>
+
+<p>
+આકાશગંગાના કેન્દ્રની supermassive black hole ધારણાના સ્થાને, આ માળખું <strong>Galactic Core</strong> ને એક અત્યંત ઊર્જાવાન substrate સંકેન્દ્રણ તરીકે ઓળખે છે—એક ઉચ્ચ-\(P/K\), પ્રબળ રીતે અરેખીય (nonlinear) Electroweak substrate અવસ્થા, જેની સંકેન્દ્રિત ઊર્જા તીવ્ર gravity સર્જે છે અને આસપાસની આકાશગંગાને સંગઠિત કરે છે.
+</p>
+
+<p>
+આ અવસ્થા-ક્ષેત્ર ક્રાંતિક substrate ગુણોત્તરથી વ્યાખ્યાયિત છે:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6,
+}
+\]
+</p>
+
+<p>
+જ્યાં substrate ઉચ્ચ-સંમિતિ Electroweak અવસ્થામાં પ્રવેશે છે અને નિષ્ક્રિય દ્રવ્ય-કુંડને બદલે એક સક્રિય ઊર્જાવાન કોર બનાવે છે:
+\[
+\text{High }P/K
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Extreme Nonlinearity}
+\rightarrow
+\text{Energetic Galactic Core}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+તદનુસાર, તીવ્ર gravity સંકેન્દ્રિત substrate ઊર્જા દર્શાવે છે, જ્યારે વિકિરણ, બહિર્પ્રવાહ, relativistic jets અને આકાશગંગીય સંગઠન આ જ સક્રિય અરેખીય ઊર્જાવાન અવસ્થામાંથી ઉદ્ભવે છે.
+</p>
+
+<p>
+આનાથી તીવ્ર gravity તરફના બે ભિન્ન માર્ગો અલગ પડે છે:
+\[
+\text{High }P/K
+\rightarrow
+\text{Energy Concentration}
+\rightarrow
+\text{Extreme Gravity},
+\]
+</p>
+
+<p>
+અને
+\[
+\text{Low }P/K
+\rightarrow
+\text{Mass Concentration}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+પડી ભાંગેલી ગુરુત્વીય વિલક્ષણતા કે નિષ્ક્રિય દ્રવ્ય-કુંડને બદલે, ઉચ્ચ-\(P/K\) ઊર્જાવાન substrate સંકેન્દ્રણ રૂપે Galactic Core આકાશગંગાનું સક્રિય સંધારક કેન્દ્ર બને છે.
+</p>
+
+<h2>Master-Symmetry કોર તરીકે Cosmic Core</h2>
+
+<p>
+આવર્તી Core–Periphery સિદ્ધાંતને સર્વોચ્ચ બ્રહ્માંડીય સ્તર સુધી વિસ્તારતા, આ માળખું <strong>Cosmic Core</strong> ને એક સ્થાયી ઉચ્ચ-ક્રમ સંમિતિ ક્ષેત્ર તરીકે ઓળખે છે, જ્યાં Master-Symmetry અને મહા-એકીકરણ (Grand-Unification) માળખાઓ માત્ર પ્રારંભિક યુગ પૂરતા સીમિત ન રહેતા પોતપોતાની ઊંડાઈમાં કાયમી રૂપે હાજર રહે છે.
+</p>
+
+<p>
+આ બે ઉચ્ચ-ક્રમ અવસ્થા-ક્ષેત્રોના માત્રાત્મક મૂલ્યો છે:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14}
+}
+\]
+</p>
+
+<p>
+અને
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18},
+}
+\]
+</p>
+
+<p>
+જે માળખાને આ ક્રમમાં ગોઠવે છે:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Structure}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Peripheral Structure}.
+\]
+</p>
+
+<p>
+આમ Cosmic Core ઉચ્ચ-ક્રમ સંધારક કોર તરીકે કાર્ય કરે છે અને Galactic Electroweak Cores તેની નિમ્ન-ક્રમ અભિવ્યક્તિઓ છે—ઊંડા કોરમાં ઉચ્ચ સંમિતિઓ જળવાઈ રહે છે, જ્યારે વિભેદિત અવસ્થાઓ બહાર પરિઘ તરફ સ્થિર થાય છે.
+</p>
+
+<p>
+સંપૂર્ણ આવર્તી પદાનુક્રમ આ સ્વરૂપ લે છે:
+\[
+\boxed{
+\begin{aligned}
+&\text{Cosmic Master Symmetry Core}\\
+&\rightarrow\text{Cosmic GUT Structure}\\
+&\rightarrow\text{Galactic Electroweak Cores}\\
+&\rightarrow\text{Stellar Energetic Cores}\\
+&\rightarrow\text{Planetary Systems}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+આ સંમિતિ-ભંગના શુદ્ધ કાલાનુક્રમિક ચિત્રને બદલે એક આવર્તી માળખાકીય ચિત્ર મૂકે છે, જેમાં ઊંડા કોર ઉચ્ચ-ક્રમ સંમિતિ સાચવે છે અને બાહ્ય પરિઘો ક્રમશઃ વિભેદિત થાય છે.
+</p>
+
+<h2>આવર્તી માળખાનું ગાણિતિક સ્વરૂપ</h2>
+
+<p>
+માળખાકીય અવસ્થા \(\mathcal S_n\) ધરાવતા પદાનુક્રમિક સ્તર \(n\) માટે, આવર્તી સંબંધ દરેક સ્તરને તેના સમાવતા અને અંદર રહેલા સ્તરો સાથે જોડે છે:
+\[
+\boxed{
+\mathcal S_n
+=
+F_n
+\left(
+\mathcal S_{n+1},
+\mathcal S_n,
+\mathcal S_{n-1}
+\right),
+}
+\]
+</p>
+
+<p>
+જ્યાં પાડોશી સ્તરો વચ્ચે માપદંડ-થી-માપદંડ રૂપાંતરણ (transduction) આ રીતે અપાય છે:
+\[
+\mathcal S_{n-1}
+=
+\mathcal T_{n\leftarrow n-1}
+\left(
+\mathcal S_n
+\right),
+\]
+</p>
+
+<p>
+જ્યાં \(\mathcal T\) substrate રૂપાંતરણ દર્શાવે છે અને મૂળ substrate ચલો \(K\) તથા \(P\) આ સંબંધથી જોડાયેલા રહે છે:
+\[
+\boxed{
+R=\frac{P}{K},
+}
+\]
+</p>
+
+<p>
+જેનાથી ખગોળભૌતિકીય પદાનુક્રમ કોઈ તદર્થ (ad-hoc) ઘટનાવિજ્ઞાનીય મોડેલને બદલે સીધી substrate ગતિકીમાં સ્થપાય છે.
+</p>
+
+<h2>Core–Periphery માળખા અંગે Synthesis Framework ની ભવિષ્યવાણીઓ</h2>
+
+<p>
+આ સૂત્રીકરણ પદાનુક્રમિક સ્તરો પર ચાર સ્પષ્ટ અવલોકનીય ભવિષ્યવાણીઓ આપે છે:
+</p>
+
+<p>
+<strong>Prediction (ભવિષ્યવાણી) I — આંતરિક Galactic-Core પરિભ્રમણ:</strong> Galactic Core માં એક આંતરિક અક્ષીય પરિભ્રમણ હોય છે.
+</p>
+
+<p>
+<strong>Prediction (ભવિષ્યવાણી) II — Core–Periphery કોણીય-વેગમાન યુગ્મન:</strong> Galactic-Core નું પરિભ્રમણ આસપાસના તારકીય તંત્રોના કોણીય-વેગમાન વિતરણને સંગઠિત કરવામાં મદદ કરે છે.
+</p>
+
+<p>
+<strong>Prediction (ભવિષ્યવાણી) III — Galactic Electroweak કોર:</strong> Galactic Core ક્રાંતિક Electroweak substrate અવસ્થા-ક્ષેત્રમાં સ્થિત છે:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6.
+\]
+</p>
+
+<p>
+<strong>Prediction (ભવિષ્યવાણી) IV — Cosmic Master-Symmetry કોર:</strong> Cosmic Core માં પદાનુક્રમિક Master-Symmetry અને GUT અવસ્થાઓ સ્થિત છે:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14},
+\qquad
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18}.
+\]
+</p>
+
+<p>
+આ બધાં મળીને Galactic Core ના પરિભ્રમણ અને તારકીય પરિઘથી લઈને Cosmic Core સુધી આવર્તી સિદ્ધાંતનું પરીક્ષણ કરે છે.
+</p>
+
+<h2>Galactic Core ભવિષ્યવાણીનું ગાણિતિક સંવરણ</h2>
+
+<p>
+Galactic Core ને Electroweak ઊર્જાવાન substrate સંકેન્દ્રણ તરીકે ઓળખવું એ એકીકૃત સહપરિવર્તી substrate ક્ષેત્ર સિદ્ધાંતમાં સીધું સંવૃત થાય છે: ગુણોત્તર \(R=P/K\) સ્થાનિક અવસ્થા-ક્ષેત્ર નક્કી કરે છે—જ્યાં \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) ઉચ્ચ-સંમિતિ અરેખીય Electroweak કોર દર્શાવે છે—જ્યારે Synthesis Tensor \(\Sigma_{\mu\nu}\), \(\Sigma_{\mu\nu}=G_{\mu\nu}\) દ્વારા અવકાશ-કાળ ભૂમિતિ પર સંવૃત થાય છે. આમ એ જ ક્ષેત્રો \(K\) અને \(P\), આકાશગંગીય પરિઘમાં અલ્પ-પ્રવેગ દૃઢતા પ્રતિસાદ \(a_K=\sqrt{a_Na_0}\) તથા \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) પર સક્રિય ઊર્જાવાન કોર—બંનેનું નિયમન કરે છે, જેનાથી કોર અને પરિઘ એક જ ક્ષેત્ર-સૈદ્ધાંતિક સંવરણમાં જોડાય છે.
+</p>
+
+<h2>Galactic Core ની ભવિષ્યવાણી દ્વારા અવલોકનીય વિસંગતિઓનું નિરાકરણ</h2>
+
+<p>
+<strong>Galactic Core — Electroweak Symmetry:</strong> \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) પર ક્રાંતિક Electroweak substrate કોરની ભવિષ્યવાણી; પ્રબળ કેન્દ્રીય gravity, relativistic plasma પ્રવૃત્તિ, ઊર્જાવાન બહિર્પ્રવાહ અને jet ઉત્પાદનની સહ-ઉપસ્થિતિને નિષ્ક્રિય supermassive black hole કુંડમાં પડતા દ્રવ્યને બદલે ઉચ્ચ-ઊર્જા, અરેખીય Electroweak ક્ષેત્ર-સંધિના સહજ કાર્યો તરીકે ઉકેલે છે.
+</p>
+
+<p>
+આમ Galactic Core (1) આકાશગંગાને સંગઠિત કરતા તીવ્ર ગુરુત્વીય ક્ષેત્ર અને (2) સતત ઊર્જા ઉત્પાદન, plasma પ્રવેગ, બહિર્પ્રવાહ તથા jets માટે એકલ ભૌતિક સ્રોત તરીકે કાર્ય કરે છે—જેનાથી નિષ્ક્રિય supermassive black hole કુંડ અને અલગ dark-matter પ્રભામંડળ બંનેનું સ્થાન એક જ માળખું લે છે.
+</p>
+
+<h2>Cosmic Core ની ભવિષ્યવાણી દ્વારા અવલોકનીય વિસંગતિઓનું નિરાકરણ</h2>
+
+<p>
+<strong>Cosmic Core — Master Symmetry:</strong> એક સ્થાયી Master-Symmetry Cosmic Core, વિશાળ અને સુસંગઠિત આકાશગંગાઓના અણધાર્યા પ્રારંભિક પ્રાગટ્યને આ ક્રમમાં ટકાઉ ઉચ્ચ-સંમિતિ સ્રોત આપીને ઉકેલે છે:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Organized Peripheral Structure},
+\]
+</p>
+
+<p>
+જેનાથી અધોગામી (bottom-up) સંયોજન સાથે શીર્ષગામી (top-down) માળખાકીય સંગઠન શક્ય બને છે અને Cosmic Core ની સ્થાયી ઉચ્ચ-ક્રમ સંમિતિમાંથી પ્રારંભિક પરિપક્વતા સ્વાભાવિક રીતે સ્પષ્ટ થાય છે.
+</p>
+
+<h2>Synthesis Framework ના મૌલિક યોગદાનનો સારાંશ</h2>
+
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> આવર્તી Core–Periphery સિદ્ધાંતને ખગોળભૌતિકીય માળખાના ભૌતિક નિયમ તરીકે સ્થાપિત કરે છે, જ્યાં ઉચ્ચ-ક્રમ કોર નિમ્ન-ક્રમ તંત્રોને સંગઠિત અને સંધારિત કરે છે અને નિમ્ન-ક્રમ તંત્રો પોતાના કોર વિકસાવે છે.
+</p>
+
+<p>
+તે ચાર પરીક્ષણક્ષમ ભવિષ્યવાણીઓ આપે છે—આંતરિક Galactic-Core પરિભ્રમણ, આસપાસના તારાઓ સાથે core–periphery કોણીય-વેગમાન યુગ્મન, \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) પર Galactic Electroweak કોર, તથા \(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) અને \(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) પર GUT અને Master-Symmetry અવસ્થાઓ ધરાવતો Cosmic Master-Symmetry કોર.
+</p>
+
+<p>
+Supermassive black hole ના સ્થાને \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) પર સક્રિય, પ્રબળ રીતે અરેખીય Electroweak Galactic Core રાખવાથી તીવ્ર gravity, ઊર્જાવાન પ્રવૃત્તિ, relativistic plasma બહિર્પ્રવાહ અને jets ની સમજૂતી મળે છે તથા આકાશગંગીય માળખું સંગઠિત થાય છે.
+</p>
+
+<p>
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) અને \(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) પર GUT અને Master-Symmetry અવસ્થા-ક્ષેત્રો સાથે Cosmic Core ને સ્થાયી Master-Symmetry માળખા તરીકે સ્થાપિત કરવાથી આવર્તી પદાનુક્રમ બ્રહ્માંડીય સ્તર સુધી વિસ્તરે છે અને Electroweak કોર, વિભેદિત દ્રવ્ય તથા પરિઘીય તંત્રોના ક્રમિક સંગઠનને આધાર મળે છે.
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce una struttura ricorsiva
+core–periphery in cui ogni sistema fisico è simultaneamente un
+intero rispetto ai propri costituenti interni e una parte rispetto a una
+struttura di ordine superiore—estendendosi dalla Terra nel Sistema Solare, dal
+Sistema Solare nella Galassia e dalla Galassia nell'Universo in un
+principio fisico per cui i nuclei di ordine superiore organizzano e sostengono
+i sistemi di ordine inferiore, con il Volume XVI che espone la struttura ricorsiva dei
+Nuclei Galattici e Cosmici e dei loro regimi di substrato Electroweak e Master-Symmetry.
+</p>
+
+<h2>Il Principio Core–Periphery</h2>
+
+<p>
+Piuttosto che un semplice contenimento spaziale, la relazione tra un
+nucleo di ordine superiore e il suo sistema di ordine inferiore forma una legge strutturale ricorsiva:
+\[
+\text{Higher-Order Core}
+\rightarrow
+\text{Lower-Order System}
+\rightarrow
+\text{Lower-Order Core}
+\rightarrow
+\text{Next Lower-Order System},
+\]
+</p>
+
+<p>
+generando la gerarchia annidata:
+\[
+\text{Cosmic Core}
+\rightarrow
+\text{Galactic Core}
+\rightarrow
+\text{Stellar Core}
+\rightarrow
+\text{Planetary System}
+\rightarrow
+\text{Life}.
+\]
+</p>
+
+<p>
+Ogni livello agisce sia come intero organizzatore sia come parte incorporata,
+stabilendo la Legge Core–Periphery:
+</p>
+
+<p>
+<strong>
+Ogni sistema fisico è dinamicamente legato al livello strutturale più ampio
+che lo contiene, e la sua descrizione fisica completa include questa
+relazione di sostegno.
+</strong>
+</p>
+
+<h2>Sostituzione del Buco Nero Supermassiccio con il Nucleo Galattico come Concentrazione Energetica di Substrato</h2>
+
+<p>
+Sostituendo la visione del centro galattico basata sul buco nero supermassiccio, il
+framework identifica il <strong>Galactic Core</strong> come una concentrazione estrema
+di substrato energetico—uno stato di substrato Electroweak ad alto-\(P/K\), fortemente non lineare,
+la cui energia concentrata genera gravità estrema e organizza la galassia circostante.
+</p>
+
+<p>
+Questo regime è definito dal rapporto critico di substrato:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6,
+}
+\]
+</p>
+
+<p>
+dove il substrato entra nel regime Electroweak ad alta simmetria e forma un
+nucleo energetico attivo anziché un pozzo passivo di materia:
+\[
+\text{High }P/K
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Extreme Nonlinearity}
+\rightarrow
+\text{Energetic Galactic Core}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+Di conseguenza, la gravità estrema riflette l'energia concentrata del substrato, mentre
+radiazione, deflussi, getti relativistici e organizzazione galattica derivano
+da questo stato energetico attivo e non lineare.
+</p>
+
+<p>
+Ciò separa due vie distinte verso la gravità estrema:
+\[
+\text{High }P/K
+\rightarrow
+\text{Energy Concentration}
+\rightarrow
+\text{Extreme Gravity},
+\]
+</p>
+
+<p>
+e
+\[
+\text{Low }P/K
+\rightarrow
+\text{Mass Concentration}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+In quanto concentrazione energetica di substrato ad alto-\(P/K\) anziché
+singolarità gravitazionale collassata o pozzo passivo di massa, il Galactic Core
+costituisce il nucleo attivo di sostegno della galassia.
+</p>
+
+<h2>Il Nucleo Cosmico come Nucleo Master-Symmetry</h2>
+
+<p>
+Estendendo il Principio ricorsivo Core–Periphery al massimo livello cosmico,
+il framework identifica il <strong>Cosmic Core</strong> come un
+dominio di simmetria persistente di ordine superiore in cui le strutture Master-Symmetry e
+Grand-Unification restano permanentemente presenti alle rispettive
+profondità anziché essere esistite solo in un'epoca primordiale.
+</p>
+
+<p>
+Questi due regimi di ordine superiore sono fissati quantitativamente da:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14}
+}
+\]
+</p>
+
+<p>
+e
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18},
+}
+\]
+</p>
+
+<p>
+organizzando la struttura lungo la sequenza:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Structure}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Peripheral Structure}.
+\]
+</p>
+
+<p>
+Il Cosmic Core funge così da nucleo di sostegno di ordine superiore con i
+Galactic Electroweak Cores come realizzazioni di ordine inferiore—simmetrie superiori
+che persistono nei nuclei più profondi mentre gli stati differenziati si dispongono verso l'esterno,
+verso la periferia.
+</p>
+
+<p>
+La gerarchia ricorsiva completa assume la forma:
+\[
+\boxed{
+\begin{aligned}
+&\text{Cosmic Master Symmetry Core}\\
+&\rightarrow\text{Cosmic GUT Structure}\\
+&\rightarrow\text{Galactic Electroweak Cores}\\
+&\rightarrow\text{Stellar Energetic Cores}\\
+&\rightarrow\text{Planetary Systems}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+Ciò sostituisce un quadro puramente cronologico della rottura di simmetria con un
+quadro strutturale ricorsivo in cui i nuclei più profondi preservano una simmetria di ordine superiore
+mentre le periferie esterne si differenziano progressivamente.
+</p>
+
+<h2>Forma Matematica della Struttura Ricorsiva</h2>
+
+<p>
+Per il livello gerarchico \(n\) con stato strutturale \(\mathcal S_n\), la
+relazione ricorsiva accoppia ciascun livello ai livelli che lo racchiudono e a quelli contenuti:
+\[
+\boxed{
+\mathcal S_n
+=
+F_n
+\left(
+\mathcal S_{n+1},
+\mathcal S_n,
+\mathcal S_{n-1}
+\right),
+}
+\]
+</p>
+
+<p>
+con trasduzione di scala tra livelli adiacenti data da:
+\[
+\mathcal S_{n-1}
+=
+\mathcal T_{n\leftarrow n-1}
+\left(
+\mathcal S_n
+\right),
+\]
+</p>
+
+<p>
+dove \(\mathcal T\) indica la trasduzione di substrato e le variabili fondamentali
+del substrato restano \(K\) e \(P\) tramite:
+\[
+\boxed{
+R=\frac{P}{K},
+}
+\]
+</p>
+
+<p>
+ancorando la gerarchia astrofisica direttamente alla dinamica del substrato anziché
+a un modello fenomenologico ad hoc.
+</p>
+
+<h2>Previsioni del Synthesis Framework riguardo alla Struttura Core–Periphery</h2>
+
+<p>
+Questa formulazione produce quattro distinte previsioni osservazionali attraverso i
+livelli gerarchici:
+</p>
+
+<p>
+<strong>Previsione I — Rotazione Intrinseca del Nucleo Galattico:</strong> Il
+Galactic Core possiede una rotazione assiale intrinseca.
+</p>
+
+<p>
+<strong>Previsione II — Accoppiamento del Momento Angolare Core–Periphery:</strong>
+La rotazione del Galactic Core contribuisce a organizzare la distribuzione del momento angolare dei
+sistemi stellari circostanti.
+</p>
+
+<p>
+<strong>Previsione III — Nucleo Galattico Electroweak:</strong> Il Galactic
+Core occupa il regime critico di substrato Electroweak:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6.
+\]
+</p>
+
+<p>
+<strong>Previsione IV — Nucleo Cosmico Master-Symmetry:</strong> Il Cosmic
+Core ospita gli stati gerarchici Master-Symmetry e GUT definiti da:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14},
+\qquad
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18}.
+\]
+</p>
+
+<p>
+Insieme, queste verificano il principio ricorsivo dalla rotazione del Galactic Core e dalla
+periferia stellare fino al Cosmic Core.
+</p>
+
+<h2>Chiusura Matematica della Previsione sul Nucleo Galattico</h2>
+
+<p>
+Identificare il Galactic Core come una concentrazione energetica di substrato Electroweak
+si chiude direttamente all'interno della teoria di campo covariante unificata del substrato: il rapporto \(R=P/K\) fissa il regime locale—con
+\(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) che segnala il nucleo Electroweak non lineare ad alta simmetria—mentre il Synthesis Tensor \(\Sigma_{\mu\nu}\)
+si chiude sulla geometria dello spaziotempo tramite \(\Sigma_{\mu\nu}=G_{\mu\nu}\). Così gli
+stessi campi \(K\) e \(P\) governano sia la risposta di rigidità a bassa accelerazione
+\(a_K=\sqrt{a_Na_0}\) nella periferia galattica sia il nucleo energetico attivo a \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\), unendo
+nucleo e periferia in un'unica chiusura teorico-campistica.
+</p>
+
+<h2>Risoluzione di Anomalie Osservative tramite la Previsione sul Nucleo Galattico</h2>
+
+<p>
+<strong>Galactic Core — Electroweak Symmetry:</strong> Prevedere un nucleo critico di substrato Electroweak a \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+risolve la presenza simultanea di gravità centrale estrema,
+attività di plasma relativistico, deflussi energetici e produzione di getti come
+funzioni native di un nesso di campo Electroweak non lineare ad alta energia anziché
+materia in caduta in un pozzo passivo costituito da un buco nero supermassiccio.
+</p>
+
+<p>
+Il Galactic Core funge così da un'unica sorgente fisica per (1) il
+campo gravitazionale estremo che organizza la galassia e (2) la generazione continua di energia,
+accelerazione del plasma, deflussi e getti—sostituendo sia un
+pozzo passivo di buco nero supermassiccio sia un alone separato di materia oscura per la
+struttura galattica.
+</p>
+
+<h2>Risoluzione di Anomalie Osservative tramite la Previsione sul Nucleo Cosmico</h2>
+
+<p>
+<strong>Cosmic Core — Master Symmetry:</strong> Un Cosmic Core persistente a Master-Symmetry
+risolve l'inaspettata comparsa precoce di galassie massicce e strutturate
+fornendo una sorgente durevole ad alta simmetria lungo:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Organized Peripheral Structure},
+\]
+</p>
+
+<p>
+consentendo un'organizzazione strutturale top-down accanto all'assemblaggio bottom-up, così che
+la maturità precoce segua naturalmente dalla simmetria persistente di ordine superiore nel
+Cosmic Core.
+</p>
+
+<h2>Sintesi del Contributo Originale del Synthesis Framework</h2>
+
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce il Principio ricorsivo
+Core–Periphery come legge fisica della struttura astrofisica,
+in cui i nuclei di ordine superiore organizzano e sostengono i sistemi di ordine inferiore mentre
+i sistemi di ordine inferiore sviluppano i propri nuclei.
+</p>
+
+<p>
+Produce quattro previsioni verificabili—rotazione intrinseca del Galactic Core,
+accoppiamento del momento angolare core–periphery con le stelle circostanti, un Galactic
+Electroweak Core a \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) e un Cosmic
+Master-Symmetry Core con stati GUT e Master-Symmetry a
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) e
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\).
+</p>
+
+<p>
+Sostituire il buco nero supermassiccio con un Galactic Core Electroweak attivo e fortemente non lineare
+a \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+spiega gravità estrema, attività energetica, deflussi di plasma relativistico
+e getti organizzando al contempo la struttura galattica.
+</p>
+
+<p>
+Stabilire il Cosmic Core come struttura persistente Master-Symmetry
+con regimi GUT e Master-Symmetry a
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) e
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) estende la
+gerarchia ricorsiva al livello cosmico e fonda la successiva
+organizzazione dei nuclei Electroweak, della materia differenziata e dei sistemi
+periferici.
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Synthesis Framework</strong> establece una estructura recursiva
+core–periphery en la que cada sistema físico es simultáneamente un
+todo respecto a sus constituyentes internos y una parte respecto a una
+estructura de orden superior—extendiéndose desde la Tierra dentro del Sistema Solar, el
+Sistema Solar dentro de la Galaxia y la Galaxia dentro del Universo en un
+principio físico mediante el cual los núcleos de orden superior organizan y sostienen
+los sistemas de orden inferior, con el Volumen XVI exponiendo la estructura recursiva de los
+Núcleos Galácticos y Cósmicos y sus regímenes de sustrato Electroweak y Master-Symmetry.
+</p>
+
+<h2>El Principio Core–Periphery</h2>
+
+<p>
+Más que una mera contención espacial, la relación entre un núcleo de orden
+superior y su sistema de orden inferior forma una ley estructural recursiva:
+\[
+\text{Higher-Order Core}
+\rightarrow
+\text{Lower-Order System}
+\rightarrow
+\text{Lower-Order Core}
+\rightarrow
+\text{Next Lower-Order System},
+\]
+</p>
+
+<p>
+generando la jerarquía anidada:
+\[
+\text{Cosmic Core}
+\rightarrow
+\text{Galactic Core}
+\rightarrow
+\text{Stellar Core}
+\rightarrow
+\text{Planetary System}
+\rightarrow
+\text{Life}.
+\]
+</p>
+
+<p>
+Cada nivel actúa tanto como un todo organizador como una parte integrada,
+estableciendo la Ley Core–Periphery:
+</p>
+
+<p>
+<strong>
+Todo sistema físico está relacionado dinámicamente con el nivel estructural mayor
+que lo contiene, y su descripción física completa incluye esta
+relación sustentadora.
+</strong>
+</p>
+
+<h2>Reemplazo del Agujero Negro Supermasivo por el Núcleo Galáctico como Concentración Energética de Sustrato</h2>
+
+<p>
+Reemplazando la visión del centro galáctico basada en el agujero negro supermasivo, el
+framework identifica el <strong>Galactic Core</strong> como una concentración extrema
+de sustrato energético—un estado de sustrato Electroweak de alto-\(P/K\), fuertemente no lineal,
+cuya energía concentrada genera gravedad extrema y organiza la galaxia circundante.
+</p>
+
+<p>
+Este régimen está definido por la razón crítica de sustrato:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6,
+}
+\]
+</p>
+
+<p>
+donde el sustrato entra en el régimen Electroweak de alta simetría y forma un
+núcleo energético activo en lugar de un sumidero pasivo de materia:
+\[
+\text{High }P/K
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Extreme Nonlinearity}
+\rightarrow
+\text{Energetic Galactic Core}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+En consecuencia, la gravedad extrema refleja energía concentrada del sustrato, mientras que
+la radiación, los flujos de salida, los chorros relativistas y la organización galáctica provienen
+de este estado energético activo y no lineal.
+</p>
+
+<p>
+Esto separa dos rutas distintas hacia la gravedad extrema:
+\[
+\text{High }P/K
+\rightarrow
+\text{Energy Concentration}
+\rightarrow
+\text{Extreme Gravity},
+\]
+</p>
+
+<p>
+y
+\[
+\text{Low }P/K
+\rightarrow
+\text{Mass Concentration}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+Como concentración energética de sustrato de alto-\(P/K\) en lugar de una
+singularidad gravitacional colapsada o un sumidero pasivo de masa, el Galactic Core
+forma el núcleo sustentador activo de la galaxia.
+</p>
+
+<h2>El Núcleo Cósmico como Núcleo Master-Symmetry</h2>
+
+<p>
+Extendiendo el Principio recursivo Core–Periphery al nivel cósmico más alto,
+el framework identifica el <strong>Cosmic Core</strong> como un
+dominio persistente de simetría de orden superior donde las estructuras Master-Symmetry y
+Grand-Unification permanecen presentes de forma continua en sus respectivas
+profundidades en lugar de haber existido solo en una época temprana.
+</p>
+
+<p>
+Estos dos regímenes de orden superior quedan fijados cuantitativamente por:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14}
+}
+\]
+</p>
+
+<p>
+y
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18},
+}
+\]
+</p>
+
+<p>
+organizando la estructura a lo largo de la secuencia:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Structure}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Peripheral Structure}.
+\]
+</p>
+
+<p>
+El Cosmic Core actúa así como el núcleo sustentador de orden superior con los
+Galactic Electroweak Cores como realizaciones de orden inferior—simetrías superiores
+que persisten en los núcleos más profundos mientras los estados diferenciados se asientan hacia afuera,
+hacia la periferia.
+</p>
+
+<p>
+La jerarquía recursiva completa adopta la forma:
+\[
+\boxed{
+\begin{aligned}
+&\text{Cosmic Master Symmetry Core}\\
+&\rightarrow\text{Cosmic GUT Structure}\\
+&\rightarrow\text{Galactic Electroweak Cores}\\
+&\rightarrow\text{Stellar Energetic Cores}\\
+&\rightarrow\text{Planetary Systems}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+Esto reemplaza una imagen puramente cronológica de la ruptura de simetría por una
+estructural recursiva en la que los núcleos más profundos preservan la simetría de orden superior
+mientras las periferias exteriores se diferencian progresivamente.
+</p>
+
+<h2>Forma Matemática de la Estructura Recursiva</h2>
+
+<p>
+Para el nivel jerárquico \(n\) con estado estructural \(\mathcal S_n\), la
+relación recursiva acopla cada nivel con sus niveles envolventes y contenidos:
+\[
+\boxed{
+\mathcal S_n
+=
+F_n
+\left(
+\mathcal S_{n+1},
+\mathcal S_n,
+\mathcal S_{n-1}
+\right),
+}
+\]
+</p>
+
+<p>
+con transducción de escala a escala entre niveles adyacentes dada por:
+\[
+\mathcal S_{n-1}
+=
+\mathcal T_{n\leftarrow n-1}
+\left(
+\mathcal S_n
+\right),
+\]
+</p>
+
+<p>
+donde \(\mathcal T\) denota la transducción de sustrato y las variables fundamentales
+del sustrato siguen siendo \(K\) y \(P\) mediante:
+\[
+\boxed{
+R=\frac{P}{K},
+}
+\]
+</p>
+
+<p>
+anclando la jerarquía astrofísica directamente en la dinámica del sustrato en lugar de
+en un modelo fenomenológico ad hoc.
+</p>
+
+<h2>Predicciones del Synthesis Framework respecto a la Estructura Core–Periphery</h2>
+
+<p>
+Esta formulación arroja cuatro predicciones observacionales distintas a través de los
+niveles jerárquicos:
+</p>
+
+<p>
+<strong>Predicción I — Rotación Intrínseca del Núcleo Galáctico:</strong> El
+Galactic Core posee una rotación axial intrínseca.
+</p>
+
+<p>
+<strong>Predicción II — Acoplamiento de Momento Angular Core–Periphery:</strong>
+La rotación del Galactic Core ayuda a organizar la distribución del momento angular de los
+sistemas estelares circundantes.
+</p>
+
+<p>
+<strong>Predicción III — Núcleo Galáctico Electroweak:</strong> El Galactic
+Core ocupa el régimen crítico de sustrato Electroweak:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6.
+\]
+</p>
+
+<p>
+<strong>Predicción IV — Núcleo Cósmico Master-Symmetry:</strong> El Cosmic
+Core alberga los estados jerárquicos Master-Symmetry y GUT definidos por:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14},
+\qquad
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18}.
+\]
+</p>
+
+<p>
+En conjunto, estas ponen a prueba el principio recursivo desde la rotación del Galactic Core y la
+periferia estelar hasta el Cosmic Core.
+</p>
+
+<h2>Clausura Matemática de la Predicción del Núcleo Galáctico</h2>
+
+<p>
+Identificar el Galactic Core como una concentración energética de sustrato Electroweak
+se cierra directamente dentro de la teoría de campo covariante unificada del sustrato: la razón \(R=P/K\) fija el régimen local—con
+\(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) marcando el núcleo Electroweak no lineal de alta simetría—mientras el Synthesis Tensor \(\Sigma_{\mu\nu}\)
+se cierra sobre la geometría del espaciotiempo mediante \(\Sigma_{\mu\nu}=G_{\mu\nu}\). Así, los
+mismos campos \(K\) y \(P\) gobiernan tanto la respuesta de rigidez a baja aceleración
+\(a_K=\sqrt{a_Na_0}\) en la periferia galáctica como el núcleo energético activo en \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\), uniendo
+núcleo y periferia dentro de una clausura teórico-campística.
+</p>
+
+<h2>Resolución de Anomalías Observacionales mediante la Predicción del Núcleo Galáctico</h2>
+
+<p>
+<strong>Galactic Core — Electroweak Symmetry:</strong> Predecir un núcleo crítico de sustrato Electroweak en \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+resuelve la presencia simultánea de gravedad central extrema,
+actividad de plasma relativista, flujos energéticos y producción de chorros como
+funciones nativas de un nexo de campo Electroweak no lineal de alta energía en lugar de
+materia cayendo hacia un sumidero pasivo de agujero negro supermasivo.
+</p>
+
+<p>
+El Galactic Core sirve así como una única fuente física para (1) el
+campo gravitacional extremo que organiza la galaxia y (2) la generación continua de energía,
+aceleración de plasma, flujos y chorros—reemplazando tanto un
+sumidero pasivo de agujero negro supermasivo como un halo separado de materia oscura para la
+estructura galáctica.
+</p>
+
+<h2>Resolución de Anomalías Observacionales mediante la Predicción del Núcleo Cósmico</h2>
+
+<p>
+<strong>Cosmic Core — Master Symmetry:</strong> Un Cosmic Core persistente a Master-Symmetry
+resuelve la inesperada aparición temprana de galaxias masivas y estructuradas
+aportando una fuente duradera de alta simetría a lo largo de:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Organized Peripheral Structure},
+\]
+</p>
+
+<p>
+permitiendo una organización estructural de arriba hacia abajo junto con el ensamblaje de abajo hacia arriba, de modo que
+la madurez temprana siga de forma natural a la simetría persistente de orden superior en el
+Cosmic Core.
+</p>
+
+<h2>Resumen de la Contribución Original del Synthesis Framework</h2>
+
+<p>
+El <strong>Synthesis Framework</strong> establece el Principio recursivo
+Core–Periphery como una ley física de la estructura astrofísica,
+donde los núcleos de orden superior organizan y sostienen los sistemas de orden inferior mientras
+los sistemas de orden inferior desarrollan sus propios núcleos.
+</p>
+
+<p>
+Arroja cuatro predicciones comprobables—rotación intrínseca del Galactic Core,
+acoplamiento de momento angular core–periphery con las estrellas circundantes, un Galactic
+Electroweak Core en \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) y un Cosmic
+Master-Symmetry Core con estados GUT y Master-Symmetry en
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) y
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\).
+</p>
+
+<p>
+Reemplazar el agujero negro supermasivo por un Galactic Core Electroweak activo y fuertemente no lineal
+en \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+explica la gravedad extrema, la actividad energética, los flujos de plasma relativista
+y los chorros mientras organiza la estructura galáctica.
+</p>
+
+<p>
+Establecer el Cosmic Core como una estructura persistente Master-Symmetry
+con regímenes GUT y Master-Symmetry en
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) y
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) extiende la
+jerarquía recursiva al nivel cósmico y fundamenta la organización sucesiva
+de los núcleos Electroweak, la materia diferenciada y los sistemas
+periféricos.
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Synthesis Framework</strong> etabliert eine rekursive
+Core–Periphery-Struktur, in der jedes physikalische System gleichzeitig ein
+Ganzes relativ zu seinen inneren Bestandteilen und ein Teil relativ zu einer
+übergeordneten Struktur ist—von der Erde im Sonnensystem, dem
+Sonnensystem in der Galaxie und der Galaxie im Universum hin zu einem
+physikalischen Prinzip, durch das übergeordnete Kerne untergeordnete Systeme organisieren und tragen,
+wobei Band XVI die rekursive Struktur galaktischer und kosmischer Kerne sowie ihrer
+Electroweak- und Master-Symmetry-Substratregime darlegt.
+</p>
+
+<h2>Das Core–Periphery-Prinzip</h2>
+
+<p>
+Mehr als bloße räumliche Einschließung bildet die Beziehung zwischen einem übergeordneten
+Kern und seinem untergeordneten System ein rekursives Strukturgesetz:
+\[
+\text{Higher-Order Core}
+\rightarrow
+\text{Lower-Order System}
+\rightarrow
+\text{Lower-Order Core}
+\rightarrow
+\text{Next Lower-Order System},
+\]
+</p>
+
+<p>
+und erzeugt die verschachtelte Hierarchie:
+\[
+\text{Cosmic Core}
+\rightarrow
+\text{Galactic Core}
+\rightarrow
+\text{Stellar Core}
+\rightarrow
+\text{Planetary System}
+\rightarrow
+\text{Life}.
+\]
+</p>
+
+<p>
+Jede Ebene wirkt sowohl als organisierendes Ganzes als auch als eingebetteter Teil
+und begründet das Core–Periphery-Gesetz:
+</p>
+
+<p>
+<strong>
+Jedes physikalische System steht in dynamischer Beziehung zu der größeren Strukturebene,
+die es enthält, und seine vollständige physikalische Beschreibung umfasst diese
+tragende Beziehung.
+</strong>
+</p>
+
+<h2>Ersetzung des supermassereichen Schwarzen Lochs durch den Galaktischen Kern als energetische Substratkonzentration</h2>
+
+<p>
+Anstelle der Sichtweise des galaktischen Zentrums als supermassereiches Schwarzes Loch
+identifiziert das Framework den <strong>Galactic Core</strong> als extreme
+energetische Substratkonzentration—einen Electroweak-Substratzustand mit hohem \(P/K\) und starker Nichtlinearität,
+dessen konzentrierte Energie extreme Gravitation erzeugt und die umgebende Galaxie organisiert.
+</p>
+
+<p>
+Dieses Regime ist durch das kritische Substratverhältnis definiert:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6,
+}
+\]
+</p>
+
+<p>
+wobei das Substrat in das hochsymmetrische Electroweak-Regime eintritt und einen
+aktiven energetischen Kern statt einer passiven Materiesenke bildet:
+\[
+\text{High }P/K
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Extreme Nonlinearity}
+\rightarrow
+\text{Energetic Galactic Core}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+Dementsprechend spiegelt extreme Gravitation konzentrierte Substratenergie wider, während
+Strahlung, Ausflüsse, relativistische Jets und galaktische Organisation
+aus diesem aktiven, nichtlinearen Energiezustand hervorgehen.
+</p>
+
+<p>
+Dies trennt zwei verschiedene Wege zu extremer Gravitation:
+\[
+\text{High }P/K
+\rightarrow
+\text{Energy Concentration}
+\rightarrow
+\text{Extreme Gravity},
+\]
+</p>
+
+<p>
+und
+\[
+\text{Low }P/K
+\rightarrow
+\text{Mass Concentration}
+\rightarrow
+\text{Extreme Gravity}.
+\]
+</p>
+
+<p>
+Als energetische Substratkonzentration mit hohem \(P/K\) statt einer
+kollabierten gravitativen Singularität oder passiven Massensenke bildet der Galactic Core
+den aktiven tragenden Kern der Galaxie.
+</p>
+
+<h2>Der Kosmische Kern als Master-Symmetry-Kern</h2>
+
+<p>
+Durch Erweiterung des rekursiven Core–Periphery-Prinzips auf die höchste kosmische
+Ebene identifiziert das Framework den <strong>Cosmic Core</strong> als
+beständigen Symmetriebereich höherer Ordnung, in dem Master-Symmetry- und
+Grand-Unification-Strukturen in ihren jeweiligen Tiefen dauerhaft präsent bleiben,
+statt nur in einer frühen Epoche existiert zu haben.
+</p>
+
+<p>
+Diese beiden Regime höherer Ordnung sind quantitativ festgelegt durch:
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14}
+}
+\]
+</p>
+
+<p>
+und
+\[
+\boxed{
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18},
+}
+\]
+</p>
+
+<p>
+und ordnen die Struktur entlang der Sequenz:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Structure}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Peripheral Structure}.
+\]
+</p>
+
+<p>
+Der Cosmic Core dient damit als übergeordneter tragender Kern mit den
+Galactic Electroweak Cores als Realisierungen niedrigerer Ordnung—höhere Symmetrien
+bleiben in tieferen Kernen erhalten, während sich differenzierte Zustände nach außen
+zur Peripherie hin ausbilden.
+</p>
+
+<p>
+Die vollständige rekursive Hierarchie nimmt die Form an:
+\[
+\boxed{
+\begin{aligned}
+&\text{Cosmic Master Symmetry Core}\\
+&\rightarrow\text{Cosmic GUT Structure}\\
+&\rightarrow\text{Galactic Electroweak Cores}\\
+&\rightarrow\text{Stellar Energetic Cores}\\
+&\rightarrow\text{Planetary Systems}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+Dies ersetzt ein rein chronologisches Bild der Symmetriebrechung durch ein
+rekursives Strukturbild, in dem tiefere Kerne Symmetrie höherer Ordnung bewahren,
+während sich äußere Peripherien fortschreitend differenzieren.
+</p>
+
+<h2>Mathematische Form der rekursiven Struktur</h2>
+
+<p>
+Für die hierarchische Ebene \(n\) mit dem Strukturzustand \(\mathcal S_n\) koppelt die
+rekursive Beziehung jede Ebene an ihre umschließenden und enthaltenen Ebenen:
+\[
+\boxed{
+\mathcal S_n
+=
+F_n
+\left(
+\mathcal S_{n+1},
+\mathcal S_n,
+\mathcal S_{n-1}
+\right),
+}
+\]
+</p>
+
+<p>
+wobei die Transduktion von Skala zu Skala zwischen benachbarten Ebenen gegeben ist durch:
+\[
+\mathcal S_{n-1}
+=
+\mathcal T_{n\leftarrow n-1}
+\left(
+\mathcal S_n
+\right),
+\]
+</p>
+
+<p>
+wobei \(\mathcal T\) die Substrattransduktion bezeichnet und die fundamentalen
+Substratvariablen \(K\) und \(P\) über
+\[
+\boxed{
+R=\frac{P}{K},
+}
+\]
+</p>
+
+<p>
+erhalten bleiben und die astrophysikalische Hierarchie direkt in der Substratdynamik verankern,
+anstatt in einem Ad-hoc-Phänomenologiemodell.
+</p>
+
+<h2>Vorhersagen des Synthesis Framework zur Core–Periphery-Struktur</h2>
+
+<p>
+Diese Formulierung liefert vier distinkte Beobachtungsvorhersagen über die
+hierarchischen Ebenen hinweg:
+</p>
+
+<p>
+<strong>Vorhersage I — Intrinsische Rotation des Galaktischen Kerns:</strong> Der
+Galactic Core besitzt eine intrinsische axiale Rotation.
+</p>
+
+<p>
+<strong>Vorhersage II — Core–Periphery-Drehimpulskopplung:</strong>
+Die Rotation des Galactic Core trägt dazu bei, die Drehimpulsverteilung der
+umgebenden Sternsysteme zu organisieren.
+</p>
+
+<p>
+<strong>Vorhersage III — Galaktischer Electroweak-Kern:</strong> Der Galactic
+Core besetzt das kritische Electroweak-Substratregime:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{EW}}\approx1.6.
+\]
+</p>
+
+<p>
+<strong>Vorhersage IV — Kosmischer Master-Symmetry-Kern:</strong> Der Cosmic
+Core beherbergt die hierarchischen Master-Symmetry- und GUT-Zustände, definiert durch:
+\[
+\left(\frac{P}{K}\right)_{\mathrm{GUT}}
+\approx1.45\times10^{14},
+\qquad
+\left(\frac{P}{K}\right)_{\mathrm{MS}}
+\approx1.47\times10^{18}.
+\]
+</p>
+
+<p>
+Zusammen prüfen diese das rekursive Prinzip von der Rotation des Galactic Core und der
+stellaren Peripherie bis hin zum Cosmic Core.
+</p>
+
+<h2>Mathematischer Abschluss der Vorhersage zum Galaktischen Kern</h2>
+
+<p>
+Die Identifikation des Galactic Core als energetische Electroweak-Substratkonzentration
+schließt direkt innerhalb der vereinheitlichten kovarianten Substratfeldtheorie: Das Verhältnis \(R=P/K\) legt das lokale Regime fest—wobei
+\(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) den hochsymmetrischen, nichtlinearen Electroweak-Kern markiert—während der Synthesis Tensor \(\Sigma_{\mu\nu}\)
+über \(\Sigma_{\mu\nu}=G_{\mu\nu}\) auf die Raumzeitgeometrie schließt. So steuern dieselben
+Felder \(K\) und \(P\) sowohl die Steifigkeitsantwort bei niedriger Beschleunigung
+\(a_K=\sqrt{a_Na_0}\) in der galaktischen Peripherie als auch den aktiven energetischen Kern bei \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) und vereinen
+Kern und Peripherie in einem feldtheoretischen Abschluss.
+</p>
+
+<h2>Auflösung von Beobachtungsanomalien durch die Vorhersage zum Galaktischen Kern</h2>
+
+<p>
+<strong>Galactic Core — Electroweak Symmetry:</strong> Die Vorhersage eines kritischen
+Electroweak-Substratkerns bei \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+löst das gleichzeitige Auftreten extremer zentraler Gravitation,
+relativistischer Plasmaaktivität, energetischer Ausflüsse und Jet-Erzeugung als
+native Funktionen eines hochenergetischen, nichtlinearen Electroweak-Feldnexus statt
+einfallender Materie in eine passive Senke eines supermassereichen Schwarzen Lochs.
+</p>
+
+<p>
+Der Galactic Core dient damit als einzige physikalische Quelle für (1) das
+extreme Gravitationsfeld, das die Galaxie organisiert, und (2) kontinuierliche Energieerzeugung,
+Plasmabeschleunigung, Ausflüsse und Jets—und ersetzt sowohl eine
+passive Senke eines supermassereichen Schwarzen Lochs als auch einen separaten Dunkle-Materie-Halo für die
+galaktische Struktur.
+</p>
+
+<h2>Auflösung von Beobachtungsanomalien durch die Vorhersage zum Kosmischen Kern</h2>
+
+<p>
+<strong>Cosmic Core — Master Symmetry:</strong> Ein beständiger Master-Symmetry-Cosmic-Core
+löst das unerwartet frühe Auftreten massereicher, strukturierter
+Galaxien, indem er eine dauerhafte Quelle hoher Symmetrie bereitstellt entlang:
+\[
+\text{Master Symmetry}
+\rightarrow
+\text{GUT Structure}
+\rightarrow
+\text{Electroweak Symmetry}
+\rightarrow
+\text{Differentiated Matter}
+\rightarrow
+\text{Organized Peripheral Structure},
+\]
+</p>
+
+<p>
+und ermöglicht eine Top-down-Strukturorganisation neben dem Bottom-up-Aufbau, sodass
+frühe Reife natürlich aus der beständigen Symmetrie höherer Ordnung im
+Cosmic Core folgt.
+</p>
+
+<h2>Zusammenfassung des Originalbeitrags des Synthesis Framework</h2>
+
+<p>
+Das <strong>Synthesis Framework</strong> etabliert das rekursive
+Core–Periphery-Prinzip als physikalisches Gesetz der astrophysikalischen Struktur,
+in dem übergeordnete Kerne untergeordnete Systeme organisieren und tragen, während
+untergeordnete Systeme eigene Kerne entwickeln.
+</p>
+
+<p>
+Es liefert vier prüfbare Vorhersagen—intrinsische Rotation des Galactic Core,
+Core–Periphery-Drehimpulskopplung mit umgebenden Sternen, einen Galactic
+Electroweak Core bei \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\) und einen Cosmic
+Master-Symmetry Core mit GUT- und Master-Symmetry-Zuständen bei
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) und
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\).
+</p>
+
+<p>
+Die Ersetzung des supermassereichen Schwarzen Lochs durch einen aktiven, stark nichtlinearen
+Electroweak-Galactic-Core bei \(\left(P/K\right)_{\mathrm{EW}}\approx1.6\)
+erklärt extreme Gravitation, energetische Aktivität, relativistische Plasmaausflüsse
+und Jets und organisiert zugleich die galaktische Struktur.
+</p>
+
+<p>
+Die Etablierung des Cosmic Core als beständige Master-Symmetry-Struktur
+mit GUT- und Master-Symmetry-Regimen bei
+\(\left(P/K\right)_{\mathrm{GUT}}\approx1.45\times10^{14}\) und
+\(\left(P/K\right)_{\mathrm{MS}}\approx1.47\times10^{18}\) erweitert die
+rekursive Hierarchie auf die kosmische Ebene und begründet die aufeinanderfolgende
+Organisation von Electroweak-Kernen, differenzierter Materie und peripheren
+Systemen.
+</p>
+</div>
 
 </main>
 
@@ -705,6 +2295,32 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 © 2026 Mohan Vaishnav. All rights reserved. The original content of the Treatise on Substrate Physics and of this website, including graphics, diagrams, and visualizations, may not be reproduced, republished, or redistributed without prior written permission of the copyright holder, except as permitted by applicable law.
 </p>
 </footer>
+
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "Framework's Original Contribution:<br>Recursive Core–Periphery Structure of Cosmic Reality" },
+hi: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>कॉस्मिक रियलिटी का रिकर्सिव कोर–पेरिफेरी स्ट्रक्चर" },
+gu: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>કોસ્મિક રિયાલિટીનું રિકર્સિવ કોર–પેરિફેરી સ્ટ્રક્ચર" },
+it: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "Contributo Originale del Framework:<br>Struttura Ricorsiva Core–Periphery della Realtà Cosmica" },
+es: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "Contribución Original del Framework:<br>Estructura Recursiva Core–Periphery de la Realidad Cósmica" },
+de: { title: 'Contribution - Astrophysical Contribution - Core-Periphery Structure | ISFP', heading: "Originalbeitrag des Frameworks:<br>Rekursive Core–Periphery-Struktur der kosmischen Realität" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
 
 </body>
 </html>

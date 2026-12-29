@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>The Unified Resolution of Four Fundamental Problems of Physical Reality</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>The Unified Resolution of Four Fundamental Problems of Physical Reality</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <h2>Introduction</h2>
 
@@ -501,6 +346,905 @@ All four problems thus reduce to interconnected facets of one foundational
 task: determining from first principles how physical reality comes into
 being, organizes itself, remains finite, and persists as a coherent whole.
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<h2>परिचय</h2>
+
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> यह स्थापित करता है कि भौतिकी की चार आधारभूत समस्याएँ—quantum–gravitational एकीकरण, भौतिक नियतांकों का उद्भव, दिक्-काल singularities, और recursive आत्म-संगति तथा स्थायित्व—अलग-अलग समाधान चाहने वाली पृथक पहेलियाँ नहीं हैं। वे एक ही अंतर्निहित प्रश्न के चार युग्मित पहलू बनाते हैं: कौन-सी भौतिक परिस्थितियाँ यथार्थ को एक एकीकृत, मात्रात्मक रूप से निर्धारित, परिमित और recursively स्थायी तंत्र के रूप में अस्तित्व में रहने देती हैं?
+</p>
+
+<h2>चार मूलभूत समस्याएँ और उनके समाधान</h2>
+
+<p>
+प्रत्येक समस्या को उसी <strong>Substrate</strong> आधार से प्रथम-सिद्धांत समाधान प्राप्त होता है:
+</p>
+
+<p>
+<strong>1. Quantum–Gravitational एकीकरण:</strong> Quantum यांत्रिकी और gravitation, <strong>Synthesis Tensor</strong> द्वारा शासित साझा substrate संतुलन की पूरक, माप-निर्भर अभिव्यक्तियों के रूप में उभरते हैं।
+</p>
+
+<p>
+<strong>2. भौतिक नियतांकों का उद्भव:</strong> भौतिक नियतांक substrate के संतुलन-गुणों के रूप में उत्पन्न होते हैं जो उसकी संरचनात्मक संबंधों से निर्धारित होते हैं, न कि अस्पष्ट संख्यात्मक निवेशों के रूप में बने रहते हैं।
+</p>
+
+<p>
+<strong>3. दिक्-काल Singularities:</strong> गुरुत्वीय collapse, substrate saturation द्वारा निर्धारित एक परिमित <strong>Synthesis Anchor</strong> में रुक जाता है, और शास्त्रीय collapse के अपसारी शून्य-त्रिज्या अंतिम बिंदु को प्रतिस्थापित करता है।
+</p>
+
+<p>
+<strong>4. Recursive आत्म-संगति और स्थायित्व:</strong> ग्यारहवाँ Substrate नियतांक—Self-Interaction Modulus \(\gamma_S = 11/12\)—भौतिक संतुलन संरचनाओं के स्थायित्व और आत्म-संगति को नियंत्रित करने वाला मात्रात्मक recursive नियम निर्धारित करता है।
+</p>
+
+<h2>साझा अंतर्निहित संरचना और एकीकृत समाधान</h2>
+
+<p>
+भौतिक substrate संतुलन चारों समाधानों को आधार प्रदान करता है, जहाँ <strong>Synthesis Tensor</strong> संतुलन क्षेत्र संरचना को निर्दिष्ट करता है:
+\[
+\boxed{
+\Sigma_{\mu\nu}
+=
+\frac{1}{K}
+\left(
+\nabla_\mu\nabla_\nu R
+-
+g_{\mu\nu}\Box R
+\right)
+-
+\frac{P}{8\pi G}g_{\mu\nu}
+}
+\]
+</p>
+
+<p>
+संतुलन प्रतिबंध के अधीन:
+\[
+\boxed{
+\Sigma_{\mu\nu}=0,
+}
+\]
+</p>
+
+<p>
+जबकि recursive स्थायित्व ग्यारहवें Substrate नियतांक द्वारा शासित होता है:
+\[
+\boxed{
+\gamma_S=\frac{11}{12}.
+}
+\]
+</p>
+
+<p>
+ये मिलकर quantum–gravitational एकीकरण, व्युत्पन्न नियतांकों, परिमित प्रबल-गुरुत्व अंतिम बिंदुओं और recursive स्थायित्व को एक ही क्रम में जोड़ते हैं:
+\[
+\boxed{
+\begin{aligned}
+\text{Substrate Equilibrium}
+&\rightarrow
+\text{Quantum–Gravitational Unification}\\
+&\rightarrow
+\text{Derived Physical Constants}\\
+&\rightarrow
+\text{Finite Strong-Gravity Structure}\\
+&\rightarrow
+\text{Recursive Persistence}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+प्रथम तीन चरण एक एकीकृत, मात्रात्मक रूप से निर्धारित और परिमित भौतिक संरचना स्थापित करते हैं, जबकि चौथा चरण वह recursive प्रतिबंध प्रदान करता है जो उस संरचना को समय के साथ आत्म-संगत और स्थायी बनाए रखता है।
+</p>
+
+<h2>दो हस्ताक्षर संरचनाएँ</h2>
+
+<p>
+दो पूरक गणितीय संरचनाएँ इस पूर्ण समाधान को परिभाषित करती हैं: <strong>Synthesis Tensor</strong> संतुलन प्रतिबंध संरचनात्मक संतुलन को नियंत्रित करता है,
+\[
+\boxed{
+\Sigma_{\mu\nu}=0
+\quad\Longrightarrow\quad
+\text{Equilibrium Structure},
+}
+\]
+</p>
+
+<p>
+और Self-Interaction Modulus recursive स्थायित्व को नियंत्रित करता है,
+\[
+\boxed{
+\gamma_S=\frac{11}{12}
+\quad\Longrightarrow\quad
+\text{Recursive Persistence},
+}
+\]
+</p>
+
+<p>
+जो मिलकर एक आत्म-संगत भौतिक यथार्थ की दोहरी आवश्यकताओं को निर्धारित करते हैं:
+\[
+\boxed{
+\text{Equilibrium Structure}
++
+\text{Recursive Persistence}
+=
+\text{Self-Consistent Physical Reality}.
+}
+\]
+</p>
+
+<h2>वैज्ञानिक महत्त्व और मौलिक योगदान</h2>
+
+<p>
+चार पृथक आधारभूत समस्याओं को एक संबद्ध स्थापत्य में बदलकर—वर्णनों का एकीकरण, substrate संतुलन से नियतांकों की व्युत्पत्ति, singularities के स्थान पर परिमित substrate saturation, और recursive स्व-अंतःक्रिया द्वारा स्थायित्व की सुरक्षा—यह ढाँचा इस क्रम में आगे बढ़ता है:
+\[
+\boxed{
+\text{Unified}
+\rightarrow
+\text{Determined}
+\rightarrow
+\text{Finite}
+\rightarrow
+\text{Persistent}.
+}
+\]
+</p>
+
+<p>
+<strong>
+मौलिक योगदान: Synthesis Framework, quantum–gravitational एकीकरण, भौतिक नियतांकों के उद्भव, दिक्-काल singularities और recursive स्थायित्व का समाधान एक ही substrate ontology से करता है—संतुलन के लिए Synthesis Tensor \(\Sigma_{\mu\nu}\) और recursive स्थायित्व के लिए ग्यारहवें Substrate नियतांक \(\gamma_S = 11/12\) को युग्मित करके, ताकि भौतिक यथार्थ एकीकृत, मात्रात्मक रूप से निर्धारित, परिमित और आत्म-संगत हो।
+</strong>
+</p>
+
+<h2>अंतिम वक्तव्य</h2>
+
+<p>
+इस प्रकार चारों समस्याएँ एक ही आधारभूत कार्य के परस्पर जुड़े पहलुओं में सिमट जाती हैं: प्रथम सिद्धांतों से यह निर्धारित करना कि भौतिक यथार्थ कैसे अस्तित्व में आता है, स्वयं को संगठित करता है, परिमित रहता है, और एक सुसंगत समग्र के रूप में बना रहता है।
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<h2>પરિચય</h2>
+
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> સ્થાપિત કરે છે કે ભૌતિકશાસ્ત્રની ચાર પાયાની સમસ્યાઓ—quantum–gravitational એકીકરણ, ભૌતિક અચળાંકોનું ઉદ્ભવ, અવકાશ-કાળ singularities, અને recursive આત્મ-સુસંગતતા તથા સ્થાયિત્વ—અલગ ઉકેલો માંગતી છૂટીછવાઈ કોયડાઓ નથી. તે એક જ અંતર્નિહિત પ્રશ્નના ચાર યુગ્મિત પાસાં બનાવે છે: કઈ ભૌતિક પરિસ્થિતિઓ વાસ્તવિકતાને એક એકીકૃત, માત્રાત્મક રીતે નિર્ધારિત, પરિમિત અને recursively સ્થાયી તંત્ર તરીકે અસ્તિત્વમાં રહેવા દે છે?
+</p>
+
+<h2>ચાર મૂળભૂત સમસ્યાઓ અને તેમના ઉકેલો</h2>
+
+<p>
+દરેક સમસ્યાને તે જ <strong>Substrate</strong> પાયામાંથી પ્રથમ-સિદ્ધાંત ઉકેલ મળે છે:
+</p>
+
+<p>
+<strong>1. Quantum–Gravitational એકીકરણ:</strong> Quantum યંત્રશાસ્ત્ર અને gravitation, <strong>Synthesis Tensor</strong> દ્વારા નિયંત્રિત સામાન્ય substrate સંતુલનની પૂરક, માપ-આધારિત અભિવ્યક્તિઓ તરીકે ઉભરે છે.
+</p>
+
+<p>
+<strong>2. ભૌતિક અચળાંકોનું ઉદ્ભવ:</strong> ભૌતિક અચળાંકો substrate ના સંતુલન-ગુણધર્મો તરીકે ઉદ્ભવે છે જે તેની માળખાકીય સંબંધો દ્વારા નક્કી થાય છે, અસ્પષ્ટ સંખ્યાત્મક ઇનપુટ્સ તરીકે રહેવાને બદલે.
+</p>
+
+<p>
+<strong>3. અવકાશ-કાળ Singularities:</strong> ગુરુત્વીય collapse, substrate saturation દ્વારા નક્કી થતા પરિમિત <strong>Synthesis Anchor</strong> માં અટકે છે, અને શાસ્ત્રીય collapse ના અપસારી શૂન્ય-ત્રિજ્યા અંતિમ બિંદુને બદલે છે.
+</p>
+
+<p>
+<strong>4. Recursive આત્મ-સુસંગતતા અને સ્થાયિત્વ:</strong> અગિયારમો Substrate અચળાંક—Self-Interaction Modulus \(\gamma_S = 11/12\)—ભૌતિક સંતુલન માળખાઓના સ્થાયિત્વ અને આત્મ-સુસંગતતાને નિયંત્રિત કરતો માત્રાત્મક recursive નિયમ નક્કી કરે છે.
+</p>
+
+<h2>સામાન્ય અંતર્નિહિત માળખું અને એકીકૃત ઉકેલ</h2>
+
+<p>
+ભૌતિક substrate સંતુલન ચારેય ઉકેલોને આધાર આપે છે, જ્યાં <strong>Synthesis Tensor</strong> સંતુલન ક્ષેત્ર માળખાને નિર્દિષ્ટ કરે છે:
+\[
+\boxed{
+\Sigma_{\mu\nu}
+=
+\frac{1}{K}
+\left(
+\nabla_\mu\nabla_\nu R
+-
+g_{\mu\nu}\Box R
+\right)
+-
+\frac{P}{8\pi G}g_{\mu\nu}
+}
+\]
+</p>
+
+<p>
+સંતુલન શરતને આધીન:
+\[
+\boxed{
+\Sigma_{\mu\nu}=0,
+}
+\]
+</p>
+
+<p>
+જ્યારે recursive સ્થાયિત્વ અગિયારમા Substrate અચળાંક દ્વારા નિયંત્રિત થાય છે:
+\[
+\boxed{
+\gamma_S=\frac{11}{12}.
+}
+\]
+</p>
+
+<p>
+આ બધાં ભેગા મળીને quantum–gravitational એકીકરણ, વ્યુત્પન્ન અચળાંકો, પરિમિત પ્રબળ-ગુરુત્વ અંતિમ બિંદુઓ અને recursive સ્થાયિત્વને એક જ ક્રમમાં જોડે છે:
+\[
+\boxed{
+\begin{aligned}
+\text{Substrate Equilibrium}
+&\rightarrow
+\text{Quantum–Gravitational Unification}\\
+&\rightarrow
+\text{Derived Physical Constants}\\
+&\rightarrow
+\text{Finite Strong-Gravity Structure}\\
+&\rightarrow
+\text{Recursive Persistence}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+પ્રથમ ત્રણ તબક્કા એકીકૃત, માત્રાત્મક રીતે નિર્ધારિત અને પરિમિત ભૌતિક માળખું સ્થાપિત કરે છે, જ્યારે ચોથો તબક્કો એવી recursive શરત પૂરી પાડે છે જે તે માળખાને સમય સાથે આત્મ-સુસંગત અને સ્થાયી રાખે છે.
+</p>
+
+<h2>બે હસ્તાક્ષર માળખાં</h2>
+
+<p>
+બે પૂરક ગાણિતિક માળખાં આ પૂર્ણ ઉકેલને વ્યાખ્યાયિત કરે છે: <strong>Synthesis Tensor</strong> સંતુલન શરત માળખાકીય સંતુલનનું નિયમન કરે છે,
+\[
+\boxed{
+\Sigma_{\mu\nu}=0
+\quad\Longrightarrow\quad
+\text{Equilibrium Structure},
+}
+\]
+</p>
+
+<p>
+અને Self-Interaction Modulus recursive સ્થાયિત્વનું નિયમન કરે છે,
+\[
+\boxed{
+\gamma_S=\frac{11}{12}
+\quad\Longrightarrow\quad
+\text{Recursive Persistence},
+}
+\]
+</p>
+
+<p>
+જે મળીને આત્મ-સુસંગત ભૌતિક વાસ્તવિકતા માટેની બેવડી જરૂરિયાતો નક્કી કરે છે:
+\[
+\boxed{
+\text{Equilibrium Structure}
++
+\text{Recursive Persistence}
+=
+\text{Self-Consistent Physical Reality}.
+}
+\]
+</p>
+
+<h2>વૈજ્ઞાનિક મહત્ત્વ અને મૌલિક યોગદાન</h2>
+
+<p>
+ચાર અલગ પાયાની સમસ્યાઓને એક સંલગ્ન સ્થાપત્યમાં ફેરવીને—વર્ણનોનું એકીકરણ, substrate સંતુલનમાંથી અચળાંકોની વ્યુત્પત્તિ, singularities ને બદલે પરિમિત substrate saturation, અને recursive સ્વ-આંતરક્રિયા દ્વારા સ્થાયિત્વની સુરક્ષા—આ માળખું આ ક્રમમાં આગળ વધે છે:
+\[
+\boxed{
+\text{Unified}
+\rightarrow
+\text{Determined}
+\rightarrow
+\text{Finite}
+\rightarrow
+\text{Persistent}.
+}
+\]
+</p>
+
+<p>
+<strong>
+મૌલિક યોગદાન: Synthesis Framework, quantum–gravitational એકીકરણ, ભૌતિક અચળાંકોના ઉદ્ભવ, અવકાશ-કાળ singularities અને recursive સ્થાયિત્વનો ઉકેલ એક જ substrate ontology માંથી આપે છે—સંતુલન માટે Synthesis Tensor \(\Sigma_{\mu\nu}\) અને recursive સ્થાયિત્વ માટે અગિયારમા Substrate અચળાંક \(\gamma_S = 11/12\) ને જોડીને, જેથી ભૌતિક વાસ્તવિકતા એકીકૃત, માત્રાત્મક રીતે નિર્ધારિત, પરિમિત અને આત્મ-સુસંગત બને.
+</strong>
+</p>
+
+<h2>અંતિમ નિવેદન</h2>
+
+<p>
+આમ ચારેય સમસ્યાઓ એક જ પાયાના કાર્યના પરસ્પર જોડાયેલા પાસાંમાં ઘટે છે: પ્રથમ સિદ્ધાંતો પરથી નક્કી કરવું કે ભૌતિક વાસ્તવિકતા કેવી રીતે અસ્તિત્વમાં આવે છે, પોતાને સંગઠિત કરે છે, પરિમિત રહે છે, અને સુસંગત સમગ્ર તરીકે ટકી રહે છે.
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<h2>Introduzione</h2>
+
+<p>
+Il <strong>Synthesis Framework</strong> stabilisce che quattro problemi fondamentali
+della fisica—l'unificazione quantistico–gravitazionale, l'origine delle
+costanti fisiche, le singolarità dello spaziotempo e l'autoconsistenza e
+persistenza ricorsiva—non sono enigmi isolati che richiedono correzioni separate. Essi formano
+quattro aspetti accoppiati di un'unica domanda sottostante: quali condizioni fisiche
+permettono alla realtà di esistere come un sistema unificato, quantitativamente determinato, finito e
+ricorsivamente persistente?
+</p>
+
+<h2>I Quattro Problemi Fondamentali e le Loro Risoluzioni</h2>
+
+<p>
+Ogni problema riceve una risoluzione dai principi primi dalla stessa
+fondazione di <strong>Substrate</strong>:
+</p>
+
+<p>
+<strong>1. Unificazione Quantistico–Gravitazionale:</strong> La meccanica quantistica e la
+gravitazione emergono come realizzazioni complementari dipendenti dalla scala dell'equilibrio comune
+del substrato governato dal <strong>Synthesis Tensor</strong>.
+</p>
+
+<p>
+<strong>2. Origine delle Costanti Fisiche:</strong> Le costanti fisiche sorgono come
+proprietà di equilibrio del substrato determinate dalle sue relazioni strutturali
+piuttosto che restare input numerici inspiegati.
+</p>
+
+<p>
+<strong>3. Singolarità dello Spaziotempo:</strong> Il collasso gravitazionale si arresta in un
+<strong>Synthesis Anchor</strong> finito fissato dalla saturazione del substrato,
+sostituendo l'estremo divergente a raggio nullo del collasso classico.
+</p>
+
+<p>
+<strong>4. Autoconsistenza e Persistenza Ricorsiva:</strong> L'Undicesima
+Costante di Substrato—il Modulo di Auto-Interazione
+\(\gamma_S = 11/12\)—fissa la legge ricorsiva quantitativa che governa la
+persistenza e l'autoconsistenza delle strutture di equilibrio fisiche.
+</p>
+
+<h2>Struttura Sottostante Comune e Risoluzione Unificata</h2>
+
+<p>
+L'equilibrio del substrato fisico ancora tutte e quattro le risoluzioni, con il
+<strong>Synthesis Tensor</strong> che specifica la struttura del campo di equilibrio:
+\[
+\boxed{
+\Sigma_{\mu\nu}
+=
+\frac{1}{K}
+\left(
+\nabla_\mu\nabla_\nu R
+-
+g_{\mu\nu}\Box R
+\right)
+-
+\frac{P}{8\pi G}g_{\mu\nu}
+}
+\]
+</p>
+
+<p>
+soggetto alla condizione di equilibrio:
+\[
+\boxed{
+\Sigma_{\mu\nu}=0,
+}
+\]
+</p>
+
+<p>
+mentre la persistenza ricorsiva è governata dall'Undicesima Costante di Substrato:
+\[
+\boxed{
+\gamma_S=\frac{11}{12}.
+}
+\]
+</p>
+
+<p>
+Insieme, questi collegano l'unificazione quantistico–gravitazionale, le costanti derivate,
+gli estremi finiti di gravità forte e la persistenza ricorsiva in un'unica
+progressione:
+\[
+\boxed{
+\begin{aligned}
+\text{Substrate Equilibrium}
+&\rightarrow
+\text{Quantum–Gravitational Unification}\\
+&\rightarrow
+\text{Derived Physical Constants}\\
+&\rightarrow
+\text{Finite Strong-Gravity Structure}\\
+&\rightarrow
+\text{Recursive Persistence}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+I primi tre passi stabiliscono una struttura fisica unificata, quantitativamente determinata e
+finita, mentre il quarto fornisce la condizione ricorsiva
+che mantiene tale struttura autoconsistente e persistente nel tempo.
+</p>
+
+<h2>Le Due Strutture Segnatura</h2>
+
+<p>
+Due strutture matematiche complementari definiscono questa risoluzione completata:
+la condizione di equilibrio del <strong>Synthesis Tensor</strong> governa l'equilibrio
+strutturale,
+\[
+\boxed{
+\Sigma_{\mu\nu}=0
+\quad\Longrightarrow\quad
+\text{Equilibrium Structure},
+}
+\]
+</p>
+
+<p>
+e il Modulo di Auto-Interazione governa la persistenza ricorsiva,
+\[
+\boxed{
+\gamma_S=\frac{11}{12}
+\quad\Longrightarrow\quad
+\text{Recursive Persistence},
+}
+\]
+</p>
+
+<p>
+che si combinano per fissare i due requisiti di una realtà fisica
+autoconsistente:
+\[
+\boxed{
+\text{Equilibrium Structure}
++
+\text{Recursive Persistence}
+=
+\text{Self-Consistent Physical Reality}.
+}
+\]
+</p>
+
+<h2>Significato Scientifico e Contributo Originale</h2>
+
+<p>
+Trasformando quattro problemi fondamentali separati in un'unica architettura
+connessa—unificando le descrizioni, derivando le costanti dall'equilibrio del substrato,
+sostituendo le singolarità con la saturazione finita del substrato e
+assicurando la persistenza tramite l'auto-interazione ricorsiva—il framework si muove
+lungo la progressione:
+\[
+\boxed{
+\text{Unified}
+\rightarrow
+\text{Determined}
+\rightarrow
+\text{Finite}
+\rightarrow
+\text{Persistent}.
+}
+\]
+</p>
+
+<p>
+<strong>
+Contributo Originale: Il Synthesis Framework risolve
+l'unificazione quantistico–gravitazionale, l'origine delle costanti fisiche,
+le singolarità dello spaziotempo e la persistenza ricorsiva a partire da un'unica ontologia
+del substrato—abbinando il Synthesis Tensor \(\Sigma_{\mu\nu}\) per l'equilibrio
+con l'Undicesima Costante di Substrato \(\gamma_S = 11/12\) per la persistenza
+ricorsiva affinché la realtà fisica sia unificata, quantitativamente determinata,
+finita e autoconsistente.
+</strong>
+</p>
+
+<h2>Dichiarazione Finale</h2>
+
+<p>
+Tutti e quattro i problemi si riducono così a sfaccettature interconnesse di un unico
+compito fondamentale: determinare dai principi primi come la realtà fisica venga
+all'esistenza, si organizzi, resti finita e persista come un tutto coerente.
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<h2>Introducción</h2>
+
+<p>
+El <strong>Synthesis Framework</strong> establece que cuatro problemas fundamentales
+de la física—la unificación cuántico–gravitatoria, el origen de las
+constantes físicas, las singularidades del espaciotiempo y la autoconsistencia y
+persistencia recursivas—no son acertijos aislados que necesiten soluciones separadas. Forman
+cuatro aspectos acoplados de una pregunta subyacente: ¿qué condiciones físicas
+permiten que la realidad exista como un sistema unificado, cuantitativamente determinado, finito y
+recursivamente persistente?
+</p>
+
+<h2>Los Cuatro Problemas Fundamentales y Sus Resoluciones</h2>
+
+<p>
+Cada problema recibe una resolución desde primeros principios a partir de la misma
+base de <strong>Substrate</strong>:
+</p>
+
+<p>
+<strong>1. Unificación Cuántico–Gravitatoria:</strong> La mecánica cuántica y la
+gravitación emergen como realizaciones complementarias dependientes de la escala del equilibrio común
+del sustrato gobernado por el <strong>Synthesis Tensor</strong>.
+</p>
+
+<p>
+<strong>2. Origen de las Constantes Físicas:</strong> Las constantes físicas surgen como
+propiedades de equilibrio del sustrato determinadas por sus relaciones estructurales
+en lugar de permanecer como entradas numéricas inexplicadas.
+</p>
+
+<p>
+<strong>3. Singularidades del Espaciotiempo:</strong> El colapso gravitatorio se detiene en un
+<strong>Synthesis Anchor</strong> finito fijado por la saturación del sustrato,
+sustituyendo el extremo divergente de radio nulo del colapso clásico.
+</p>
+
+<p>
+<strong>4. Autoconsistencia y Persistencia Recursivas:</strong> La Undécima
+Constante de Sustrato—el Módulo de Autointeracción
+\(\gamma_S = 11/12\)—fija la ley recursiva cuantitativa que gobierna la
+persistencia y la autoconsistencia de las estructuras de equilibrio físicas.
+</p>
+
+<h2>Estructura Subyacente Común y Resolución Unificada</h2>
+
+<p>
+El equilibrio del sustrato físico ancla las cuatro resoluciones, con el
+<strong>Synthesis Tensor</strong> especificando la estructura del campo de equilibrio:
+\[
+\boxed{
+\Sigma_{\mu\nu}
+=
+\frac{1}{K}
+\left(
+\nabla_\mu\nabla_\nu R
+-
+g_{\mu\nu}\Box R
+\right)
+-
+\frac{P}{8\pi G}g_{\mu\nu}
+}
+\]
+</p>
+
+<p>
+sujeto a la condición de equilibrio:
+\[
+\boxed{
+\Sigma_{\mu\nu}=0,
+}
+\]
+</p>
+
+<p>
+mientras que la persistencia recursiva está gobernada por la Undécima Constante de Sustrato:
+\[
+\boxed{
+\gamma_S=\frac{11}{12}.
+}
+\]
+</p>
+
+<p>
+En conjunto, estos vinculan la unificación cuántico–gravitatoria, las constantes derivadas,
+los extremos finitos de gravedad fuerte y la persistencia recursiva en una
+progresión:
+\[
+\boxed{
+\begin{aligned}
+\text{Substrate Equilibrium}
+&\rightarrow
+\text{Quantum–Gravitational Unification}\\
+&\rightarrow
+\text{Derived Physical Constants}\\
+&\rightarrow
+\text{Finite Strong-Gravity Structure}\\
+&\rightarrow
+\text{Recursive Persistence}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+Los tres primeros pasos establecen una estructura física unificada, cuantitativamente determinada y
+finita, mientras que el cuarto aporta la condición recursiva
+que mantiene esa estructura autoconsistente y persistente en el tiempo.
+</p>
+
+<h2>Las Dos Estructuras Distintivas</h2>
+
+<p>
+Dos estructuras matemáticas complementarias definen esta resolución completada:
+la condición de equilibrio del <strong>Synthesis Tensor</strong> gobierna el balance
+estructural,
+\[
+\boxed{
+\Sigma_{\mu\nu}=0
+\quad\Longrightarrow\quad
+\text{Equilibrium Structure},
+}
+\]
+</p>
+
+<p>
+y el Módulo de Autointeracción gobierna la persistencia recursiva,
+\[
+\boxed{
+\gamma_S=\frac{11}{12}
+\quad\Longrightarrow\quad
+\text{Recursive Persistence},
+}
+\]
+</p>
+
+<p>
+que se combinan para fijar los dos requisitos de una realidad física
+autoconsistente:
+\[
+\boxed{
+\text{Equilibrium Structure}
++
+\text{Recursive Persistence}
+=
+\text{Self-Consistent Physical Reality}.
+}
+\]
+</p>
+
+<h2>Importancia Científica y Contribución Original</h2>
+
+<p>
+Al convertir cuatro problemas fundamentales separados en una arquitectura
+conectada—unificando descripciones, derivando constantes a partir del equilibrio del sustrato,
+sustituyendo singularidades por saturación finita del sustrato y
+asegurando la persistencia mediante autointeracción recursiva—, el framework avanza
+a lo largo de la progresión:
+\[
+\boxed{
+\text{Unified}
+\rightarrow
+\text{Determined}
+\rightarrow
+\text{Finite}
+\rightarrow
+\text{Persistent}.
+}
+\]
+</p>
+
+<p>
+<strong>
+Contribución Original: El Synthesis Framework resuelve
+la unificación cuántico–gravitatoria, el origen de las constantes físicas,
+las singularidades del espaciotiempo y la persistencia recursiva desde una ontología
+del sustrato—emparejando el Synthesis Tensor \(\Sigma_{\mu\nu}\) para el equilibrio
+con la Undécima Constante de Sustrato \(\gamma_S = 11/12\) para la persistencia
+recursiva de modo que la realidad física sea unificada, cuantitativamente determinada,
+finita y autoconsistente.
+</strong>
+</p>
+
+<h2>Declaración Final</h2>
+
+<p>
+Los cuatro problemas se reducen así a facetas interconectadas de una tarea
+fundamental: determinar desde primeros principios cómo la realidad física llega a
+existir, se organiza, permanece finita y persiste como un todo coherente.
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<h2>Einleitung</h2>
+
+<p>
+Das <strong>Synthesis Framework</strong> stellt fest, dass vier grundlegende
+Probleme der Physik—Quanten–Gravitations-Vereinheitlichung, der Ursprung der
+physikalischen Konstanten, Raumzeit-Singularitäten sowie rekursive Selbstkonsistenz und
+Persistenz—keine isolierten Rätsel sind, die getrennte Korrekturen erfordern. Sie bilden
+vier gekoppelte Aspekte einer zugrunde liegenden Frage: Welche physikalischen Bedingungen
+erlauben es der Realität, als einheitliches, quantitativ bestimmtes, endliches und
+rekursiv persistentes System zu existieren?
+</p>
+
+<h2>Die vier fundamentalen Probleme und ihre Lösungen</h2>
+
+<p>
+Jedes Problem erhält eine Lösung aus ersten Prinzipien auf demselben
+<strong>Substrate</strong>-Fundament:
+</p>
+
+<p>
+<strong>1. Quanten–Gravitations-Vereinheitlichung:</strong> Quantenmechanik und
+Gravitation gehen als komplementäre, skalenabhängige Realisierungen des gemeinsamen
+Substratgleichgewichts hervor, das durch den <strong>Synthesis Tensor</strong> gesteuert wird.
+</p>
+
+<p>
+<strong>2. Ursprung der physikalischen Konstanten:</strong> Physikalische Konstanten entstehen als
+Gleichgewichtseigenschaften des Substrats, die durch seine strukturellen Beziehungen
+bestimmt sind, statt unerklärte numerische Eingaben zu bleiben.
+</p>
+
+<p>
+<strong>3. Raumzeit-Singularitäten:</strong> Der Gravitationskollaps kommt in einem
+endlichen <strong>Synthesis Anchor</strong> zum Stillstand, der durch Substratsättigung
+festgelegt ist, und ersetzt den divergenten Endpunkt mit Radius null des klassischen Kollapses.
+</p>
+
+<p>
+<strong>4. Rekursive Selbstkonsistenz und Persistenz:</strong> Die elfte
+Substratkonstante—der Selbstwechselwirkungsmodul
+\(\gamma_S = 11/12\)—legt das quantitative rekursive Gesetz fest, das die
+Persistenz und Selbstkonsistenz physikalischer Gleichgewichtsstrukturen steuert.
+</p>
+
+<h2>Gemeinsame zugrunde liegende Struktur und vereinheitlichte Lösung</h2>
+
+<p>
+Das physikalische Substratgleichgewicht verankert alle vier Lösungen, wobei der
+<strong>Synthesis Tensor</strong> die Gleichgewichtsfeldstruktur spezifiziert:
+\[
+\boxed{
+\Sigma_{\mu\nu}
+=
+\frac{1}{K}
+\left(
+\nabla_\mu\nabla_\nu R
+-
+g_{\mu\nu}\Box R
+\right)
+-
+\frac{P}{8\pi G}g_{\mu\nu}
+}
+\]
+</p>
+
+<p>
+unter der Gleichgewichtsbedingung:
+\[
+\boxed{
+\Sigma_{\mu\nu}=0,
+}
+\]
+</p>
+
+<p>
+während die rekursive Persistenz durch die elfte Substratkonstante gesteuert wird:
+\[
+\boxed{
+\gamma_S=\frac{11}{12}.
+}
+\]
+</p>
+
+<p>
+Zusammen verknüpfen diese Quanten–Gravitations-Vereinheitlichung, abgeleitete Konstanten,
+endliche Starkfeld-Endpunkte und rekursive Persistenz in einer
+Progression:
+\[
+\boxed{
+\begin{aligned}
+\text{Substrate Equilibrium}
+&\rightarrow
+\text{Quantum–Gravitational Unification}\\
+&\rightarrow
+\text{Derived Physical Constants}\\
+&\rightarrow
+\text{Finite Strong-Gravity Structure}\\
+&\rightarrow
+\text{Recursive Persistence}.
+\end{aligned}
+}
+\]
+</p>
+
+<p>
+Die ersten drei Schritte etablieren eine einheitliche, quantitativ bestimmte und
+endliche physikalische Struktur, während der vierte die rekursive Bedingung liefert,
+die diese Struktur über die Zeit selbstkonsistent und persistent hält.
+</p>
+
+<h2>Die beiden Signaturstrukturen</h2>
+
+<p>
+Zwei komplementäre mathematische Strukturen definieren diese abgeschlossene Lösung:
+Die Gleichgewichtsbedingung des <strong>Synthesis Tensor</strong> steuert das strukturelle
+Gleichgewicht,
+\[
+\boxed{
+\Sigma_{\mu\nu}=0
+\quad\Longrightarrow\quad
+\text{Equilibrium Structure},
+}
+\]
+</p>
+
+<p>
+und der Selbstwechselwirkungsmodul steuert die rekursive Persistenz,
+\[
+\boxed{
+\gamma_S=\frac{11}{12}
+\quad\Longrightarrow\quad
+\text{Recursive Persistence},
+}
+\]
+</p>
+
+<p>
+die sich verbinden, um die beiden Anforderungen an eine selbstkonsistente physikalische
+Realität festzulegen:
+\[
+\boxed{
+\text{Equilibrium Structure}
++
+\text{Recursive Persistence}
+=
+\text{Self-Consistent Physical Reality}.
+}
+\]
+</p>
+
+<h2>Wissenschaftliche Bedeutung und Originalbeitrag</h2>
+
+<p>
+Indem vier getrennte fundamentale Probleme in eine zusammenhängende
+Architektur verwandelt werden—Beschreibungen vereinheitlicht, Konstanten aus dem Substratgleichgewicht
+abgeleitet, Singularitäten durch endliche Substratsättigung ersetzt und
+Persistenz durch rekursive Selbstwechselwirkung gesichert werden—, bewegt sich das Framework
+entlang der Progression:
+\[
+\boxed{
+\text{Unified}
+\rightarrow
+\text{Determined}
+\rightarrow
+\text{Finite}
+\rightarrow
+\text{Persistent}.
+}
+\]
+</p>
+
+<p>
+<strong>
+Originalbeitrag: Das Synthesis Framework löst
+Quanten–Gravitations-Vereinheitlichung, den Ursprung der physikalischen Konstanten,
+Raumzeit-Singularitäten und rekursive Persistenz aus einer Substratontologie—indem
+es den Synthesis Tensor \(\Sigma_{\mu\nu}\) für das Gleichgewicht
+mit der elften Substratkonstante \(\gamma_S = 11/12\) für die rekursive
+Persistenz paart, sodass die physikalische Realität einheitlich, quantitativ bestimmt,
+endlich und selbstkonsistent ist.
+</strong>
+</p>
+
+<h2>Abschließende Feststellung</h2>
+
+<p>
+Alle vier Probleme reduzieren sich damit auf miteinander verbundene Facetten einer
+grundlegenden Aufgabe: aus ersten Prinzipien zu bestimmen, wie physikalische Realität
+entsteht, sich organisiert, endlich bleibt und als kohärentes Ganzes fortbesteht.
+</p>
+</div>
 
 </main>
 
@@ -511,6 +1255,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "Framework's Original Contribution:<br>The Unified Resolution of Four Fundamental Problems of Physical Reality" },
+hi: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>भौतिक यथार्थ की चार मूलभूत समस्याओं का एकीकृत समाधान" },
+gu: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>ભૌતિક વાસ્તવિકતાની ચાર મૂળભૂત સમસ્યાઓનો એકીકૃત ઉકેલ" },
+it: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "Contributo Originale del Framework:<br>La Risoluzione Unificata di Quattro Problemi Fondamentali della Realtà Fisica" },
+es: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "Contribución Original del Framework:<br>La Resolución Unificada de Cuatro Problemas Fundamentales de la Realidad Física" },
+de: { title: 'Contribution - Unified Resolution of Four Fundamental Problems of Physical Reality | ISFP', heading: "Originalbeitrag des Frameworks:<br>Die vereinheitlichte Lösung von vier fundamentalen Problemen der physikalischen Realität" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Astrophysical Contribution - Universe Life-Cycle | ISFP</title>
 <link rel="stylesheet" href="../style.css">
 
@@ -15,7 +16,7 @@ displayMath: [['\\[', '\\]']]
 };
 </script>
 
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.min.js"></script>
 <script src="../nav.js?v=20261216" defer></script>
 
 <style>
@@ -24,8 +25,45 @@ font-size: 2rem;
 font-weight: 700;
 text-align: center;
 margin-top: 0px;
-margin-bottom: 24px;
+margin-bottom: 14px;
 color: #1e3a8a !important;
+}
+
+main .toggle-wrap {
+text-align: center;
+margin-bottom: 24px;
+}
+
+main .lang-toggle {
+display: inline-flex;
+flex-wrap: wrap;
+justify-content: center;
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+overflow: hidden;
+background: #ffffff;
+box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+font-size: 0.9rem;
+}
+
+main .lang-toggle button {
+background: transparent;
+border: none;
+padding: 7px 14px;
+cursor: pointer;
+color: #1e293b;
+line-height: 1.2;
+white-space: nowrap;
+}
+
+main .lang-toggle button + button {
+border-left: 1px solid #cbd5e1;
+}
+
+main .lang-toggle button.active {
+background: #1e3a8a;
+color: #ffffff;
+font-weight: 600;
 }
 
 main .volume-title {
@@ -56,10 +94,36 @@ main p {
 margin-bottom: 16px;
 text-align: justify;
 text-justify: inter-word;
+line-height: 1.65;
+}
+
+main #lang-hi p,
+main #lang-gu p,
+main #lang-hi li,
+main #lang-gu li {
+line-height: 1.75;
 }
 
 main p:last-child {
 margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+main h1 {
+font-size: 1.55rem;
+line-height: 1.3;
+}
+}
+
+@media (max-width: 480px) {
+main h1 {
+font-size: 1.35rem;
+}
+
+main .lang-toggle button {
+padding: 6px 10px;
+font-size: 0.85rem;
+}
 }
 </style>
 </head>
@@ -67,244 +131,25 @@ margin-bottom: 0;
 <body class="portal-mode">
 <div id="site-nav-mount"></div>
 
-<!--
-<header>
-<h1>Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India</h1>
-
-<nav class="main-nav">
-<a href="../index.html">Home</a>
-<a href="../about-synthesis-framework.html">About the<br> Synthesis<br>Framework</a>
-<a href="../treaties-on-substrate-physics.html">Treatise on<br> Substrate<br>Physics</a>
-
-<div class="dropdown">
-<span class="dropbtn">Substrate Physics<br> Visualization<br> Interactive Lab ▾</span>
-<div class="dropdown-content">
-
-<div class="dropdown-sub">
-<a href="#">Volume II - Quantum Physics in the Synthesis Framework ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-II/stage18 - substrate-information-layer.html">Substrate Information Hierarchy</a>
-<a href="../Volume-II/stage21 - quantum-substrate-field-dynamics.html">Quantum Substrate Field Dynamics</a>
-<a href="../Volume-II/stage27 - quantum-excitations-of-substrate.html">Quantum Excitations of the Substrate</a>
-<a href="../Volume-II/stage32 - quantum–substrate-coupling.html">Quantum-Substrate Coupling</a>
-<a href="../Volume-II/stage33 - matter–geometry-backreaction.html">Matter-Geometry Backreaction</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume III - The First-Principles Recovery of Quantum Measurement from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-III/stage34 - quantum-state-formation.html">Quantum State Formation</a>
-<a href="../Volume-III/stage35 - quantum-measurement-and-state-realization.html">Probability & Uncertainty</a>
-<a href="../Volume-III/stage36 - pre-measurement-dynamics.html">Pre-Measurement Dynamics</a>
-<a href="../Volume-III/stage37 - outcome-selection-mechanism.html">Outcome Selection Mechanism</a>
-<a href="../Volume-III/stage38 - quantum-measurement-completion.html">Quantum Measurement Completion</a>
-<a href="../Volume-III/stage39 - dynamical-realization-and-validation-of-born-rule.html">Deriving the Born Rule as a Dynamic Equilibrium</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IV - The First-Principle Unification of QM-GR from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IV/stage40 - geometric-manifestation-of-born-rule.html">Geometric Manifestation of Born Rule</a>
-<a href="../Volume-IV/stage41 - full-qm-gr-unification.html">Full QM-GR Unification</a>
-<a href="../Volume-IV/stage42 - operator-level-completion.html">Operator-Level Completion of QM-GR Unification</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume V - The First-Principles Derivation of Symmetry from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-V/stage43 - domain-of-symmetry-part-1.html">Origin of Symmetry</a>
-<a href="../Volume-V/stage44 - symmetry-driven-interactions.html">Symmetry-Driven Interactions</a>
-<a href="../Volume-V/stage45 - domain-of-gauge-dynamics.html">Gauge Dynamics</a>
-<a href="../Volume-V/stage46 - domain-of-mass-and-symmetry-breaking.html">Symmetry Breaking & Mass Emergence</a>
-<a href="../Volume-V/stage47 - domain-of-particles-excitations.html">The Emergence of Particles</a>
-<a href="../Volume-V/stage48 - dmain-of-interaction-unification.html">Interaction Unification</a>
-<a href="../Volume-V/stage49 - domain-of-observable.reality.html">Domain of Observable Reality</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VI - The First-Principles Realization of the Standard Model from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VI/stage50 - sm-1-gauge-structure-of-reality.html">Gauge Structure of Reality</a>
-<a href="../Volume-VI/stage51 - sm-2-matter-fields-fermions.html">Matter Fields (Fermions)</a>
-<a href="../Volume-VI/stage52 - sm-3-gauge-bosons-interaction-carriers.html">Gauge Bosons - Interaction Carriers</a>
-<a href="../Volume-VI/stage53 - sm-4- higgs-mechanism-mass-generation.html">Higgs Mechanism (Mass Generation)</a>
-<a href="../Volume-VI/stage54 - sm-5-couplings-and-interaction-structure.html">Couplings & Interaction Structure</a>
-<a href="../Volume-VI/stage55 - sm-6-observable.physics.html">Observable Physics</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VII - Substrate Realization, Dark Sector Resolution and Closure ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VII/stage56 - dsr-1- parameter.origin.html">Parameter Origin</a>
-<a href="../Volume-VII/stage57 - dsr-2- substrate-interpretation-of-interactions.html">Substrate Interpretation of Interactions</a>
-<a href="../Volume-VII/stage58 - dsr-3 - cosmological-extension.html">Cosmological Extension</a>
-<a href="../Volume-VII/stage59 - dsr-4 - dark-sector-reinterpretation-and-resolution.html">Dark Sector Reinterpretation and Resolution</a>
-<a href="../Volume-VII/stage60 - dsr-5 - final-synthesis.html">Final Synthesis</a>
-<a href="../Volume-VII/stage61 - dsr-6 - complete-structural-closure.html">Complete Structural Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume VIII - The First-Principles Standard Physics Recovery from the Substrate ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-VIII/stage62 - spr-1 - gr-reconstruction-formal-equivalence.html">Einstein Field Recovery</a>
-<a href="../Volume-VIII/stage63 - spr-2 - quantum-mechanics-reconstruction.html">QM Reconstruction</a>
-<a href="../Volume-VIII/stage64 - spr-3 - standard-model-reconstruction.html">Standard Model Reconstruction</a>
-<a href="../Volume-VIII/stage65 - spr-4 - constants-and-units-closure.html">Numerical Inevitability</a>
-<a href="../Volume-VIII/stage66 - spr-5 - invertibility-and-uniqueness.html">Structural Necessity Closure</a>
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume IX - The Dynamic Evolution of the Substrate and the P/K Ratio ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-IX/stage67 - pre-1 - substrate-evolution-reconstruction.html">The Breath of the Substrate</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume X - Genesis of the Dimensionless Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-X/stage70 - pre-3 - new-constant1-substrate-elasticity-threshold.html">Substrate Elasticity Threshold</a>
-<a href="../Volume-X/stage71 - pre-4 - new-constant2-substrate-coupling-constant.html">Substrate Coupling Constant</a>
-
-</div>
-</div>
-
-<div class="dropdown-sub">
-<a href="#">Volume XI - Reconstruction of Physical Reality from the Eleven Substrate Constants ▸</a>
-<div class="dropdown-content-sub">
-<a href="../Volume-XI/stage72 - pre-5 - electron-manifestation-from-substrate-saturatio.html">Electron Manifestation from Substrate Saturation</a>
-<a href="../Volume-XI/stage73 - pre-6 - volumetric-inversion-and-baryonic.manifestation.html">Volumetric Inversion & Baryonic Manifestation</a>
-</div>
-</div>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Falsifiable<br> Quantitative<br> Predictions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-predictions/predictions-volume-I.html">Volume I - Gravity, Matter & Substrate Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-II.html">Volume II - Quantum Physics Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-III.html">Volume III - Quantum Measurement Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-IV.html">Volume IV - Quantum–Geometric Unification Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-V.html">Volume V - Symmetry, Mass & Interaction Predictions (6)</a>
-<a href="../SF-predictions/predictions-volume-VI.html">Volume VI - Standard Model & Interaction Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VII.html">Volume VII - Dark Sector & Substrate Closure Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-VIII.html">Volume VIII - Standard Physics & Constant Variation Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-IX.html">Volume IX - Substrate & P/K Ratio Dynamics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-IX-astrophysical.html">Volume IX - Astrophysical: Universe Life-Cycle Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-X.html">Volume X - Acceleration, Voids & Lensing Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XI.html">Volume XI - Environmental Coupling & Vacuum Elasticity Predictions (3)</a>
-<a href="../SF-predictions/predictions-volume-XII-engineering.html">Volume XII - Engineering: Micro-Optical & Thermo-Lattice Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIII.html">Volume XIII - Relativistic Kinematics & Energy Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XIV.html">Volume XIV - Strong Gravity & Singularity Resolution Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XV.html">Volume XV - Substrate Ontology & Emergent Physics Predictions (4)</a>
-<a href="../SF-predictions/predictions-volume-XVI.html">Volume XVI - Critical Reynolds & Thermodynamics Predictions (2)</a>
-<a href="../SF-predictions/predictions-volume-XVI-astrophysical.html">Volume XVI - Astrophysical: Galactic & Cosmic Core Predictions (4)</a>
-</div>
-</div>
-
-<a href="../framework-signature-equations.html">Framework's<br> Signature<br> Equations</a>
-
-<div class="dropdown">
-<span class="dropbtn">Framework's<br> Original<br> Contributions ▾</span>
-<div class="dropdown-content">
-
-<a href="../SF-contributions/contribution-somt.html">Substrate Ontology Mathematical Theory of Physics</a>
-<a href="../SF-contributions/contribution-sgt.html">Synthesis Gravitational Theory</a>
-<a href="../SF-contributions/contribution-ssrt.html">Synthesis Singularity Resolution Theory</a>
-<a href="../SF-contributions/contribution-domains-unification.html">Unification of Principal Domains of Physics Through Substrate Ontology</a>
-<a href="../SF-contributions/contribution-qm-gr-unification.html">First-Principles Quantum–General Relativity Unification</a>
-<a href="../SF-contributions/contribution-replacement-of-singularity.html">Replacement of Zero-Volume Singularity with Finite Synthesis Anchor Core</a>
-<a href="../SF-contributions/contribution-vacuum-reclassifies-as-substrate.html">Reclassification of Vacuum as Physical Substrate</a>
-<a href="../SF-contributions/contribution-dark-sector-resolution.html">The Dark Sector Resolution Through Vacuum Stiffness and Synthesis Pressure</a>
-<a href="../SF-contributions/contribution-integrated-generation.html">From Isolated Forces to Integrated Mass–Energy Generation</a>
-<a href="../SF-contributions/contribution-category-error-correction.html">Restoration of Causal Hierarchy : Correction of the Gravity Category Error</a>
-<a href="../SF-contributions/contribution-synthesis-tensor-structural-source.html">The Synthesis Tensor as the Structural Source of Geometry</a>
-<a href="../SF-contributions/contribution-resolution-of-4-problems.html">The Unified Resolution of Four Fundamental Problems of Physical Reality</a>
-<a href="../SF-contributions/contribution-nonlinearity-extended-meaning.html">The Extended Meaning of Nonlinearity</a>
-<a href="../SF-contributions/contribution-astrophysical-universe-life-cycle.html">Astrophysical Contribution : Derivation of Universe Life-Cycle</a>
-<a href="../SF-contributions/contribution-astrophysical-core-periphery-structure.html">Astrophysical Contribution : Core–Periphery Structure</a>
-
-</div>
-</div>
-
-<a href="../eleven-substrate-constants.html">Eleven<br> Substrate<br> Constants</a>
-
-<div class="dropdown">
-<span class="dropbtn">Research <br>Articles<br> Archive ▾</span>
-<div class="dropdown-content">
-<a href="https://doi.org/10.5281/zenodo.24218337" target="_blank" >Singularity Resolution with Finite Synthesis Anchors </a>
-<a href="https://doi.org/10.5281/zenodo.24048915" target="_blank" >First-Principles Derivation of Higgs Mechanism,<br> Yukawa Couplings, and
-Ground-State Inertial Density</a>
-<a href="https://doi.org/10.5281/zenodo.23833778" target="_blank" >First-Principles Derivation of Mass–Energy Equivalence</a>
-<a href="https://doi.org/10.5281/zenodo.23634514" target="_blank" >Replacing Supermassive Black Holes<br> with Energetic Galactic Cores</a>
-<a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
-<a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
-<a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Web<br> Interview<br>Series ▾</span>
-<div class="dropdown-content">
-
-<a href="../Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
-<a href="../Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
-<br> and Ground-State Inertial Density from the Substrate</a>
-<a href="../Web-interviews/web-interview-substrate-mass-energy-equivalence-equation.html">Deriving Mass–Energy Equivalence from the Substrate</a>
-<a href="../Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
-<a href="../Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
-<a href="../Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="../Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
-
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">Other<br> Published<br> Works ▾</span>
-<div class="dropdown-content">
-<a href="https://www.amazon.com/Organic-Whole-All-Everything-Spirituality/dp/1542493390/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1484898629&sr=8-1" target="_blank" >An Organic Whole of All & Everything</a>
-<a href="https://www.amazon.com/dp/1717027687/ref=sr_1_2?ie=UTF8&qid=1524039368&sr=8-2&keywords=mohan+vaishnav" target="_blank" >(Italian Edition)<br> Un Insieme Organico di Tutto & Ogni Cosa</a>
-<a href="https://www.amazon.com/All-Everything-Diagrams-Mohan-Vaishnav-ebook/dp/B01NAZ69RE/ref=tmm_kin_swatch_0?_encoding=UTF8&qid=1384155488&sr=8-1" target="_blank" >All & Everything in Diagrams</a>
-<a href="https://www.amazon.com/Consciousness-Transforming-Suffering-Fourth-Approach/dp/1976257743/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1506055654&sr=1-5" target="_blank" >Consciousness and Transforming Suffering</a>
-<a href="https://www.amazon.com/dp/1791692427" target="_blank" >(Italian Edition)<br> Coscienza e Trasformazione della Sofferenza</a>
-<a href="https://www.gujaratibookshelf.com/index.php?route=product/product&product_id=14066&search=Mohan+Vaishnav&description=true" target="_blank" >(Gujarati Edition)<br> ચેતના અને દુ:ખોનું રૂપાંતરણ </a>
-<a href="https://www.amazon.com/Sonnets-Shakespeare-Explained-Mohan-Vaishnav/dp/1500669806/ref=sr_1_7?s=books&ie=UTF8&qid=1524912306&sr=1-7&keywords=mohan+vaishnav" target="_blank" >Sonnets of Shakespeare Explained</a>
-</div>
-</div>
-
-<div class="dropdown">
-<span class="dropbtn">FAQs<br> &<br> Glossary ▾</span>
-<div class="dropdown-content">
-
-<a href="../Glossary-FAQ/faq.html">Frequently Asked <br>Questions</a>
-<a href="../Glossary-FAQ/glossary.html">Glossary</a>
-
-</div>
-</div>
-
-<a href="../contact.html">Contact</a>
-</nav>
-</header>
--->
-
 <!-- MAIN CONTENT -->
 <main>
 
 <!-- HEADING -->
-<h1>Framework's Original Contribution:<br>Derivation of Universe Life-Cycle</h1>
+<h1 id="page-title" style="text-align:center;">Framework's Original Contribution:<br>Derivation of Universe Life-Cycle</h1>
 
+<div class="toggle-wrap">
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+<button type="button" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+<button type="button" id="btn-gu" onclick="setLang('gu')">ગુજરાતી</button>
+<button type="button" id="btn-it" onclick="setLang('it')">Italiano</button>
+<button type="button" id="btn-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" onclick="setLang('de')">Deutsch</button>
+</div>
+</div>
+
+<!-- ================= ENGLISH ================= -->
+<div id="lang-en">
 <!-- INTRODUCTION -->
 <p>
 The <strong>Synthesis Framework</strong> derives a complete dynamical
@@ -490,6 +335,894 @@ quantifies the expansion halt at \(z_{\rm turn}\simeq-0.42\),
 billion years.
 </strong>
 </p>
+</div>
+
+<!-- ================= HINDI ================= -->
+<div id="lang-hi" style="display: none;">
+<p>
+<strong>Synthesis Framework (सिंथेसिस फ्रेमवर्क)</strong> substrate प्राचलों \(K\) और \(P\) के अनुपात \(R=P/K\) के विकास से ब्रह्मांड का एक पूर्ण गत्यात्मक जीवन-चक्र व्युत्पन्न करता है, और यह दर्शाता है कि वर्तमान expansion संकुचन से पहले अधिकतम scale तक पहुँचने वाली एक परिमित शाखा है—जिसे Volume IX में प्रथम-सिद्धांतों के अनुसार और शेष expansion अवधि के लिए मात्रात्मक रूप से स्थापित किया गया है।
+</p>
+
+<h2>अंतिम ब्रह्मांडीय जीवन-चक्र और Expansion का विराम</h2>
+
+<p>
+ब्रह्मांडीय विकास, synthesis-pressure से vacuum-stiffness अनुपात \(R=P/K\) के एकदिष्ट ह्रास द्वारा शासित होता है; चूँकि \(\dot P<0\) और \(\dot K>0\), यह संतुष्ट करता है:
+\[
+\dot R
+=
+\frac{K\dot P-P\dot K}{K^2}
+<0,
+\qquad
+\lim_{t\to\infty}R(t)=0.
+\]
+</p>
+
+<p>
+इस प्रकार ब्रह्मांड जननशील, संरचनात्मक और परिपक्व पुनर्रचनात्मक substrate अवस्था-क्षेत्रों से गुजरता है:
+\[
+R\gg1
+\;\longrightarrow\;
+R\sim1
+\;\longrightarrow\;
+R\ll1,
+\]
+</p>
+
+<p>
+जहाँ वर्तमान expanding शाखा इस समीकरण से शासित है:
+\[
+H^2(z)
+=
+H_0^2
+\frac{K(z)[1+R(z)]}
+{K_0(1+R_0)}.
+\]
+</p>
+
+<p>
+यह प्रक्षेप-पथ एक क्रांतिक अंतिम संतुलन तक पहुँचता है जिसे इस प्रकार परिभाषित किया जाता है:
+\[
+\mathcal H(K_c,P_c)=0,
+\qquad
+H_c=0,
+\qquad
+\dot a_c=0,
+\qquad
+a_c=a_{\max},
+\]
+</p>
+
+<p>
+जो एक गत्यात्मक मोड़ (turnaround) को चिह्नित करता है:
+\[
+H>0
+\;\longrightarrow\;
+H=0
+\;\longrightarrow\;
+H<0,
+\]
+</p>
+
+<p>
+या समतुल्य रूप से:
+\[
+\text{Expansion}
+\;\longrightarrow\;
+\text{Maximum Scale}
+\;\longrightarrow\;
+\text{Contraction}.
+\]
+</p>
+
+<p>
+किसी बाह्य सीमा-शर्त के बजाय, expansion का विराम \(R=P/K\) के एकदिष्ट विकास से अनिवार्य रूप से अनुसरण करता है, और इसके बाद होने वाला पुनर्रचनात्मक संकुचन \(H<0\), \(\dot a<0\) तथा \(R\) के निरंतर ह्रास के अंतर्गत उन्हीं substrate गतिकियों से शासित होता है।
+</p>
+
+<h2>संख्यात्मक आधार</h2>
+
+<p>
+प्रथम-सिद्धांत expansion संबंध से, \(\Omega_m\simeq0.30\) लेते हुए, turnaround शर्त:
+\[
+\Omega_m(1+z_{\rm turn})^3
++
+(1-\Omega_m)
+\frac{P(z_{\rm turn})-K(z_{\rm turn})}
+{P_0-K_0}
+=0
+\]
+</p>
+
+<p>
+turnaround redshift और अधिकतम scale factor देती है:
+\[
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0.
+\]
+</p>
+
+<p>
+\(H_0^{-1}\simeq14.4\) अरब वर्षों के साथ, turnaround तक का उचित समय (proper time) है:
+\[
+\Delta t_{\rm halt}
+=
+\frac{1}{H_0}
+\int_{-0.42}^{0}
+\frac{dz}
+{(1+z)
+\sqrt{
+0.30(1+z)^3
++
+0.70
+\frac{P(z)-K(z)}
+{P_0-K_0}
+}},
+\]
+</p>
+
+<p>
+जो विमाहीन समाकल (dimensionless integral) के रूप में मूल्यांकित होता है:
+\[
+\mathcal I_{\rm halt}\simeq2.604,
+\]
+</p>
+
+<p>
+और देता है:
+\[
+\boxed{
+\Delta t_{\rm halt}
+\simeq
+37.5\ {\rm billion\ years}.
+}
+\]
+</p>
+
+<p>
+संयुक्त रूप से, यह संख्यात्मक आधार turnaround प्राचलों को निश्चित करता है:
+\[
+\boxed{
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0,
+\qquad
+\Delta t_{\rm halt}\simeq37.5\ {\rm billion\ years},
+}
+\]
+</p>
+
+<p>
+जो \(H=0\) और \(\dot a=0\) के संकुचनशील पुनर्रचनात्मक शाखा को स्थान देने से पहले expansion की शेष अवधि और अधिकतम scale निर्धारित करते हैं।
+</p>
+
+<h2>Synthesis Framework के मौलिक योगदान का सारांश</h2>
+
+<p>
+<strong>
+मौलिक योगदान: Synthesis Framework एक पूर्ण substrate-चालित ब्रह्मांडीय जीवन-चक्र व्युत्पन्न करता है—जो synthesis-प्रधान expansion से संरचनात्मक परिपक्वता होते हुए पुनर्रचनात्मक संकुचन तक जाता है—और expansion के विराम को \(z_{\rm turn}\simeq-0.42\), \(a_{\max}\simeq1.72\,a_0\) तथा \(\Delta t_{\rm halt}\simeq37.5\) अरब वर्षों पर मात्रात्मक रूप से निर्धारित करता है।
+</strong>
+</p>
+</div>
+
+<!-- ================= GUJARATI ================= -->
+<div id="lang-gu" style="display: none;">
+<p>
+<strong>Synthesis Framework (સિન્થેસિસ ફ્રેમવર્ક)</strong> substrate પ્રાચલો \(K\) અને \(P\) ના ગુણોત્તર \(R=P/K\) ના વિકાસ પરથી બ્રહ્માંડનું સંપૂર્ણ ગત્યાત્મક જીવન-ચક્ર વ્યુત્પન્ન કરે છે, અને દર્શાવે છે કે વર્તમાન expansion સંકોચન પહેલાં મહત્તમ scale સુધી પહોંચતી એક પરિમિત શાખા છે—જેને Volume IX માં પ્રથમ-સિદ્ધાંતો મુજબ અને બાકી રહેલી expansion અવધિ માટે માત્રાત્મક રીતે સ્થાપિત કરવામાં આવ્યું છે.
+</p>
+
+<h2>અંતિમ બ્રહ્માંડીય જીવન-ચક્ર અને Expansion નો વિરામ</h2>
+
+<p>
+બ્રહ્માંડીય વિકાસ, synthesis-pressure થી vacuum-stiffness ગુણોત્તર \(R=P/K\) ના એકદિષ્ટ ઘટાડા દ્વારા નિયંત્રિત થાય છે; કારણ કે \(\dot P<0\) અને \(\dot K>0\), તે સંતોષે છે:
+\[
+\dot R
+=
+\frac{K\dot P-P\dot K}{K^2}
+<0,
+\qquad
+\lim_{t\to\infty}R(t)=0.
+\]
+</p>
+
+<p>
+આમ બ્રહ્માંડ જનનશીલ, માળખાકીય અને પરિપક્વ પુનર્રચનાત્મક substrate અવસ્થા-ક્ષેત્રોમાંથી પસાર થાય છે:
+\[
+R\gg1
+\;\longrightarrow\;
+R\sim1
+\;\longrightarrow\;
+R\ll1,
+\]
+</p>
+
+<p>
+જ્યાં વર્તમાન expanding શાખા આ સમીકરણથી નિયંત્રિત છે:
+\[
+H^2(z)
+=
+H_0^2
+\frac{K(z)[1+R(z)]}
+{K_0(1+R_0)}.
+\]
+</p>
+
+<p>
+આ પ્રક્ષેપ-પથ એક ક્રાંતિક અંતિમ સંતુલન સુધી પહોંચે છે જેને આ રીતે વ્યાખ્યાયિત કરાય છે:
+\[
+\mathcal H(K_c,P_c)=0,
+\qquad
+H_c=0,
+\qquad
+\dot a_c=0,
+\qquad
+a_c=a_{\max},
+\]
+</p>
+
+<p>
+જે એક ગત્યાત્મક વળાંક (turnaround) દર્શાવે છે:
+\[
+H>0
+\;\longrightarrow\;
+H=0
+\;\longrightarrow\;
+H<0,
+\]
+</p>
+
+<p>
+અથવા સમતુલ્ય રીતે:
+\[
+\text{Expansion}
+\;\longrightarrow\;
+\text{Maximum Scale}
+\;\longrightarrow\;
+\text{Contraction}.
+\]
+</p>
+
+<p>
+કોઈ બાહ્ય સીમા-શરતને બદલે, expansion નો વિરામ \(R=P/K\) ના એકદિષ્ટ વિકાસમાંથી અનિવાર્યપણે અનુસરે છે, અને ત્યાર પછીનું પુનર્રચનાત્મક સંકોચન \(H<0\), \(\dot a<0\) તથા \(R\) ના સતત ઘટાડા હેઠળ તે જ substrate ગતિકીઓથી નિયંત્રિત થાય છે.
+</p>
+
+<h2>સંખ્યાત્મક આધાર</h2>
+
+<p>
+પ્રથમ-સિદ્ધાંત expansion સંબંધ પરથી, \(\Omega_m\simeq0.30\) લેતા, turnaround શરત:
+\[
+\Omega_m(1+z_{\rm turn})^3
++
+(1-\Omega_m)
+\frac{P(z_{\rm turn})-K(z_{\rm turn})}
+{P_0-K_0}
+=0
+\]
+</p>
+
+<p>
+turnaround redshift અને મહત્તમ scale factor આપે છે:
+\[
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0.
+\]
+</p>
+
+<p>
+\(H_0^{-1}\simeq14.4\) અબજ વર્ષો સાથે, turnaround સુધીનો યોગ્ય સમય (proper time) છે:
+\[
+\Delta t_{\rm halt}
+=
+\frac{1}{H_0}
+\int_{-0.42}^{0}
+\frac{dz}
+{(1+z)
+\sqrt{
+0.30(1+z)^3
++
+0.70
+\frac{P(z)-K(z)}
+{P_0-K_0}
+}},
+\]
+</p>
+
+<p>
+જે પરિમાણરહિત સંકલિત (dimensionless integral) તરીકે મૂલ્યાંકન પામે છે:
+\[
+\mathcal I_{\rm halt}\simeq2.604,
+\]
+</p>
+
+<p>
+અને આપે છે:
+\[
+\boxed{
+\Delta t_{\rm halt}
+\simeq
+37.5\ {\rm billion\ years}.
+}
+\]
+</p>
+
+<p>
+સંયુક્ત રીતે, આ સંખ્યાત્મક આધાર turnaround પ્રાચલોને નિશ્ચિત કરે છે:
+\[
+\boxed{
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0,
+\qquad
+\Delta t_{\rm halt}\simeq37.5\ {\rm billion\ years},
+}
+\]
+</p>
+
+<p>
+જે \(H=0\) અને \(\dot a=0\) સંકોચનશીલ પુનર્રચનાત્મક શાખાને સ્થાન આપે તે પહેલાં expansion ની બાકી રહેલી અવધિ અને મહત્તમ scale નક્કી કરે છે.
+</p>
+
+<h2>Synthesis Framework ના મૌલિક યોગદાનનો સારાંશ</h2>
+
+<p>
+<strong>
+મૌલિક યોગદાન: Synthesis Framework એક સંપૂર્ણ substrate-ચાલિત બ્રહ્માંડીય જીવન-ચક્ર વ્યુત્પન્ન કરે છે—જે synthesis-પ્રધાન expansion થી માળખાકીય પરિપક્વતા દ્વારા પુનર્રચનાત્મક સંકોચન તરફ જાય છે—અને expansion ના વિરામને \(z_{\rm turn}\simeq-0.42\), \(a_{\max}\simeq1.72\,a_0\) તથા \(\Delta t_{\rm halt}\simeq37.5\) અબજ વર્ષો પર માત્રાત્મક રીતે નક્કી કરે છે.
+</strong>
+</p>
+</div>
+
+<!-- ================= ITALIAN ================= -->
+<div id="lang-it" style="display: none;">
+<p>
+Il <strong>Synthesis Framework</strong> ricava un ciclo vitale dinamico completo
+dell'Universo dall'evoluzione dei parametri di substrato
+\(K\) e \(P\) tramite il loro rapporto \(R=P/K\), mostrando che l'espansione attuale è
+un ramo finito che raggiunge la scala massima prima di contrarsi—stabilito
+a partire dai principi primi e quantitativamente per la durata residua dell'espansione nel
+Volume IX.
+</p>
+
+<h2>Ciclo Vitale Cosmologico Terminale e Arresto dell'Espansione</h2>
+
+<p>
+L'evoluzione cosmica è governata dal declino monotono del rapporto tra
+pressione di sintesi e rigidità del vuoto \(R=P/K\); poiché
+\(\dot P<0\) e \(\dot K>0\), esso soddisfa:
+\[
+\dot R
+=
+\frac{K\dot P-P\dot K}{K^2}
+<0,
+\qquad
+\lim_{t\to\infty}R(t)=0.
+\]
+</p>
+
+<p>
+L'Universo attraversa così regimi di substrato generativi, strutturali e maturi
+ristorativi:
+\[
+R\gg1
+\;\longrightarrow\;
+R\sim1
+\;\longrightarrow\;
+R\ll1,
+\]
+</p>
+
+<p>
+con il ramo in espansione attuale governato da:
+\[
+H^2(z)
+=
+H_0^2
+\frac{K(z)[1+R(z)]}
+{K_0(1+R_0)}.
+\]
+</p>
+
+<p>
+Questa traiettoria raggiunge un equilibrio terminale critico definito da:
+\[
+\mathcal H(K_c,P_c)=0,
+\qquad
+H_c=0,
+\qquad
+\dot a_c=0,
+\qquad
+a_c=a_{\max},
+\]
+</p>
+
+<p>
+che segna un'inversione dinamica:
+\[
+H>0
+\;\longrightarrow\;
+H=0
+\;\longrightarrow\;
+H<0,
+\]
+</p>
+
+<p>
+o in modo equivalente:
+\[
+\text{Expansion}
+\;\longrightarrow\;
+\text{Maximum Scale}
+\;\longrightarrow\;
+\text{Contraction}.
+\]
+</p>
+
+<p>
+Piuttosto che una condizione al contorno esterna, l'arresto dell'espansione segue
+necessariamente dall'evoluzione monotona di \(R=P/K\), con la successiva
+contrazione ristorativa governata dalla stessa dinamica di substrato sotto
+\(H<0\), \(\dot a<0\) e continua diminuzione di \(R\).
+</p>
+
+<h2>Fulcro Numerico</h2>
+
+<p>
+Dalla relazione di espansione dai principi primi, assumendo
+\(\Omega_m\simeq0.30\), la condizione di inversione:
+\[
+\Omega_m(1+z_{\rm turn})^3
++
+(1-\Omega_m)
+\frac{P(z_{\rm turn})-K(z_{\rm turn})}
+{P_0-K_0}
+=0
+\]
+</p>
+
+<p>
+fornisce il redshift di inversione e il fattore di scala massimo:
+\[
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0.
+\]
+</p>
+
+<p>
+Con \(H_0^{-1}\simeq14.4\) miliardi di anni, il tempo proprio fino all'inversione è:
+\[
+\Delta t_{\rm halt}
+=
+\frac{1}{H_0}
+\int_{-0.42}^{0}
+\frac{dz}
+{(1+z)
+\sqrt{
+0.30(1+z)^3
++
+0.70
+\frac{P(z)-K(z)}
+{P_0-K_0}
+}},
+\]
+</p>
+
+<p>
+che valuta l'integrale adimensionale:
+\[
+\mathcal I_{\rm halt}\simeq2.604,
+\]
+</p>
+
+<p>
+e dà:
+\[
+\boxed{
+\Delta t_{\rm halt}
+\simeq
+37.5\ {\rm billion\ years}.
+}
+\]
+</p>
+
+<p>
+Preso nel suo insieme, il fulcro numerico fissa i parametri di inversione:
+\[
+\boxed{
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0,
+\qquad
+\Delta t_{\rm halt}\simeq37.5\ {\rm billion\ years},
+}
+\]
+</p>
+
+<p>
+determinando la durata residua dell'espansione e la scala massima prima che
+\(H=0\) e \(\dot a=0\) lascino spazio al ramo ristorativo in contrazione.
+</p>
+
+<h2>Sintesi del Contributo Originale del Synthesis Framework</h2>
+
+<p>
+<strong>
+Contributo Originale: Il Synthesis Framework ricava un ciclo vitale cosmologico completo
+guidato dal substrato—che passa dall'espansione dominata dalla sintesi, attraverso la maturazione strutturale,
+fino alla contrazione ristorativa—e quantifica l'arresto dell'espansione a \(z_{\rm turn}\simeq-0.42\),
+\(a_{\max}\simeq1.72\,a_0\) e \(\Delta t_{\rm halt}\simeq37.5\)
+miliardi di anni.
+</strong>
+</p>
+</div>
+
+<!-- ================= SPANISH ================= -->
+<div id="lang-es" style="display: none;">
+<p>
+El <strong>Synthesis Framework</strong> deriva un ciclo de vida dinámico completo
+del Universo a partir de la evolución de los parámetros de sustrato
+\(K\) y \(P\) mediante su razón \(R=P/K\), mostrando que la expansión actual es
+una rama finita que alcanza la escala máxima antes de contraerse—establecido
+desde primeros principios y cuantitativamente para la duración restante de la expansión en el
+Volumen IX.
+</p>
+
+<h2>Ciclo de Vida Cosmológico Terminal y Detención de la Expansión</h2>
+
+<p>
+La evolución cósmica está gobernada por la caída monótona de la razón entre
+presión de síntesis y rigidez del vacío \(R=P/K\); dado que
+\(\dot P<0\) y \(\dot K>0\), satisface:
+\[
+\dot R
+=
+\frac{K\dot P-P\dot K}{K^2}
+<0,
+\qquad
+\lim_{t\to\infty}R(t)=0.
+\]
+</p>
+
+<p>
+El Universo avanza así a través de regímenes de sustrato generativos, estructurales y maduros
+restauradores:
+\[
+R\gg1
+\;\longrightarrow\;
+R\sim1
+\;\longrightarrow\;
+R\ll1,
+\]
+</p>
+
+<p>
+con la rama en expansión actual gobernada por:
+\[
+H^2(z)
+=
+H_0^2
+\frac{K(z)[1+R(z)]}
+{K_0(1+R_0)}.
+\]
+</p>
+
+<p>
+Esta trayectoria alcanza un equilibrio terminal crítico definido por:
+\[
+\mathcal H(K_c,P_c)=0,
+\qquad
+H_c=0,
+\qquad
+\dot a_c=0,
+\qquad
+a_c=a_{\max},
+\]
+</p>
+
+<p>
+marcando un cambio de rumbo dinámico:
+\[
+H>0
+\;\longrightarrow\;
+H=0
+\;\longrightarrow\;
+H<0,
+\]
+</p>
+
+<p>
+o de forma equivalente:
+\[
+\text{Expansion}
+\;\longrightarrow\;
+\text{Maximum Scale}
+\;\longrightarrow\;
+\text{Contraction}.
+\]
+</p>
+
+<p>
+En lugar de una condición de frontera externa, la detención de la expansión se sigue
+necesariamente de la evolución monótona de \(R=P/K\), con la consiguiente
+contracción restauradora gobernada por la misma dinámica de sustrato bajo
+\(H<0\), \(\dot a<0\) y disminución continua de \(R\).
+</p>
+
+<h2>Núcleo Numérico</h2>
+
+<p>
+A partir de la relación de expansión desde primeros principios, tomando
+\(\Omega_m\simeq0.30\), la condición de cambio de rumbo:
+\[
+\Omega_m(1+z_{\rm turn})^3
++
+(1-\Omega_m)
+\frac{P(z_{\rm turn})-K(z_{\rm turn})}
+{P_0-K_0}
+=0
+\]
+</p>
+
+<p>
+produce el corrimiento al rojo de cambio de rumbo y el factor de escala máximo:
+\[
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0.
+\]
+</p>
+
+<p>
+Con \(H_0^{-1}\simeq14.4\) mil millones de años, el tiempo propio hasta el cambio de rumbo es:
+\[
+\Delta t_{\rm halt}
+=
+\frac{1}{H_0}
+\int_{-0.42}^{0}
+\frac{dz}
+{(1+z)
+\sqrt{
+0.30(1+z)^3
++
+0.70
+\frac{P(z)-K(z)}
+{P_0-K_0}
+}},
+\]
+</p>
+
+<p>
+evaluándose en la integral adimensional:
+\[
+\mathcal I_{\rm halt}\simeq2.604,
+\]
+</p>
+
+<p>
+y dando:
+\[
+\boxed{
+\Delta t_{\rm halt}
+\simeq
+37.5\ {\rm billion\ years}.
+}
+\]
+</p>
+
+<p>
+En conjunto, el núcleo numérico fija los parámetros de cambio de rumbo:
+\[
+\boxed{
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0,
+\qquad
+\Delta t_{\rm halt}\simeq37.5\ {\rm billion\ years},
+}
+\]
+</p>
+
+<p>
+determinando la duración restante de la expansión y la escala máxima antes de que
+\(H=0\) y \(\dot a=0\) den paso a la rama restauradora en contracción.
+</p>
+
+<h2>Resumen de la Contribución Original del Synthesis Framework</h2>
+
+<p>
+<strong>
+Contribución Original: El Synthesis Framework deriva un ciclo de vida cosmológico completo
+impulsado por el sustrato—que pasa de la expansión dominada por la síntesis, a través de la maduración estructural,
+hasta la contracción restauradora—y cuantifica la detención de la expansión en \(z_{\rm turn}\simeq-0.42\),
+\(a_{\max}\simeq1.72\,a_0\) y \(\Delta t_{\rm halt}\simeq37.5\)
+mil millones de años.
+</strong>
+</p>
+</div>
+
+<!-- ================= GERMAN ================= -->
+<div id="lang-de" style="display: none;">
+<p>
+Das <strong>Synthesis Framework</strong> leitet einen vollständigen dynamischen
+Lebenszyklus des Universums aus der Entwicklung der Substratparameter
+\(K\) und \(P\) über ihr Verhältnis \(R=P/K\) ab und zeigt, dass die gegenwärtige Expansion
+ein endlicher Zweig ist, der vor der Kontraktion die maximale Skala erreicht—hergeleitet
+aus ersten Prinzipien und quantitativ für die verbleibende Expansionsdauer in
+Band IX.
+</p>
+
+<h2>Terminaler kosmologischer Lebenszyklus und Expansionsstopp</h2>
+
+<p>
+Die kosmische Evolution wird durch den monotonen Rückgang des Verhältnisses von
+Synthesedruck zu Vakuumsteifigkeit \(R=P/K\) gesteuert; da
+\(\dot P<0\) und \(\dot K>0\), erfüllt es:
+\[
+\dot R
+=
+\frac{K\dot P-P\dot K}{K^2}
+<0,
+\qquad
+\lim_{t\to\infty}R(t)=0.
+\]
+</p>
+
+<p>
+Das Universum durchläuft damit generative, strukturelle und reife
+restaurative Substratregime:
+\[
+R\gg1
+\;\longrightarrow\;
+R\sim1
+\;\longrightarrow\;
+R\ll1,
+\]
+</p>
+
+<p>
+wobei der gegenwärtige Expansionszweig gesteuert wird durch:
+\[
+H^2(z)
+=
+H_0^2
+\frac{K(z)[1+R(z)]}
+{K_0(1+R_0)}.
+\]
+</p>
+
+<p>
+Diese Trajektorie erreicht ein kritisches terminales Gleichgewicht, definiert durch:
+\[
+\mathcal H(K_c,P_c)=0,
+\qquad
+H_c=0,
+\qquad
+\dot a_c=0,
+\qquad
+a_c=a_{\max},
+\]
+</p>
+
+<p>
+was eine dynamische Umkehr markiert:
+\[
+H>0
+\;\longrightarrow\;
+H=0
+\;\longrightarrow\;
+H<0,
+\]
+</p>
+
+<p>
+oder gleichwertig:
+\[
+\text{Expansion}
+\;\longrightarrow\;
+\text{Maximum Scale}
+\;\longrightarrow\;
+\text{Contraction}.
+\]
+</p>
+
+<p>
+Statt einer äußeren Randbedingung folgt der Expansionsstopp
+notwendig aus der monotonen Entwicklung von \(R=P/K\), wobei die anschließende
+restaurative Kontraktion derselben Substratdynamik unter
+\(H<0\), \(\dot a<0\) und fortgesetzter Abnahme von \(R\) unterliegt.
+</p>
+
+<h2>Numerischer Kern</h2>
+
+<p>
+Aus der Expansionsbeziehung aus ersten Prinzipien ergibt sich mit
+\(\Omega_m\simeq0.30\) die Umkehrbedingung:
+\[
+\Omega_m(1+z_{\rm turn})^3
++
+(1-\Omega_m)
+\frac{P(z_{\rm turn})-K(z_{\rm turn})}
+{P_0-K_0}
+=0
+\]
+</p>
+
+<p>
+und liefert die Umkehrrotverschiebung sowie den maximalen Skalenfaktor:
+\[
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0.
+\]
+</p>
+
+<p>
+Mit \(H_0^{-1}\simeq14.4\) Milliarden Jahren beträgt die Eigenzeit bis zur Umkehr:
+\[
+\Delta t_{\rm halt}
+=
+\frac{1}{H_0}
+\int_{-0.42}^{0}
+\frac{dz}
+{(1+z)
+\sqrt{
+0.30(1+z)^3
++
+0.70
+\frac{P(z)-K(z)}
+{P_0-K_0}
+}},
+\]
+</p>
+
+<p>
+was zum dimensionslosen Integral ausgewertet wird:
+\[
+\mathcal I_{\rm halt}\simeq2.604,
+\]
+</p>
+
+<p>
+und ergibt:
+\[
+\boxed{
+\Delta t_{\rm halt}
+\simeq
+37.5\ {\rm billion\ years}.
+}
+\]
+</p>
+
+<p>
+Zusammengefasst legt der numerische Kern die Umkehrparameter fest:
+\[
+\boxed{
+z_{\rm turn}\simeq-0.42,
+\qquad
+a_{\max}\simeq1.72\,a_0,
+\qquad
+\Delta t_{\rm halt}\simeq37.5\ {\rm billion\ years},
+}
+\]
+</p>
+
+<p>
+und bestimmt die verbleibende Expansionsdauer sowie die maximale Skala, bevor
+\(H=0\) und \(\dot a=0\) in den kontrahierenden restaurativen Zweig übergehen.
+</p>
+
+<h2>Zusammenfassung des Originalbeitrags des Synthesis Framework</h2>
+
+<p>
+<strong>
+Originalbeitrag: Das Synthesis Framework leitet einen vollständigen
+substratgetriebenen kosmologischen Lebenszyklus ab—von der synthesedominierten
+Expansion über die strukturelle Reifung bis zur restaurativen Kontraktion—und
+quantifiziert den Expansionsstopp bei \(z_{\rm turn}\simeq-0.42\),
+\(a_{\max}\simeq1.72\,a_0\) und \(\Delta t_{\rm halt}\simeq37.5\)
+Milliarden Jahren.
+</strong>
+</p>
+</div>
 
 </main>
 
@@ -500,6 +1233,31 @@ Institute of Structural Foundations of Physics (ISFP), Ahmedabad, India - Synthe
 </p>
 </footer>
 
+<script>
+var PAGE_META = {
+en: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "Framework's Original Contribution:<br>Derivation of Universe Life-Cycle" },
+hi: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "फ्रेमवर्क का मौलिक योगदान:<br>ब्रह्मांड के जीवन-चक्र की व्युत्पत्ति" },
+gu: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "ફ્રેમવર્કનું મૌલિક યોગદાન:<br>બ્રહ્માંડના જીવન-ચક્રની વ્યુત્પત્તિ" },
+it: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "Contributo Originale del Framework:<br>Derivazione del Ciclo Vitale dell'Universo" },
+es: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "Contribución Original del Framework:<br>Derivación del Ciclo de Vida del Universo" },
+de: { title: 'Astrophysical Contribution - Universe Life-Cycle | ISFP', heading: "Originalbeitrag des Frameworks:<br>Ableitung des Lebenszyklus des Universums" }
+};
+
+function setLang(lang) {
+['en', 'hi', 'gu', 'it', 'es', 'de'].forEach(function(code) {
+var block = document.getElementById('lang-' + code);
+var btn = document.getElementById('btn-' + code);
+if (block) block.style.display = (code === lang) ? 'block' : 'none';
+if (btn) btn.classList.toggle('active', code === lang);
+});
+document.documentElement.lang = lang;
+if (PAGE_META[lang]) {
+document.title = PAGE_META[lang].title;
+var heading = document.getElementById('page-title');
+if (heading) heading.innerHTML = PAGE_META[lang].heading;
+}
+}
+</script>
+
 </body>
 </html>
-
