@@ -219,6 +219,7 @@ Ground-State Inertial Density</a>
 
 <a href="${prefix}Web-interviews/web-interview-press-brief.html">Press Brief & Media Overview</a>
 <a href="${prefix}Web-interviews/web-interview-press-interview.html">Press Interview — Condensed Q&A</a>
+<a href="${prefix}Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
 <a href="${prefix}Web-interviews/web-interview-singularity-resolution-with-finite-synthesis-anchor.html">Singularity Resolution with Finite Synthesis Anchors</a>
 <a href="${prefix}Web-interviews/web-interview-inertial-density-higgs-yukawa.html">Derivation of Higgs Mechanism, Yukawa Couplings,
 <br> and Ground-State Inertial Density from the Substrate</a>
@@ -226,7 +227,6 @@ Ground-State Inertial Density</a>
 <a href="${prefix}Web-interviews/web-interview-QM-GR-Unification.html">Unification of QM and GR</a>
 <a href="${prefix}Web-interviews/web-interview-replacing-supermassive-black-holes.html">Replacing Supermassive Black Holes with<br> Energetic Galactic Cores</a>
 <a href="${prefix}Web-interviews/web-interview-universe-life-cycle.html">Universe’s Life-Cycle — <br>Mainstream vs Framework Prediction</a>
-<a href="${prefix}Web-interviews/web-interview-AI-capabilities-and-limitations.html">Current AI Structure, Capabilities & Limitations</a>
 
 </div>
 </div>
