@@ -209,6 +209,7 @@ Ground-State Inertial Density</a>
 <a href="https://doi.org/10.5281/zenodo.23532861" target="_blank" >First-Principles Derivation of Universe's Life-Cycle<br> and Expansion Halt</a>
 <a href="https://doi.org/10.5281/zenodo.23472863" target="_blank" >First-Principles Derivation of QM-GR Unification</a>
 <a href="https://doi.org/10.5281/zenodo.18007437" target="_blank" >Triadic Genesis of Matter</a>
+<a href="https://doi.org/10.5281/zenodo.18007590" target="_blank" >Conceptual Guide to Triadic Genesis of Matter</a>
 
 </div>
 </div>
